@@ -4,7 +4,7 @@ import { SixHats, AffinityDiagram, ValuePropositionCanvas } from './design.jsx'
 import { ElbowChart } from './data.jsx'
 import { ObjectOrientedArchitecture } from './se.jsx'
 import {
-  SeLayers, SeProcessFramework, SeProcessFlows, SeFailureCurves, SeWaterfall, SeVModel, SeIncremental, SeRad, SePrototyping, SeSpiral, SeCmmi, SeCbd, SeUp, SeCostOfChange, SeXp, SeAsd, SeScrum, SeDsdm, SeFdd, SeReqTasks, SeRayleigh, SeEstimationDecomposition, SeTestSpiral, SeFlowGraph, SeBlackBox, SeRollback, SeFtr,
+  SeCmmi, SeCbd, SeReqTasks, SeRayleigh, SeEstimationDecomposition, SeFlowGraph, SeBlackBox, SeFtr,
 } from './se-models.jsx'
 import {
   FdsVenn, FdsLifecycle, FdsDataTypes, FdsPreprocess, FdsDikw, FdsAnalytics, FdsSkew, FdsCorrelation, FdsBoxplot, FdsNormal, FdsBroadcast, FdsIndexing, FdsGroupby, FdsHypothesis, FdsAnalysisTypes, FdsRegressionCt, FdsKmeansCt, FdsPca,
@@ -15,9 +15,6 @@ import {
 import {
   PdtStages, PdtLinearLateral, PdtDivergeConverge, PdtEmpathySympathy, PdtImmersion, PdtDfv,
 } from './pdt-models.jsx'
-import {
-  OsSystemLayers, OsLayered, OsKernels, OsMsdos, OsUnix, OsStates, OsPcb, OsFork, OsSyscall, OsQueues, OsContextSwitch, OsGanttSjfMid, OsGanttSrtfMid, OsGanttFcfs, OsGanttRr, OsMultilevel, OsIpc, OsRpc, OsMemLayout, OsBinding, OsFragmentation, OsRaid, OsThreads, OsCriticalSection, OsDining, OsInode, OsSecurityLevels,
-} from './os.jsx'
 
 export const svgDiagrams = {
   'elbow': { Component: ElbowChart, caption: 'Elbow method: plot WCSS against k and pick the k where the curve bends (adding more clusters stops helping much).' },
@@ -25,32 +22,13 @@ export const svgDiagrams = {
   'affinity': { Component: AffinityDiagram, caption: 'Affinity diagram: each observation goes on a sticky note, then similar notes are clustered and each cluster gets a theme heading.' },
   'value-prop': { Component: ValuePropositionCanvas, caption: 'Value proposition canvas: match what you offer (left) to what the customer needs (right).' },
   'se-arch-oo': { Component: ObjectOrientedArchitecture, caption: 'Object-oriented architecture: each component (object) encapsulates its data and the operations on it; components cooperate by message passing.' },
-  'se-layers': { Component: SeLayers, caption: "Software engineering as a layered technology." },
-  'se-process-framework': { Component: SeProcessFramework, caption: "A software process framework: framework activities, umbrella activities, actions and task sets." },
-  'se-process-flows': { Component: SeProcessFlows, caption: "Process flows: (a) linear, (b) iterative, (c) evolutionary, (d) parallel." },
-  'se-failure-curves': { Component: SeFailureCurves, caption: "Failure curves for hardware and software: software does not wear out, but it deteriorates with change." },
-  'se-waterfall': { Component: SeWaterfall, caption: "The waterfall model (classic life cycle)." },
-  'se-v-model': { Component: SeVModel, caption: "The V-model: each development action is matched by a testing action." },
-  'se-incremental': { Component: SeIncremental, caption: "The incremental model." },
-  'se-rad': { Component: SeRad, caption: "The RAD model: parallel teams within a 60–90 day cycle." },
-  'se-prototyping': { Component: SePrototyping, caption: "The prototyping paradigm." },
-  'se-spiral': { Component: SeSpiral, caption: "A typical spiral model (Boehm)." },
   'se-cmmi': { Component: SeCmmi, caption: "CMMI staged maturity levels." },
   'se-cbd': { Component: SeCbd, caption: "Steps of component-based development." },
-  'se-up': { Component: SeUp, caption: "Phases of the Unified Process." },
-  'se-cost-of-change': { Component: SeCostOfChange, caption: "Change costs as a function of time in development." },
-  'se-xp': { Component: SeXp, caption: "The Extreme Programming (XP) process." },
-  'se-asd': { Component: SeAsd, caption: "Adaptive Software Development (ASD)." },
-  'se-scrum': { Component: SeScrum, caption: "Scrum process flow." },
-  'se-dsdm': { Component: SeDsdm, caption: "The DSDM life cycle." },
-  'se-fdd': { Component: SeFdd, caption: "Feature Driven Development (FDD)." },
   'se-req-tasks': { Component: SeReqTasks, caption: "The seven requirements engineering tasks." },
   'se-rayleigh': { Component: SeRayleigh, caption: "Staffing over time: the Rayleigh–Norden curve." },
   'se-decomposition': { Component: SeEstimationDecomposition, caption: "Estimation by decomposition." },
-  'se-test-spiral': { Component: SeTestSpiral, caption: "The testing strategy spiral." },
   'se-flow-graph': { Component: SeFlowGraph, caption: "Basis path testing: flow graph, cyclomatic complexity and independent paths." },
   'se-black-box': { Component: SeBlackBox, caption: "Black-box testing: equivalence partitioning and boundary value analysis." },
-  'se-rollback': { Component: SeRollback, caption: "Deployment rollback." },
   'se-ftr': { Component: SeFtr, caption: "Steps of a formal technical review." },
   'fds-venn': { Component: FdsVenn, caption: "Data science sits at the intersection of statistics, computer science and domain knowledge." },
   'fds-lifecycle': { Component: FdsLifecycle, caption: "The data science life cycle." },
@@ -87,31 +65,4 @@ export const svgDiagrams = {
   'pdt-empathy-sympathy': { Component: PdtEmpathySympathy, caption: "Empathy compared with sympathy." },
   'pdt-immersion': { Component: PdtImmersion, caption: "Steps of an immersion activity." },
   'pdt-dfv': { Component: PdtDfv, caption: "Desirability, feasibility and viability." },
-  'os-system-layers': { Component: OsSystemLayers, caption: "Abstract view of the components of a computer system: users, application programs, the operating system and the hardware." },
-  'os-layered': { Component: OsLayered, caption: "Layered approach: the OS is broken into layers; layer 0 is the hardware and each layer uses only the services of the layer below." },
-  'os-kernels': { Component: OsKernels, caption: "Kernel approaches: everything in kernel mode (monolithic), a minimal kernel with services as user processes (microkernel), or a mix (hybrid)." },
-  'os-msdos': { Component: OsMsdos, caption: "MS-DOS structure: layers exist, but application programs can reach the hardware directly." },
-  'os-unix': { Component: OsUnix, caption: "UNIX/Linux architecture: hardware, kernel, shell and utilities, and user applications." },
-  'os-states': { Component: OsStates, caption: "Diagram of process states (five-state model)." },
-  'os-pcb': { Component: OsPcb, caption: "The process control block (PCB): everything the OS keeps about one process." },
-  'os-fork': { Component: OsFork, caption: "Process creation with fork(), a new program with exec(), and the parent collecting the child with wait()." },
-  'os-syscall': { Component: OsSyscall, caption: "How a user application invokes the open() system call." },
-  'os-queues': { Component: OsQueues, caption: "Queueing-diagram representation of process scheduling." },
-  'os-context-switch': { Component: OsContextSwitch, caption: "A context switch from process P0 to P1 and back." },
-  'os-gantt-sjf-mid': { Component: OsGanttSjfMid, caption: "Mid-1 question 6(a): non-preemptive SJF." },
-  'os-gantt-srtf-mid': { Component: OsGanttSrtfMid, caption: "Mid-1 question 6(a): SRTF (preemptive SJF)." },
-  'os-gantt-fcfs': { Component: OsGanttFcfs, caption: "FCFS with burst times 24, 3, 3." },
-  'os-gantt-rr': { Component: OsGanttRr, caption: "Round robin with time quantum 4 on the same processes." },
-  'os-multilevel': { Component: OsMultilevel, caption: "Multilevel queue scheduling." },
-  'os-ipc': { Component: OsIpc, caption: "Communication models: (a) shared memory, (b) message passing." },
-  'os-rpc': { Component: OsRpc, caption: "Execution of a remote procedure call through stubs and the RPC runtime." },
-  'os-mem-layout': { Component: OsMemLayout, caption: "Layout of a process in memory." },
-  'os-binding': { Component: OsBinding, caption: "Multistep processing of a user program and when addresses are bound." },
-  'os-fragmentation': { Component: OsFragmentation, caption: "Internal versus external fragmentation." },
-  'os-raid': { Component: OsRaid, caption: "RAID levels 0, 1 and 5." },
-  'os-threads': { Component: OsThreads, caption: "Single-threaded and multithreaded processes." },
-  'os-critical-section': { Component: OsCriticalSection, caption: "General structure of a typical process in the critical-section problem." },
-  'os-dining': { Component: OsDining, caption: "The dining-philosophers problem." },
-  'os-inode': { Component: OsInode, caption: "The UNIX inode." },
-  'os-security-levels': { Component: OsSecurityLevels, caption: "Levels at which security measures must be taken." },
 }

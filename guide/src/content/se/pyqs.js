@@ -86,7 +86,6 @@ export default [
   Q('se-levels', 'se.u5.strategies', 'Explain the levels of testing (unit, integration, validation, system).', ['se-jun24', 'se-aug23', 'se-jun22']),
   Q('se-strategy-steps', 'se.u5.strategies', 'Explain the strategic approach to software testing / strategic issues.', ['se-may25', 'se-aug23', 'se-jun23']),
   Q('se-system-testing', 'se.u5.system', 'What is system testing? Explain its types with an example.', ['se-jun24', 'se-dec23:3', 'se-jun23']),
-  Q('se-debugging', 'se.u5.system', 'Explain system testing and debugging.', ['se-jun24']),
   Q('se-testing-what', 'se.u5.testing-concepts', 'What is software testing? State its objectives and characteristics.', ['se-jun24', 'se-dec21']),
   Q('se-presence-errors', 'se.u5.testing-concepts', '"Testing can show the presence of errors, not their absence." Justify.', ['se-dec24:5']),
   Q('se-error-defect', 'se.u5.testing-concepts', 'Differentiate an error, a defect and a failure.', ['se-jan23:3']),

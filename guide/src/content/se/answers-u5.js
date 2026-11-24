@@ -308,24 +308,6 @@ export default {
     sources: [`${T}`, 'UNIT V.pdf p20–24', `${P} §22.7`],
   },
 
-  'se-debugging': {
-    blocks: [
-      { h: 'System testing (summary)' },
-      'Tests the complete, integrated system in its environment: **recovery, security, stress, performance and deployment** testing (see the system testing answer).',
-      { h: 'Debugging' },
-      '**Debugging** occurs as a consequence of successful testing: when a test uncovers an error, debugging is the process that **results in the removal of the error**. Testing finds that there is a problem; debugging finds where and why, and fixes it.',
-      { h: 'The debugging process' },
-      { steps: ['Execute test cases; compare actual and expected results.', 'A mismatch shows a **symptom**; debugging tries to match the symptom with its **cause**.', 'Either the cause is found and corrected, or a cause is **suspected**, additional tests are designed to confirm it, and the process iterates.', 'After correction, **regression tests** make sure the fix did not introduce new errors.'] },
-      { h: 'Why debugging is difficult' },
-      { ul: ['The symptom and the cause may be geographically remote (in different modules).', 'The symptom may disappear temporarily when another error is fixed.', 'It may be caused by non-errors (round-off inaccuracies), human error, timing problems.', 'Input conditions may be hard to reproduce (real-time systems).', 'The symptom may be intermittent, or due to causes distributed across many tasks on different processors.'] },
-      { h: 'Debugging strategies' },
-      { ul: ['**Brute force**: memory dumps, run-time traces, print statements. Most common, least efficient.', '**Backtracking**: start where the symptom appears and trace the code backwards until the cause is found. Good for small programs.', '**Cause elimination**: induction/deduction and **binary partitioning**: form a hypothesis, design data to prove or disprove it, narrow down the possible causes.', '**Automated debugging tools**: debuggers, breakpoints, static analysers.'] },
-      { h: 'Correcting the error: three questions' },
-      { ol: ['Is the cause of the bug reproduced in another part of the program?', 'What "next bug" might be introduced by the fix?', 'What could we have done to prevent this bug in the first place?'] },
-    ],
-    sources: [`${T}`, 'UNIT V.pdf', `${P} §22.8`],
-  },
-
   // ---------------- Testing concepts ----------------
   'se-testing-what': {
     blocks: [

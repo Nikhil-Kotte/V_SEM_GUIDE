@@ -35,34 +35,6 @@ function SE() {
   )
 }
 
-// Operating Systems: memory frames, a CPU and the process state ring.
-function OS() {
-  return (
-    <Art>
-      <g>
-        <rect className="f-paper" x="16" y="14" width="44" height="112" rx="3" />
-        <rect className="f-tint" x="16" y="14" width="44" height="22" />
-        <rect className="f-tint" x="16" y="58" width="44" height="22" />
-        <rect className="hl" x="17" y="81" width="42" height="21" />
-        <path d="M16 36h44M16 58h44M16 80h44M16 102h44" />
-        <rect x="16" y="14" width="44" height="112" rx="3" />
-        <path className="soft" d="M26 25h24M26 47h16M26 69h24M26 113h18" />
-      </g>
-      <path className="hot" d="M66 91h14m-6-5 7 5-7 5" />
-      <circle className="soft" cx="134" cy="68" r="42" strokeDasharray="3 6" />
-      <path d="M134 26a42 42 0 0 1 36 20m6 22a42 42 0 0 1-21 37m-42 0a42 42 0 0 1-21-37m6-22a42 42 0 0 1 36-20" />
-      <path d="M166 40l5 7-8 1M158 108l-4 6-3-8M97 73l-5-6 8-2" />
-      <circle className="f-tint" cx="134" cy="26" r="9" />
-      <circle className="f-paper" cx="176" cy="68" r="9" />
-      <circle className="f-tint" cx="134" cy="110" r="9" />
-      <circle className="f-paper" cx="92" cy="68" r="9" />
-      <rect className="f-paper" x="118" y="52" width="32" height="32" rx="4" />
-      <rect className="f-tint" x="126" y="60" width="16" height="16" rx="2" />
-      <path d="M124 52v-6M134 52v-6M144 52v-6M124 84v6M134 84v6M144 84v6M118 60h-6M118 68h-6M118 76h-6M150 60h6M150 68h6M150 76h6" />
-    </Art>
-  )
-}
-
 // Data Science: a scatter plot, the line through it and a small table.
 function FDS() {
   return (
@@ -142,7 +114,7 @@ function PDT() {
   )
 }
 
-const COVERS = { se: SE, os: OS, fds: FDS, bda: BDA, pdt: PDT }
+const COVERS = { se: SE, fds: FDS, bda: BDA, pdt: PDT }
 
 export default function CoverArt({ id }) {
   const C = COVERS[id]

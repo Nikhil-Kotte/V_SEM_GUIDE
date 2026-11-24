@@ -144,70 +144,6 @@
   "size": 12352538
  },
  {
-  "subject": "os",
-  "group": "material",
-  "path": "Material/OS/CPU Scheduling.pdf",
-  "name": "CPU Scheduling.pdf",
-  "ext": "pdf",
-  "size": 15183029
- },
- {
-  "subject": "os",
-  "group": "material",
-  "path": "Material/OS/Operating_System_Concepts_8th_EditionA4.pdf",
-  "name": "Operating_System_Concepts_8th_EditionA4.pdf",
-  "ext": "pdf",
-  "size": 19831782
- },
- {
-  "subject": "os",
-  "group": "material",
-  "path": "Material/OS/Presentation1 ---Unit(1).pptx",
-  "name": "Presentation1 ---Unit(1).pptx",
-  "ext": "pptx",
-  "size": 6559112
- },
- {
-  "subject": "os",
-  "group": "material",
-  "path": "Material/OS/Unit - 1.pptx",
-  "name": "Unit - 1.pptx",
-  "ext": "pptx",
-  "size": 6552364
- },
- {
-  "subject": "os",
-  "group": "material",
-  "path": "Material/OS/Unit - 2.pptx",
-  "name": "Unit - 2.pptx",
-  "ext": "pptx",
-  "size": 10279399
- },
- {
-  "subject": "os",
-  "group": "material",
-  "path": "Material/OS/Unit - 3.pptx",
-  "name": "Unit - 3.pptx",
-  "ext": "pptx",
-  "size": 14469955
- },
- {
-  "subject": "os",
-  "group": "material",
-  "path": "Material/OS/Unit - 4(CONCURRENCY CONTROL AND SYNCHRONIZATION ).pptx",
-  "name": "Unit - 4(CONCURRENCY CONTROL AND SYNCHRONIZATION ).pptx",
-  "ext": "pptx",
-  "size": 19261963
- },
- {
-  "subject": "os",
-  "group": "material",
-  "path": "Material/OS/unit 5.pptx",
-  "name": "unit 5.pptx",
-  "ext": "pptx",
-  "size": 3346088
- },
- {
   "subject": "pdt",
   "group": "material",
   "path": "Material/PDT/DT Unit - 1 Mod.pdf",
@@ -528,15 +464,6 @@
   "size": 66662
  },
  {
-  "subject": "os",
-  "group": "paper",
-  "year": "2022-23",
-  "path": "PYQs/2022-23/Operating Systems 20CSC20.pdf",
-  "name": "Operating Systems 20CSC20.pdf",
-  "ext": "pdf",
-  "size": 211496
- },
- {
   "subject": "se",
   "group": "paper",
   "year": "2022-23",
@@ -544,15 +471,6 @@
   "name": "Software Engineering 20CSC22.pdf",
   "ext": "pdf",
   "size": 601664
- },
- {
-  "subject": "os",
-  "group": "paper",
-  "year": "2023-24",
-  "path": "PYQs/2023-24/Operating Systems 20CSC20.pdf",
-  "name": "Operating Systems 20CSC20.pdf",
-  "ext": "pdf",
-  "size": 602992
  },
  {
   "subject": "se",
@@ -582,15 +500,6 @@
   "size": 484733
  },
  {
-  "subject": "os",
-  "group": "paper",
-  "year": "2024-25",
-  "path": "PYQs/2024-25/22CSC15N Operating Systems.pdf",
-  "name": "22CSC15N Operating Systems.pdf",
-  "ext": "pdf",
-  "size": 608808
- },
- {
   "subject": "se",
   "group": "paper",
   "year": "2024-25",
@@ -618,15 +527,6 @@
   "size": 2371148
  },
  {
-  "subject": "os",
-  "group": "paper",
-  "year": "2025-26",
-  "path": "PYQs/2025-26/Operating Systems 22CSC15N.pdf",
-  "name": "Operating Systems 22CSC15N.pdf",
-  "ext": "pdf",
-  "size": 876059
- },
- {
   "subject": "pdt",
   "group": "paper",
   "year": "2025-26",
@@ -650,7 +550,7 @@
   "path": "PYQs/BDA MIDS.pdf",
   "name": "BDA mid-term papers.pdf",
   "ext": "pdf",
-  "size": 1477179
+  "size": 1543820
  },
  {
   "subject": "bda",
@@ -666,23 +566,7 @@
   "path": "PYQs/FDS MIDS.pdf",
   "name": "FDS mid-term papers.pdf",
   "ext": "pdf",
-  "size": 3407592
- },
- {
-  "subject": "os",
-  "group": "mids",
-  "path": "PYQs/OS MIDS.pdf",
-  "name": "OS mid-term papers.pdf",
-  "ext": "pdf",
-  "size": 2424670
- },
- {
-  "subject": "os",
-  "group": "bank",
-  "path": "PYQs/OS_Unitwise_Question_Bank.pdf",
-  "name": "OS_Unitwise_Question_Bank.pdf",
-  "ext": "pdf",
-  "size": 41677
+  "size": 3556618
  },
  {
   "subject": "pdt",
@@ -690,7 +574,7 @@
   "path": "PYQs/PDT MIDS.pdf",
   "name": "PDT mid-term papers.pdf",
   "ext": "pdf",
-  "size": 1767769
+  "size": 1903488
  },
  {
   "subject": "pdt",
@@ -706,7 +590,7 @@
   "path": "PYQs/SE MIDS.pdf",
   "name": "SE mid-term papers.pdf",
   "ext": "pdf",
-  "size": 2251055
+  "size": 2462992
  },
  {
   "subject": "se",

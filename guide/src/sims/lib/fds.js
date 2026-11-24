@@ -1,5 +1,8 @@
 // Pure logic behind the FDS tools — tested in fds.test.js.
 
+// "1, 2 3" -> [1, 2, 3]: numbers separated by commas and/or spaces.
+export const parseNums = (s) => String(s).split(/[\s,]+/).filter(Boolean).map(Number)
+
 export function regressionMetrics(y, yhat) {
   if (y.length !== yhat.length) return { error: 'Actual and predicted lists must be the same length.' }
   if (!y.length) return { error: 'Enter at least one value.' }

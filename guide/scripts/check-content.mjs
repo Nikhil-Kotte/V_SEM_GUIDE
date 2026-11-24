@@ -16,8 +16,7 @@ const svgKeys = [...readFileSync(src('components/svg/index.js'), 'utf8').matchAl
 const simKeys = [...readFileSync(src('sims/registry.js'), 'utf8').matchAll(/^\s*'([^']+)':/gm)].map((m) => m[1])
 
 // Topics the user's syllabus does NOT include (Kafka and secondary sorting are back in scope with BDA Units II and III). Old papers asked these; they must not sneak back in.
-// (Access matrix and deadlock detection were allowed back in: they are asked under "basic security
-// mechanisms" and "deadlock recovery" in the user's portion; RAID too, since OS Class Test II asked it.)
+
 const EXCLUDED = [/\bSCTP\b/, /spark sql/i, /\bMLlib\b/, /\bGraphX\b/, /\bICMP\b/]
 
 for (const [subject, units] of Object.entries(syllabus)) {

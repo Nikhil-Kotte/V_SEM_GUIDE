@@ -55,6 +55,7 @@ export default {
       { h: 'Strategic approach (generic characteristics)' },
       { ul: ['Do effective **technical reviews** first; many errors are removed before testing.', 'Testing begins at the **component level** and works outward.', 'Different techniques suit different points in time.', 'Testing is done by the developer **and** (for large projects) an **independent test group** (ITG).', 'Testing and **debugging** are different activities, but debugging must fit into any strategy.'] },
       { img: 'se-t-img19' },
+      { img: 'se-test-steps' },
       { h: 'Strategic issues' },
       { ul: ['State requirements in quantifiable terms before testing starts.', 'State testing objectives explicitly.', 'Understand the users and build a profile for each category.', 'Plan for "rapid cycle testing".', 'Build robust software that tests itself (anti-bugging).', 'Use technical reviews as a filter before testing.', 'Use reviews to assess the test strategy and test cases.', 'Continuously improve the testing process.'] },
       { h: 'Test strategies for conventional software' },
@@ -62,6 +63,8 @@ export default {
       'Tests one module in isolation: interface, local data structures, boundary conditions, independent paths and error-handling paths. A **driver** (fake caller) and **stubs** (fake called modules) are needed. Unit testing is not always possible when a module depends on hardware or other modules that don\'t exist yet; stubs then imitate them.',
       { h: 'Integration testing' },
       { ul: ['**Big bang**: combine everything at once. Chaos; errors are hard to locate.', '**Top-down**: start from the main module, add subordinates (depth-first or breadth-first) using stubs.', '**Bottom-up**: start from low-level modules grouped into clusters, using drivers.', '**Sandwich**: top-down and bottom-up at the same time.', '**Regression testing** after each addition; **smoke testing** for daily builds.'] },
+      { img: 'se-top-down' },
+      { img: 'se-bottom-up' },
       { img: 'se-t-img9' },
       { h: 'Validation and system testing' },
       'See their own topics: validation checks the software meets the requirements; system testing checks it within the whole computer-based system.',
@@ -89,6 +92,7 @@ export default {
         ['When', 'Before beta', 'Before final release'],
         ['Feedback', 'Developers record errors directly', 'Users report problems'],
       ] } },
+      { img: 'se-alpha-beta' },
       { h: 'Who should do validation testing? (Nov \'25)' },
       'The **users/customer** (or an independent test group acting for them). Developers know how the software is meant to be used, so they test the paths they designed. Users bring real expectations and data and will find mismatches with their needs. Involving users early (in release testing and prototypes) catches requirement misunderstandings before they are expensive to fix.',
     ],
@@ -109,12 +113,10 @@ export default {
         ['**Deployment (configuration) testing**', 'Works on every target platform/environment', 'Chrome, Firefox, mobile; install/uninstall'],
       ] } },
       'Other system-level tests: load, usability, compatibility, installation, reliability.',
-      { h: 'Debugging' },
-      'Testing finds symptoms; **debugging** finds and removes the cause. Approaches: **brute force** (dumps, print statements), **backtracking** (trace backwards from the symptom), **cause elimination** (hypothesise causes and test to rule them out, binary partitioning).',
     ],
     terms: [['Stress test', 'Running the system with abnormal quantity, frequency or volume of resources.'], ['Recovery test', 'Forcing failures to verify recovery.']],
-    exam: 'Define system testing, then the five types in a table with examples. Add debugging approaches if asked "system testing and debugging".',
-    revise: ['Recovery, security, stress, performance, deployment', 'Debugging: brute force, backtracking, cause elimination'],
+    exam: 'Define system testing, then the five types in a table with examples.',
+    revise: ['Recovery, security, stress, performance, deployment'],
   },
 
   'se.u5.whitebox': {
@@ -179,6 +181,7 @@ export default {
     oneLine: 'Manual testing is done by a person following steps; automated testing uses scripts and tools to run tests repeatedly and quickly.',
     blocks: [
       { def: 'Manual and automated testing', text: '**Manual testing** is testing in which a **human tester executes the test cases** step by step and compares actual with expected results, without tools. **Automated testing** uses **software tools and scripts to execute tests**, compare outcomes and report results, so tests can be repeated quickly and consistently.' },
+      { img: 'se-automation-process' },
       { table: { head: ['Basis', 'Manual testing', 'Automated testing'], rows: [
         ['Execution', 'By a human tester', 'By scripts and tools (Selenium, JUnit, pytest)'],
         ['Initial cost', 'Low', 'High (writing scripts, tools)'],

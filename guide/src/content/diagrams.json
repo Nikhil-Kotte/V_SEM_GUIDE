@@ -1,301 +1,4 @@
 {
- "os-addr-translation": {
-  "file": "diagrams/os/os-addr-translation.webp",
-  "caption": "Dynamic relocation: the MMU adds the relocation register (14000) to every logical address (346) to get the physical address (14346).",
-  "credit": "OS Unit-3 slides, slide 34",
-  "syllabusId": "os.u3.address-translation",
-  "verified": true,
-  "w": 1300,
-  "h": 796
- },
- "os-paging-model": {
-  "file": "diagrams/os/os-paging-model.webp",
-  "caption": "Paging in one picture: a process is cut into equal pages, memory into equal frames, and any page can sit in any free frame.",
-  "credit": "OS Unit-3 slides, slide 58",
-  "syllabusId": "os.u3.paging",
-  "verified": true,
-  "w": 1005,
-  "h": 526
- },
- "os-paging-hw": {
-  "file": "diagrams/os/os-paging-hw.webp",
-  "caption": "Paging hardware: the page number *p* indexes the page table to get frame *f*; the offset *d* is copied as-is.",
-  "credit": "OS Unit-3 slides, slide 63",
-  "syllabusId": "os.u3.paging",
-  "verified": true,
-  "w": 1206,
-  "h": 643
- },
- "os-paging-example": {
-  "file": "diagrams/os/os-paging-example.webp",
-  "caption": "Paging example: a 16-byte logical memory with 4-byte pages mapped into a 32-byte physical memory through the page table (5, 6, 1, 2).",
-  "credit": "OS Unit-3 slides, slide 65",
-  "syllabusId": "os.u3.paging",
-  "verified": true,
-  "w": 1197,
-  "h": 902
- },
- "os-tlb": {
-  "file": "diagrams/os/os-tlb.webp",
-  "caption": "Paging hardware with a TLB: on a TLB hit the frame number comes straight from the TLB; on a miss the page table is consulted.",
-  "credit": "OS Unit-3 slides, slide 70",
-  "syllabusId": "os.u3.paging",
-  "verified": true,
-  "w": 1188,
-  "h": 688
- },
- "os-valid-bit": {
-  "file": "diagrams/os/os-valid-bit.webp",
-  "caption": "Valid (v) / invalid (i) bit in the page table: pages 6 and 7 are not part of the process, so touching them traps.",
-  "credit": "OS Unit-3 slides, slide 74",
-  "syllabusId": "os.u3.sharing-permissions",
-  "verified": true,
-  "w": 1197,
-  "h": 585
- },
- "os-page-fault": {
-  "file": "diagrams/os/os-page-fault.webp",
-  "caption": "Steps in handling a page fault: trap → find the page on disk → load it into a free frame → fix the page table → restart the instruction.",
-  "credit": "OS Unit-3 slides, slide 79",
-  "syllabusId": "os.u3.page-faults",
-  "verified": true,
-  "w": 1129,
-  "h": 787
- },
- "os-seg-hw": {
-  "file": "diagrams/os/os-seg-hw.webp",
-  "caption": "Segmentation hardware: the segment number picks a (limit, base) pair; the offset must be less than the limit, then base + offset is the physical address.",
-  "credit": "OS Unit-3 slides, slide 85",
-  "syllabusId": "os.u3.segmentation",
-  "verified": true,
-  "w": 1193,
-  "h": 732
- },
- "os-page-replacement": {
-  "file": "diagrams/os/os-page-replacement.webp",
-  "caption": "Page replacement: swap out a victim page, mark it invalid, swap in the needed page, reset the page table.",
-  "credit": "OS Unit-3 slides, slide 94",
-  "syllabusId": "os.u3.page-replacement",
-  "verified": true,
-  "w": 1271,
-  "h": 785
- },
- "os-swapping": {
-  "file": "diagrams/os/os-swapping.webp",
-  "caption": "Swapping: a whole process is moved out to secondary memory and another is brought into main memory.",
-  "credit": "OS Unit-3 slides, slide 31",
-  "syllabusId": "os.u3.swapping",
-  "verified": true,
-  "w": 1188,
-  "h": 794
- },
- "os-disk-fcfs": {
-  "file": "diagrams/os/os-disk-fcfs.webp",
-  "caption": "FCFS disk scheduling for queue 98, 183, 37, 122, 14, 124, 65, 67 with head at 53: total head movement 640 cylinders.",
-  "credit": "OS Unit-3 slides, slide 130",
-  "syllabusId": "os.u3.disk-scheduling",
-  "verified": true,
-  "w": 1300,
-  "h": 1253
- },
- "os-disk-sstf": {
-  "file": "diagrams/os/os-disk-sstf.webp",
-  "caption": "SSTF on the same queue: always serve the nearest request. Total head movement 236 cylinders.",
-  "credit": "OS Unit-3 slides, slide 133",
-  "syllabusId": "os.u3.disk-scheduling",
-  "verified": true,
-  "w": 1296,
-  "h": 1103
- },
- "os-disk-scan": {
-  "file": "diagrams/os/os-disk-scan.webp",
-  "caption": "SCAN (elevator) moving towards 0 first: the head sweeps to the end, then reverses. Total 236 cylinders.",
-  "credit": "OS Unit-3 slides, slide 136",
-  "syllabusId": "os.u3.disk-scheduling",
-  "verified": true,
-  "w": 1300,
-  "h": 1244
- },
- "os-disk-cscan": {
-  "file": "diagrams/os/os-disk-cscan.webp",
-  "caption": "C-SCAN: sweep one way to the end, jump back to the other end, and continue in the same direction. Total 382 (this figure counts the return jump).",
-  "credit": "OS Unit-3 slides, slide 139",
-  "syllabusId": "os.u3.disk-scheduling",
-  "verified": true,
-  "w": 976,
-  "h": 798
- },
- "os-disk-clook": {
-  "file": "diagrams/os/os-disk-clook.webp",
-  "caption": "C-LOOK: go up only as far as the last request (183), jump back to the lowest pending request (14), and continue upwards.",
-  "credit": "OS Unit-3 slides, slide 144",
-  "syllabusId": "os.u3.disk-scheduling",
-  "verified": true,
-  "w": 1174,
-  "h": 720
- },
- "os-demand-paging": {
-  "file": "diagrams/os/os-demand-paging.webp",
-  "caption": "Demand paging: only pages A, C and F are in memory (valid); the rest stay on disk until they are needed.",
-  "credit": "OS Unit-3 slides, slide 78",
-  "syllabusId": "os.u3.page-faults",
-  "verified": true,
-  "w": 869,
-  "h": 612
- },
- "os-page-table": {
-  "file": "diagrams/os/os-page-table.webp",
-  "caption": "Free-frame list before (a) and after (b) a new 4-page process is loaded: pages land in frames 14, 13, 18 and 20.",
-  "credit": "OS Unit-3 slides, slide 67",
-  "syllabusId": "os.u3.paging",
-  "verified": true,
-  "w": 1075,
-  "h": 643
- },
- "os-many-to-one": {
-  "file": "diagrams/os/os-many-to-one.webp",
-  "caption": "Many-to-one model: many user threads share one kernel thread, so one blocking call blocks them all.",
-  "credit": "OS Unit-4 slides, slide 18",
-  "syllabusId": "os.u4.threads",
-  "verified": true,
-  "w": 758,
-  "h": 564
- },
- "os-one-to-one": {
-  "file": "diagrams/os/os-one-to-one.webp",
-  "caption": "One-to-one model: every user thread gets its own kernel thread (Linux, Windows).",
-  "credit": "OS Unit-4 slides, slide 19",
-  "syllabusId": "os.u4.threads",
-  "verified": true,
-  "w": 697,
-  "h": 497
- },
- "os-many-to-many": {
-  "file": "diagrams/os/os-many-to-many.webp",
-  "caption": "Many-to-many model: many user threads are multiplexed onto a smaller or equal number of kernel threads.",
-  "credit": "OS Unit-4 slides, slide 20",
-  "syllabusId": "os.u4.threads",
-  "verified": true,
-  "w": 668,
-  "h": 506
- },
- "os-bounded-buffer": {
-  "file": "diagrams/os/os-bounded-buffer.webp",
-  "caption": "Bounded buffer: the producer fills slots, the consumer empties them, and the buffer has only *n* slots.",
-  "credit": "OS Unit-4 slides, slide 59",
-  "syllabusId": "os.u4.classical",
-  "verified": true,
-  "w": 920,
-  "h": 326
- },
- "os-rag": {
-  "file": "diagrams/os/os-rag.webp",
-  "caption": "A resource allocation graph with no cycle, so no deadlock. Request edges point P → R; assignment edges point R → P.",
-  "credit": "OS Unit-4 slides, slide 83",
-  "syllabusId": "os.u4.rag",
-  "verified": true,
-  "w": 616,
-  "h": 564
- },
- "os-rag-deadlock": {
-  "file": "diagrams/os/os-rag-deadlock.webp",
-  "caption": "Top: a RAG with a cycle and a deadlock. Bottom: a RAG with a cycle but no deadlock, because R1 and R2 have spare instances.",
-  "credit": "OS Unit-4 slides, slide 84",
-  "syllabusId": "os.u4.rag",
-  "verified": true,
-  "w": 958,
-  "h": 1030
- },
- "os-safe-state": {
-  "file": "diagrams/os/os-safe-state.webp",
-  "caption": "Safe, unsafe and deadlocked states: deadlock lies inside the unsafe region; staying in safe states guarantees no deadlock.",
-  "credit": "OS Unit-4 slides, slide 92",
-  "syllabusId": "os.u4.deadlock-avoidance",
-  "verified": true,
-  "w": 1048,
-  "h": 679
- },
- "os-contiguous": {
-  "file": "diagrams/os/os-contiguous.webp",
-  "caption": "Contiguous allocation: each file occupies consecutive blocks; the directory stores the start block and length.",
-  "credit": "OS Unit-5 slides, slide 15",
-  "syllabusId": "os.u5.allocation",
-  "verified": true,
-  "w": 706,
-  "h": 652
- },
- "os-linked": {
-  "file": "diagrams/os/os-linked.webp",
-  "caption": "Linked allocation: each block holds a pointer to the next block of the file.",
-  "credit": "OS Unit-5 slides, slide 17",
-  "syllabusId": "os.u5.allocation",
-  "verified": true,
-  "w": 1300,
-  "h": 675
- },
- "os-indexed": {
-  "file": "diagrams/os/os-indexed.webp",
-  "caption": "Indexed allocation: one index block holds the addresses of all the file's data blocks (file jeep → index block 19).",
-  "credit": "OS Unit-5 slides, slide 21",
-  "syllabusId": "os.u5.allocation",
-  "verified": true,
-  "w": 1300,
-  "h": 652
- },
- "os-dir-single": {
-  "file": "diagrams/os/os-dir-single.webp",
-  "caption": "Single-level directory: every file of every user sits in one directory.",
-  "credit": "OS Unit-5 slides, slide 33",
-  "syllabusId": "os.u5.directory",
-  "verified": true,
-  "w": 864,
-  "h": 362
- },
- "os-dir-two": {
-  "file": "diagrams/os/os-dir-two.webp",
-  "caption": "Two-level directory: a master file directory points to a separate user file directory for each user.",
-  "credit": "OS Unit-5 slides, slide 35",
-  "syllabusId": "os.u5.directory",
-  "verified": true,
-  "w": 1228,
-  "h": 373
- },
- "os-dir-tree": {
-  "file": "diagrams/os/os-dir-tree.webp",
-  "caption": "Tree-structured directory: directories can contain subdirectories, giving every file a path.",
-  "credit": "OS Unit-5 slides, slide 37",
-  "syllabusId": "os.u5.directory",
-  "verified": true,
-  "w": 1030,
-  "h": 679
- },
- "os-dir-acyclic": {
-  "file": "diagrams/os/os-dir-acyclic.webp",
-  "caption": "Acyclic-graph directory: a file or directory can be shared (linked) from two places, but cycles are not allowed.",
-  "credit": "OS Unit-5 slides, slide 39",
-  "syllabusId": "os.u5.directory",
-  "verified": true,
-  "w": 724,
-  "h": 643
- },
- "os-dir-general": {
-  "file": "diagrams/os/os-dir-general.webp",
-  "caption": "General-graph directory: links may create cycles, so the OS needs garbage collection and cycle-safe traversal.",
-  "credit": "OS Unit-5 slides, slide 41",
-  "syllabusId": "os.u5.directory",
-  "verified": true,
-  "w": 869,
-  "h": 630
- },
- "os-attacks": {
-  "file": "diagrams/os/os-attacks.webp",
-  "caption": "Masquerade: Darth sends a message that appears to come from Bob. This is one of the standard security attacks.",
-  "credit": "OS Unit-5 slides, slide 48",
-  "syllabusId": "os.u5.threats",
-  "verified": true,
-  "w": 922,
-  "h": 517
- },
  "se-cohesion-types": {
   "file": "diagrams/se/se-cohesion-types.webp",
   "caption": "Cohesion from best to worst: functional, sequential, communicational, procedural, temporal, logical, coincidental.",
@@ -836,40 +539,463 @@
   "w": 960,
   "h": 720
  },
- "os-disk-pack": {
-  "file": "diagrams/os/os-disk-pack.webp",
-  "caption": "Disk pack (moving-head disk): platters on a spindle, each surface divided into tracks and sectors; the same track on every platter forms a cylinder; the arm assembly moves all r/w heads together.",
-  "credit": "OS Unit-3 slides, slide 118",
-  "syllabusId": "os.u3.disk-structure",
+ "se-xp-loops": {
+  "file": "diagrams/se/se-xp-loops.webp",
+  "caption": "XP planning and feedback loops: release plan (months) → iteration plan (weeks) → acceptance test (days) → stand-up (one day) → pair negotiation (hours) → unit test (minutes) → pair programming and code (seconds).",
+  "credit": "SE agile model slides, slide 21",
+  "syllabusId": "se.u2.xp",
   "verified": true,
-  "w": 814,
+  "w": 1076,
+  "h": 1080
+ },
+ "se-user-story": {
+  "file": "diagrams/se/se-user-story.webp",
+  "caption": "A user story card: \"As a <role>, I want <goal>, so that <benefit>\", with acceptance criteria that tell when the story is done.",
+  "credit": "SE Unit-2 agile slides, slide 39",
+  "syllabusId": "se.u2.xp",
+  "verified": true,
+  "w": 1500,
+  "h": 900
+ },
+ "se-crc-card": {
+  "file": "diagrams/se/se-crc-card.webp",
+  "caption": "A CRC (class–responsibility–collaborator) index card: class name on top, its responsibilities on the left and the classes it collaborates with on the right.",
+  "credit": "SE Unit-2 agile slides, slide 38",
+  "syllabusId": "se.u2.xp",
+  "verified": true,
+  "w": 1024,
+  "h": 603
+ },
+ "se-scrum-framework": {
+  "file": "diagrams/se/se-scrum-framework.webp",
+  "caption": "Scrum framework: roles (product owner, scrum master, development team), events (sprint planning, daily scrum, sprint review, retrospective) and artifacts (product backlog, sprint backlog, increment).",
+  "credit": "SE Unit-2 agile slides, slide 64",
+  "syllabusId": "se.u2.scrum",
+  "verified": true,
+  "w": 956,
+  "h": 536
+ },
+ "se-burndown": {
+  "file": "diagrams/se/se-burndown.webp",
+  "caption": "A product burndown chart: remaining work (points) per sprint, estimated vs real burndown, with team velocity.",
+  "credit": "SE Unit-2 agile slides, slide 92",
+  "syllabusId": "se.u2.scrum",
+  "verified": true,
+  "w": 1094,
+  "h": 626
+ },
+ "se-moscow": {
+  "file": "diagrams/se/se-moscow.webp",
+  "caption": "MoSCoW prioritisation used in DSDM: Must have, Should have, Could have, Won't have (this time).",
+  "credit": "SE agile model slides, slide 51",
+  "syllabusId": "se.u2.dsdm",
+  "verified": true,
+  "w": 1006,
+  "h": 583
+ },
+ "se-re-process": {
+  "file": "diagrams/se/se-re-process.webp",
+  "caption": "Requirements engineering process: feasibility study (→ feasibility report), then requirements gathering ⇄ analysis ⇄ specification, ending in the SRS document.",
+  "credit": "SE Unit-2 Part-1 slides, page 6",
+  "syllabusId": "se.u2.problem-analysis",
+  "verified": true,
+  "w": 1800,
+  "h": 896
+ },
+ "se-winwin": {
+  "file": "diagrams/se/se-winwin.webp",
+  "caption": "Boehm's WinWin spiral for negotiation: identify stakeholders → identify their win conditions → reconcile win conditions → evaluate alternatives and risks → define the next level → validate → review and commit.",
+  "credit": "SE Unit-2 notes (PDF), page 122",
+  "syllabusId": "se.u2.negotiating",
+  "verified": true,
+  "w": 1704,
+  "h": 1080
+ },
+ "se-traceability": {
+  "file": "diagrams/se/se-traceability.webp",
+  "caption": "Generic traceability table: requirements (R01…Rnn) against aspects of the system or its environment (A01…Aii); a tick marks where a requirement is related.",
+  "credit": "SE Unit-2 requirements engineering slides, slide 20",
+  "syllabusId": "se.u2.validating",
+  "verified": true,
+  "w": 944,
+  "h": 649
+ },
+ "se-srs-users": {
+  "file": "diagrams/se/se-srs-users.webp",
+  "caption": "Users of an SRS: customers, managers, system engineers, system test engineers and maintenance engineers, and what each uses it for.",
+  "credit": "SE Unit-2 Part-1 slides, page 50",
+  "syllabusId": "se.u2.srs-value",
+  "verified": true,
+  "w": 1800,
+  "h": 1370
+ },
+ "se-srs-structure": {
+  "file": "diagrams/se/se-srs-structure.webp",
+  "caption": "Structure of an SRS (IEEE style): introduction, overall description, system features and requirements, and delivery for approval.",
+  "credit": "SE Unit-2 SRS slides, slide 3",
+  "syllabusId": "se.u2.req-spec",
+  "verified": true,
+  "w": 1600,
+  "h": 853
+ },
+ "se-cone": {
+  "file": "diagrams/se/se-cone.webp",
+  "caption": "Cone of uncertainty: early estimates can be off by 4× either way; accuracy improves as the project moves from feasibility to accepted software.",
+  "credit": "SE Unit-3 (A) slides, slide 12",
+  "syllabusId": "se.u3.effort",
+  "verified": true,
+  "w": 1800,
+  "h": 1571
+ },
+ "se-wbs": {
+  "file": "diagrams/se/se-wbs.webp",
+  "caption": "Work breakdown structure: \"Build communications software\" split into system planning (1.0), system design (2.0), coding, testing and delivery, each with numbered sub-tasks.",
+  "credit": "SE Unit-2/3 notes (PDF), page 66",
+  "syllabusId": "se.u3.schedule-staffing",
+  "verified": true,
+  "w": 1632,
+  "h": 962
+ },
+ "se-activity-network": {
+  "file": "diagrams/se/se-activity-network.webp",
+  "caption": "Activity network with durations: tasks 1.1…3.6 from START to FINISH; the longest path is the critical path.",
+  "credit": "SE Unit-2/3 notes (PDF), page 60",
+  "syllabusId": "se.u3.schedule-staffing",
+  "verified": true,
+  "w": 1493,
+  "h": 1152
+ },
+ "se-comm-lines": {
+  "file": "diagrams/se/se-comm-lines.webp",
+  "caption": "Why adding people adds effort: n people have n(n−1)/2 lines of communication (2 → 1, 3 → 3, 4 → 6, 5 → 10).",
+  "credit": "SE Unit-2/3 notes (PDF), page 73",
+  "syllabusId": "se.u3.schedule-staffing",
+  "verified": true,
+  "w": 1488,
+  "h": 1081
+ },
+ "se-chief-programmer": {
+  "file": "diagrams/se/se-chief-programmer.webp",
+  "caption": "Chief programmer team: chief programmer, assistant chief programmer, senior and junior programmers, with librarian, administration and test team support.",
+  "credit": "SE Unit-2/3 notes (PDF), page 79",
+  "syllabusId": "se.u3.schedule-staffing",
+  "verified": true,
+  "w": 1608,
+  "h": 1044
+ },
+ "se-risk-tree": {
+  "file": "diagrams/se/se-risk-tree.webp",
+  "caption": "Boehm's risk management breakdown: risk assessment (identification, analysis, prioritisation) and risk control (reduction, management planning, resolution) with their techniques.",
+  "credit": "SE Unit-2/3 notes (PDF), page 108",
+  "syllabusId": "se.u3.risk",
+  "verified": true,
+  "w": 1800,
+  "h": 1152
+ },
+ "se-cocomo-phases": {
+  "file": "diagrams/se/se-cocomo-phases.webp",
+  "caption": "Six phases of the COCOMO model: planning and requirements → system design → detailed design → module code and test → integration and test → cost constructive model.",
+  "credit": "SE Unit 3 notes (docx)",
+  "syllabusId": "se.u3.cocomo",
+  "verified": true,
+  "w": 1300,
+  "h": 1283
+ },
+ "se-modularity-cost": {
+  "file": "diagrams/se/se-modularity-cost.webp",
+  "caption": "Modularity and software cost: cost per module falls and integration cost rises as modules increase; the total is lowest in a middle region M.",
+  "credit": "SE Unit 4 Function notes (docx)",
+  "syllabusId": "se.u4.coupling-cohesion",
+  "verified": true,
+  "w": 1048,
+  "h": 596
+ },
+ "se-module-coupling": {
+  "file": "diagrams/se/se-module-coupling.webp",
+  "caption": "Module coupling: (a) uncoupled, no dependencies; (b) loosely coupled, some dependencies; (c) highly coupled, many dependencies.",
+  "credit": "SE Unit 4 notes (docx)",
+  "syllabusId": "se.u4.coupling-cohesion",
+  "verified": true,
+  "w": 1080,
+  "h": 540
+ },
+ "se-sc-symbols": {
+  "file": "diagrams/se/se-sc-symbols.webp",
+  "caption": "Structure chart symbols: module (box), call (arrow), data couple (hollow circle), control flag (filled circle), loop (curved arrow) and decision (diamond).",
+  "credit": "SE Unit 4 notes (docx)",
+  "syllabusId": "se.u4.function-oriented",
+  "verified": true,
+  "w": 720,
   "h": 720
  },
- "os-hdd-parts": {
-  "file": "diagrams/os/os-hdd-parts.webp",
-  "caption": "Inside a hard disk drive: the platter (disk) spins on the spindle while the actuator swings the arm to place the read/write head over the right track.",
-  "credit": "OS Unit-3 slides, slide 116",
-  "syllabusId": "os.u3.disk-structure",
+ "se-dfd-l1-result": {
+  "file": "diagrams/se/se-dfd-l1-result.webp",
+  "caption": "Level-1 DFD of the student result management system: login, marks, student, subject and user-account processes, and report generation.",
+  "credit": "SE Unit 4 notes (docx)",
+  "syllabusId": "se.u4.dfd",
+  "verified": true,
+  "w": 1080,
+  "h": 1035
+ },
+ "se-arch-context": {
+  "file": "diagrams/se/se-arch-context.webp",
+  "caption": "Architectural context diagram: the target system with superordinate systems above, subordinate systems below, actors on the left and peers on the right.",
+  "credit": "SE software architecture notes (PDF), page 22",
+  "syllabusId": "se.u4.architecture",
+  "verified": true,
+  "w": 969,
+  "h": 653
+ },
+ "se-sc-traditional": {
+  "file": "diagrams/se/se-sc-traditional.webp",
+  "caption": "Structure chart for a traditional (function-oriented) system: job management → read data, select function → develop cost, build order, send to production → compute modules.",
+  "credit": "SE software architecture notes (PDF), page 31",
+  "syllabusId": "se.u4.component-design",
+  "verified": true,
+  "w": 1474,
+  "h": 1272
+ },
+ "se-flowchart-constructs": {
+  "file": "diagrams/se/se-flowchart-constructs.webp",
+  "caption": "Structured programming constructs as flowcharts: sequence, if-then-else, selection (case) and repetition (do-while, repeat-until).",
+  "credit": "SE software architecture notes (PDF), page 41",
+  "syllabusId": "se.u4.component-design",
+  "verified": true,
+  "w": 1600,
+  "h": 994
+ },
+ "se-decision-table": {
+  "file": "diagrams/se/se-decision-table.webp",
+  "caption": "Decision table: conditions (customer type) on top, actions (discounts) below; each column is one rule.",
+  "credit": "SE software architecture notes (PDF), page 42",
+  "syllabusId": "se.u4.component-design",
+  "verified": true,
+  "w": 939,
+  "h": 853
+ },
+ "se-inspection-checklist": {
+  "file": "diagrams/se/se-inspection-checklist.webp",
+  "caption": "A code inspection checklist: names, design conformance, conditions, loops, boundary values, interfaces, error handling, duplication, security and defect recording.",
+  "credit": "SE Software Architecture notes (docx)",
+  "syllabusId": "se.u4.code-inspection",
+  "verified": true,
+  "w": 722,
+  "h": 621
+ },
+ "se-test-steps": {
+  "file": "diagrams/se/se-test-steps.webp",
+  "caption": "Software testing steps: unit tests on code, integration tests on design, high-order tests against requirements.",
+  "credit": "SE Unit V testing notes (PDF), page 5",
+  "syllabusId": "se.u5.strategies",
+  "verified": true,
+  "w": 1800,
+  "h": 549
+ },
+ "se-top-down": {
+  "file": "diagrams/se/se-top-down.webp",
+  "caption": "Top-down integration: start from main module M1 and integrate downwards (depth-first M1, M2, M5, M8… or breadth-first), using stubs for modules not yet built.",
+  "credit": "SE Unit V testing notes (PDF), page 11",
+  "syllabusId": "se.u5.strategies",
+  "verified": true,
+  "w": 1742,
+  "h": 843
+ },
+ "se-bottom-up": {
+  "file": "diagrams/se/se-bottom-up.webp",
+  "caption": "Bottom-up integration: low-level modules are combined into clusters, tested with drivers (D1–D3), then integrated upwards to Ma, Mb and Mc.",
+  "credit": "SE Unit V testing notes (PDF), page 13",
+  "syllabusId": "se.u5.strategies",
+  "verified": true,
+  "w": 1746,
+  "h": 809
+ },
+ "se-alpha-beta": {
+  "file": "diagrams/se/se-alpha-beta.webp",
+  "caption": "After unit, integration and system testing comes acceptance testing: alpha testing (at the developer's site) followed by beta testing (at the customer's site).",
+  "credit": "SE Testing Unit V notes (docx)",
+  "syllabusId": "se.u5.validation",
+  "verified": true,
+  "w": 900,
+  "h": 900
+ },
+ "se-automation-process": {
+  "file": "diagrams/se/se-automation-process.webp",
+  "caption": "Test automation process: test tool selection → define scope of automation → planning, design and development → test execution → maintenance.",
+  "credit": "SE Unit V testing notes (PDF), page 44",
+  "syllabusId": "se.u5.auto-manual",
+  "verified": true,
+  "w": 1800,
+  "h": 727
+ },
+ "se-layers": {
+  "file": "diagrams/se/se-layers.webp",
+  "caption": "Software engineering layers: a \"quality\" focus at the base, then process, methods and tools.",
+  "credit": "SE Unit-1 slides (PDF), page 17",
+  "syllabusId": "se.u1.practice",
+  "verified": true,
+  "w": 1800,
+  "h": 670
+ },
+ "se-bathtub": {
+  "file": "diagrams/se/se-bathtub.webp",
+  "caption": "Bathtub curve (failure curve for hardware): high infant mortality, a low steady period, then wear-out.",
+  "credit": "SE Unit-1 slides (PDF), page 9",
+  "syllabusId": "se.u1.practice",
+  "verified": true,
+  "w": 1800,
+  "h": 975
+ },
+ "se-failure-curves": {
+  "file": "diagrams/se/se-failure-curves.webp",
+  "caption": "Failure curves for software: software does not wear out (idealized curve), but each change introduces side effects, so the actual curve spikes and slowly rises — software deteriorates.",
+  "credit": "SE Unit-1 slides (PDF), page 10",
+  "syllabusId": "se.u1.practice",
+  "verified": true,
+  "w": 1800,
+  "h": 999
+ },
+ "se-process-framework": {
+  "file": "diagrams/se/se-process-framework.webp",
+  "caption": "Software process framework: umbrella activities over framework activities #1…#n, each made of software engineering actions with task sets (work tasks, work products, quality assurance points, milestones).",
+  "credit": "SE Unit-1 slides, slide 37",
+  "syllabusId": "se.u1.process",
+  "verified": true,
+  "w": 662,
+  "h": 1121
+ },
+ "se-process-flows": {
+  "file": "diagrams/se/se-process-flows.webp",
+  "caption": "Process flows: (a) linear, (b) iterative, (c) evolutionary and (d) parallel arrangement of communication, planning, modelling, construction and deployment.",
+  "credit": "SE Unit-1 slides, slide 40",
+  "syllabusId": "se.u1.generic-model",
+  "verified": true,
+  "w": 713,
+  "h": 792
+ },
+ "se-v-model": {
+  "file": "diagrams/se/se-v-model.webp",
+  "caption": "The V-model: requirements modelling, architectural design, component design and code generation on the left are verified by acceptance, system, integration and unit testing on the right.",
+  "credit": "SE Unit-1 slides, slide 52",
+  "syllabusId": "se.u1.waterfall",
+  "verified": true,
+  "w": 590,
+  "h": 613
+ },
+ "se-waterfall": {
+  "file": "diagrams/se/se-waterfall.webp",
+  "caption": "Waterfall model: requirement analysis → system design → implementation → testing → deployment → maintenance, each phase finishing before the next starts.",
+  "credit": "SE Unit-1 slides, slide 54",
+  "syllabusId": "se.u1.waterfall",
+  "verified": true,
+  "w": 1080,
+  "h": 722
+ },
+ "se-rad": {
+  "file": "diagrams/se/se-rad.webp",
+  "caption": "RAD model: modules developed in parallel by separate teams, each going through business, data and process modelling, application generation and testing & turnover.",
+  "credit": "SE Unit-1 slides, slide 62",
+  "syllabusId": "se.u1.rad",
   "verified": true,
   "w": 1300,
-  "h": 801
+  "h": 773
  },
- "os-track-sector": {
-  "file": "diagrams/os/os-track-sector.webp",
-  "caption": "A platter surface: concentric tracks, each divided into sectors (the smallest addressable unit).",
-  "credit": "OS Unit-3 slides, slide 117",
-  "syllabusId": "os.u3.disk-structure",
+ "se-incremental": {
+  "file": "diagrams/se/se-incremental.webp",
+  "caption": "The incremental model: staggered linear sequences of communication, planning, modelling, construction and deployment; each delivers an increment, so functionality grows over calendar time.",
+  "credit": "SE Unit-1 process notes (PDF), page 5",
+  "syllabusId": "se.u1.incremental",
+  "verified": true,
+  "w": 1800,
+  "h": 807
+ },
+ "se-prototyping": {
+  "file": "diagrams/se/se-prototyping.webp",
+  "caption": "The prototyping model: communication → quick design → modelling quick design → construction of prototype → deployment, delivery and feedback, round again.",
+  "credit": "SE Unit-1 slides (PDF), page 49",
+  "syllabusId": "se.u1.prototyping",
+  "verified": true,
+  "w": 1800,
+  "h": 1318
+ },
+ "se-spiral": {
+  "file": "diagrams/se/se-spiral.webp",
+  "caption": "The spiral model: starting at the centre, each loop passes through communication, planning, modelling, construction and deployment; the spiral grows outward with each iteration.",
+  "credit": "SE Unit-1 notes (PDF), page 65",
+  "syllabusId": "se.u1.spiral",
+  "verified": true,
+  "w": 1800,
+  "h": 866
+ },
+ "se-cost-of-change": {
+  "file": "diagrams/se/se-cost-of-change.webp",
+  "caption": "Cost of change against development progress: it rises steeply for conventional processes, stays lower for agile processes, and is ideally almost flat.",
+  "credit": "SE Unit-2 agile slides, slide 9",
+  "syllabusId": "se.u2.agility",
+  "verified": true,
+  "w": 815,
+  "h": 527
+ },
+ "se-xp": {
+  "file": "diagrams/se/se-xp.webp",
+  "caption": "The Extreme Programming process: planning (user stories, values, acceptance criteria, iteration plan) → design (simple design, CRC cards, spike solutions, refactoring) → coding (pair programming) → testing (unit tests, continuous integration, acceptance testing) → release of a software increment.",
+  "credit": "SE agile model slides, slide 30",
+  "syllabusId": "se.u2.xp",
+  "verified": true,
+  "w": 984,
+  "h": 656
+ },
+ "se-asd": {
+  "file": "diagrams/se/se-asd.webp",
+  "caption": "Adaptive Software Development: speculation (adaptive cycle planning, time-boxed release plan) → collaboration (requirements gathering, JAD, mini-specs) → learning (components implemented and tested, focus groups, formal technical reviews, postmortems).",
+  "credit": "SE agile model slides, slide 36",
+  "syllabusId": "se.u2.asd",
   "verified": true,
   "w": 1300,
-  "h": 754
+  "h": 1092
  },
- "os-boot": {
-  "file": "diagrams/os/os-boot.webp",
-  "caption": "Booting from disk: the bootstrap program in ROM reads the OS from the boot block on disk, loads it into RAM, and the OS starts the device drivers.",
-  "credit": "OS Unit-3 slides, slide 151",
-  "syllabusId": "os.u3.disk-management",
+ "se-scrum": {
+  "file": "diagrams/se/se-scrum.webp",
+  "caption": "Scrum process flow: product backlog (prioritised by the product owner) → sprint backlog → 30-day sprint with a 24-hour daily scrum meeting → potentially shippable product increment.",
+  "credit": "SE Unit-2 agile slides, slide 67",
+  "syllabusId": "se.u2.scrum",
   "verified": true,
-  "w": 1058,
-  "h": 813
+  "w": 990,
+  "h": 664
+ },
+ "se-dsdm": {
+  "file": "diagrams/se/se-dsdm.webp",
+  "caption": "DSDM life cycle: feasibility and business study (phases 1–2), functional model iteration (phase 3), design and build iteration (phase 4) and implementation (phase 5).",
+  "credit": "SE Unit-2 agile slides, slide 56",
+  "syllabusId": "se.u2.dsdm",
+  "verified": true,
+  "w": 971,
+  "h": 734
+ },
+ "se-fdd": {
+  "file": "diagrams/se/se-fdd.webp",
+  "caption": "Feature Driven Development: develop an overall model → build a features list → plan by feature → design by feature → build by feature (the last two repeat per feature).",
+  "credit": "SE Unit-2 agile slides, slide 96",
+  "syllabusId": "se.u2.fdd",
+  "verified": true,
+  "w": 1082,
+  "h": 558
+ },
+ "se-test-spiral": {
+  "file": "diagrams/se/se-test-spiral.webp",
+  "caption": "Testing strategy spiral: unit testing at the vortex (code), then integration testing (design), validation testing (requirements) and system testing (system engineering).",
+  "credit": "SE Unit V testing notes (PDF), page 3",
+  "syllabusId": "se.u5.strategies",
+  "verified": true,
+  "w": 1569,
+  "h": 500
+ },
+ "se-rollback": {
+  "file": "diagrams/se/se-rollback.webp",
+  "caption": "Deployment with rollback: artifact creation → deployment → check metrics → finish deployment, or roll back and mark the deployment failed.",
+  "credit": "SE Testing Unit V notes (docx)",
+  "syllabusId": "se.u5.deployment",
+  "verified": true,
+  "w": 1255,
+  "h": 335
  }
 }

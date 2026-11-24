@@ -12,6 +12,7 @@ export default {
         'Software **does not wear out**, but it **deteriorates**: each change can introduce side-effect defects, so the actual failure curve has spikes and slowly rises.',
         'Although the industry moves toward component-based construction, most software is still **custom built**.',
       ] },
+      { img: 'se-bathtub' },
       { img: 'se-failure-curves' },
       { h: 'The dual role of software' },
       'Software is a **product** (it transforms, produces, manages and displays information) and a **vehicle for delivering a product** (it controls the computer: operating systems, networks, tools that build other programs).',
@@ -107,7 +108,7 @@ export default {
         ['**Linear**', 'Each of the five activities once, in sequence', 'Waterfall'],
         ['**Iterative**', 'Repeats one or more activities before proceeding to the next', 'Incremental, RAD'],
         ['**Evolutionary**', 'Executes the activities in a circular manner; each circuit leads to a more complete version', 'Prototyping, spiral'],
-        ['**Parallel**', 'Executes one or more activities in parallel with others (e.g. modelling one part while constructing another)', 'Concurrent model'],
+        ['**Parallel**', 'Executes one or more activities in parallel with others (e.g. modelling one part while constructing another)', 'RAD (parallel teams)'],
       ] } },
       { h: 'Defining a framework activity and task sets' },
       'For a small, simple project, **communication** may be one action: make contact, discuss requirements, write a brief statement, review it. For a large, complex project it becomes six actions: **inception, elicitation, elaboration, negotiation, specification and validation**. A **task set** defines the actual work: the tasks, the work products, the quality assurance points and the milestones.',
@@ -235,7 +236,7 @@ export default {
   'se.u1.prototyping': {
     oneLine: 'Prototyping is an evolutionary model used when the customer has only general objectives or the developer is unsure about an algorithm, OS or interface: a quick design leads to a prototype that stakeholders evaluate, and the cycle repeats until the requirements are clear.',
     blocks: [
-      { def: 'Evolutionary process models', text: 'Iterative models that let software engineers **develop increasingly more complete versions** of the software. Used when business and product requirements change as development proceeds, or a limited version must be introduced to meet pressure. Examples: **prototyping**, **spiral** and the **concurrent** model.' },
+      { def: 'Evolutionary process models', text: 'Iterative models that let software engineers **develop increasingly more complete versions** of the software. Used when business and product requirements change as development proceeds, or a limited version must be introduced to meet pressure. Examples: **prototyping** and the **spiral** model.' },
       { def: 'Prototyping model', text: 'A model in which a **prototype (an early, working approximation of the system)** is built quickly so that the customer and developer can understand the requirements. It is used when the customer defines a set of **general objectives but not detailed input, processing or output requirements**, or when the developer is **unsure of the efficiency of an algorithm, the adaptability of an OS or the form of human–machine interaction**.' },
       { img: 'se-prototyping' },
       { table: { head: ['Phase', 'What happens'], rows: [
@@ -271,8 +272,6 @@ export default {
         { title: 'Advantages', items: ['High amount of **risk analysis**; risks are reduced before they become problems', 'Good for large and mission-critical projects', 'Additional functionality can be added later', 'Software is produced early in the life cycle; customer sees each circuit'] },
         { title: 'Disadvantages', items: ['Can be costly', 'Risk analysis needs highly specific expertise', 'Success depends heavily on the risk analysis phase', 'Hard to convince customers that the evolutionary approach is controllable', 'Does not work well for small projects'] },
       ] },
-      { h: 'The concurrent development model' },
-      'Also called **concurrent engineering**: framework activities and tasks are represented as **states** (none, awaiting changes, under development, under review, under revision, baselined, done). All activities exist concurrently in different states; events (e.g. an inconsistency found in a model) trigger transitions. It gives an **accurate picture of the current state** of a project and suits all types of development, but needs strong communication and tracking of many states.',
       { h: 'Prototyping and spiral for a project with unclear requirements and technical risks ("CampEdu")' },
       { table: { head: ['Concern', 'How prototyping addresses it', 'How the spiral addresses it'], rows: [
         ['**Unclear requirements**', 'Build a quick prototype of CampEdu\'s screens (registration, courses, timetable); students and staff try it, and feedback clarifies the real requirements; repeat until they agree', 'Each spiral circuit starts with communication and ends with customer evaluation, so requirements are refined loop by loop, starting with a concept and then a prototype'],
@@ -282,13 +281,13 @@ export default {
       'In short: prototyping removes **requirement uncertainty**, and the spiral (which can use prototyping inside its loops) also manages **technical risk** and covers the whole life cycle.',
       { tip: 'Class Test I question 4(a) (3 marks). Draw both models small, then answer with the table: requirements via prototype feedback; risks via the spiral\'s risk analysis in each loop.' },
     ],
-    terms: [['Risk-driven', 'Decisions guided by explicit risk analysis.'], ['Anchor point milestone', 'Checkpoint achieved on each pass of the spiral.'], ['Concurrent model', 'Activities as concurrent states with event-triggered transitions.']],
-    exam: 'Define the spiral model (Boehm), draw it and explain the activities in each loop with risk analysis, state when to use it, list advantages and disadvantages, and contrast it with prototyping. Mention the concurrent model.',
+    terms: [['Risk-driven', 'Decisions guided by explicit risk analysis.'], ['Anchor point milestone', 'Checkpoint achieved on each pass of the spiral.']],
+    exam: 'Define the spiral model (Boehm), draw it and explain the activities in each loop with risk analysis, state when to use it, list advantages and disadvantages, and contrast it with prototyping.',
     revise: ['Boehm; risk-driven; evolutionary', 'Each loop: communication, planning + risk analysis, modelling, construction, deployment', 'Concept → product → enhancement', 'Costly; needs risk expertise'],
   },
 
   'se.u1.specialized': {
-    oneLine: 'Specialized process models take on characteristics of the traditional models but are applied when a narrowly defined approach is chosen: component-based development (reuse of COTS components), the formal methods model (mathematical specification and verification, cleanroom) and aspect-oriented software development (crosscutting concerns as aspects); the Unified Process is also treated here.',
+    oneLine: 'Specialized process models take on characteristics of the traditional models but are applied when a narrowly defined approach is chosen: component-based development (reuse of COTS components), the formal methods model (mathematical specification and verification, cleanroom) and aspect-oriented software development (crosscutting concerns as aspects).',
     blocks: [
       { def: 'Specialized process models', text: 'Process models that **take on many of the characteristics of one or more traditional models** but are applied **when a specialized or narrowly defined software engineering approach is chosen**. The three types: **component-based development, the formal methods model and aspect-oriented software development**.' },
       { h: '1. Component-based development (CBD)' },
@@ -302,16 +301,13 @@ export default {
       { h: '3. Aspect-oriented software development (AOSD)' },
       { def: 'Aspect-oriented software development', text: 'A paradigm (often called **aspect-oriented programming, AOP**) that provides a process and methodological approach for **defining, specifying, designing and constructing aspects**: mechanisms beyond subroutines and inheritance for localising the expression of a **crosscutting concern**.' },
       { ul: ['**Crosscutting concerns** span the whole architecture: e.g. security, logging, transaction management, memory management, fault tolerance.', '**Aspectual requirements** define those crosscutting concerns that have an impact across the architecture.', 'AOSD adopts characteristics of both the **evolutionary** model (aspects identified, then built) and the **concurrent** model (aspects engineered independently of components, yet affecting them); asynchronous communication between the activities is essential.'] },
-      { h: 'The Unified Process (UP)' },
-      'A **use-case driven, architecture-centric, iterative and incremental** process closely aligned with **UML**. Phases:',
-      { img: 'se-up' },
       { h: 'Choosing a specialized model: a business application needed in a short time, with active user involvement and frequently changing requirements' },
       'The most suitable specialized model is **component-based development**:',
       { ul: ['**Short time**: assembling the application from **existing, tested components** (COTS: authentication, payment, reporting, CRM modules) is far faster than writing everything; reuse cuts cycle time and cost.', '**Active user involvement**: CBD is **evolutionary and iterative** (like the spiral); after each iteration users see working functionality and give feedback.', '**Frequently changing requirements**: a component-based architecture lets components be **replaced or added** without redesigning the whole system.', 'Why not the others: **formal methods** are slow, expensive and hard to explain to users; **AOSD** addresses crosscutting concerns, not speed or changing business features.'] },
       { tip: 'Class Test I question 5(b) (4 marks): name CBD, list its five steps, then justify against each of the three conditions (time, user involvement, changing requirements) and briefly reject the other two models. (If you argue for RAD, note that RAD itself is built on component reuse.)' },
     ],
     terms: [['COTS', 'Commercial off-the-shelf components.'], ['Cleanroom', 'Formal-methods variant emphasising defect prevention.'], ['Crosscutting concern', 'A concern (security, logging) spanning many modules.'], ['Aspect', 'A module that localises a crosscutting concern.']],
-    exam: 'Define specialized models; explain CBD (steps, diagram, pros and cons), formal methods (cleanroom, pros and cons) and AOSD (crosscutting concerns, aspects); outline the Unified Process phases; and choose and justify a model for a scenario.',
-    revise: ['CBD: research → integration issues → architecture → integrate → test', 'Formal: mathematical spec + verification; cleanroom', 'AOSD: crosscutting concerns as aspects', 'UP: inception, elaboration, construction, transition'],
+    exam: 'Define specialized models; explain CBD (steps, diagram, pros and cons), formal methods (cleanroom, pros and cons) and AOSD (crosscutting concerns, aspects); and choose and justify a model for a scenario.',
+    revise: ['CBD: research → integration issues → architecture → integrate → test', 'Formal: mathematical spec + verification; cleanroom', 'AOSD: crosscutting concerns as aspects'],
   },
 }

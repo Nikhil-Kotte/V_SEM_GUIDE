@@ -9,7 +9,6 @@
 
 const BANK = {
   se: 'PYQs/SE_PYQs_Unit_Wise.pdf',
-  os: 'PYQs/OS_Unitwise_Question_Bank.pdf',
   bda: 'PYQs/BDA_Unitwise_Questions.pdf',
 }
 
@@ -33,22 +32,6 @@ export const papers = [
   P('se-jun22', 'se', '2022-06', "Jun '22", BANK.se, '20CSC22'),
   P('se-dec21', 'se', '2021-12', "Dec '21", BANK.se, '20CSC22'),
 
-  // ---------- Operating Systems ----------
-  P('os-ct2', 'os', '2026-11', "Class Test II, Nov '26", 'PYQs/OS MIDS.pdf', '22CSC15N', 'mid'),
-  P('os-ct1', 'os', '2026-09', "Mid-1, Sep '26", 'PYQs/OS MIDS.pdf', '22CSC15N', 'mid'),
-  P('os-nov25', 'os', '2025-11', "Nov '25", 'PYQs/2025-26/Operating Systems 22CSC15N.pdf', '22CSC15N'),
-  P('os-may25', 'os', '2025-05', "May '25 (CSM)", BANK.os, '22CSC15N'),
-  P('os-dec24', 'os', '2024-12', "Dec '24", 'PYQs/2024-25/22CSC15N Operating Systems.pdf', '22CSC15N'),
-  P('os-jun24csm', 'os', '2024-06', "Jun '24 (CSM)", BANK.os, '20CSC20'),
-  P('os-jun24aiml', 'os', '2024-06', "Jun '24 (AIML)", BANK.os, '20CSC20'),
-  P('os-dec23', 'os', '2023-12', "Dec '23", 'PYQs/2023-24/Operating Systems 20CSC20.pdf', '20CSC20'),
-  P('os-jan23', 'os', '2023-01', "Dec '22–Jan '23 (CSE)", 'PYQs/2022-23/Operating Systems 20CSC20.pdf', '20CSC20'),
-  P('os-jan23it', 'os', '2023-01', "Jan '23 (IT)", BANK.os, '20CSC20'),
-  P('os-dec21cse', 'os', '2021-12', "Dec '21 (CSE)", BANK.os, '20CSC20'),
-  P('os-dec21it', 'os', '2021-12', "Dec '21 (IT)", BANK.os, '20CSC20'),
-  P('os-rtos-may26', 'os', '2026-05', "May '26 (ECE RTOS)", BANK.os, 'RTOS', 'related'),
-  P('os-rtos-may25', 'os', '2025-05', "May '25 (ECE RTOS)", BANK.os, 'RTOS', 'related'),
-  P('os-rtos-jun24', 'os', '2024-06', "Jun '24 (ECE RTOS)", BANK.os, 'RTOS', 'related'),
 
 
   // ---------- Fundamentals of Data Science ----------

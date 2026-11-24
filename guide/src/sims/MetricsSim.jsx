@@ -1,6 +1,5 @@
 import { useState } from 'react'
-import { regressionMetrics } from './lib/fds.js'
-import { parseNums } from './lib/os.js'
+import { regressionMetrics, parseNums } from './lib/fds.js'
 
 const f = (n) => (n == null ? 'n/a' : Number(n.toFixed(4)).toString())
 

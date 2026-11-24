@@ -9,13 +9,6 @@ const list = [
     load: () => import('./se/index.js'),
   },
   {
-    id: 'os', short: 'OS', code: '22CSC15N', name: 'Operating Systems',
-    exam: '2026-11-20',
-    blurb: 'Memory, disks, threads, deadlocks, files and security.',
-    accent: 'var(--coral)', tint: 'var(--coral-tint)', materialDir: 'Material/OS',
-    load: () => import('./os/index.js'),
-  },
-  {
     id: 'fds', short: 'FDS', code: '22CSC59', name: 'Fundamentals of Data Science',
     exam: '2026-11-28',
     blurb: 'pandas, cleaning, testing ideas, and machine learning.',

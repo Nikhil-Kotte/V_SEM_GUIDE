@@ -30,7 +30,6 @@ if (!syllabus[subject]) {
 
 const SUBJECT_WORDS = {
   se: 'software engineering',
-  os: 'operating system',
   fds: 'data science',
   bda: 'big data hadoop',
   pdt: 'design thinking',
@@ -65,7 +64,6 @@ const QUERY = {
   'se.u5.quality-concepts': 'software quality concepts',
   'se.u5.testing-process': 'software testing life cycle STLC process',
   'se.u5.auto-manual': 'manual testing vs automation testing',
-  'os.u3.sharing-permissions': 'shared pages protection bits paging',
   'fds.u1.what': 'what is data science',
   'fds.u1.where': 'applications of data science real world',
   'fds.u1.related-fields': 'data science vs statistics vs computer science',
@@ -92,17 +90,7 @@ const QUERY = {
   'fds.u3.stacking-splitting': 'numpy stack split arrays hstack vstack',
   'fds.u1.integration': 'data integration data preprocessing',
   'pdt.u2.empathize': 'empathize stage design thinking',
-  'os.u1.distributions': 'linux distributions explained',
-  'os.u1.kernel-approaches': 'monolithic kernel vs microkernel vs hybrid kernel',
-  'os.u3.address-translation': 'logical to physical address translation relocation register',
-  'os.u3.buffering': 'buffering in operating system single double circular buffer',
-  'os.u3.mm-syscalls': 'mmap system call linux memory',
-  'os.u4.thread-apis': 'pthread create join tutorial',
-  'os.u5.caching': 'page cache buffer cache file system',
   'se.u2.am': 'agile modeling principles Scott Ambler',
-  'sim:os-page-replacement': 'page replacement algorithms FIFO LRU optimal numerical',
-  'sim:os-disk-scheduling': 'disk scheduling algorithms FCFS SSTF SCAN C-SCAN numerical',
-  'sim:os-bankers': 'bankers algorithm numerical example',
   'sim:se-cocomo': 'COCOMO model numerical example software engineering',
   'sim:se-fp': 'function point analysis numerical example',
   'sim:se-cyclomatic': 'cyclomatic complexity numerical example',
@@ -188,7 +176,6 @@ function pick(results, query) {
 // The preferred channel teaches many courses, so its videos must clearly be about this topic:
 // the title names the subject, and most of the topic's own words are in it (whole words, plural or not).
 const SUBJECT_MARK = {
-  os: /operating system|os/i,
   se: /software engineering|se|software/i,
   fds: /data science|python|pandas|numpy|machine learning/i,
   bda: /big data|hadoop|spark|hive|pig|map ?reduce|hdfs|yarn/i,

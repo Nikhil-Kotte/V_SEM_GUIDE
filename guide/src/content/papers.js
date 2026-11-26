@@ -8,7 +8,6 @@
 //           'mid' = this semester's class test (mid-term) for the course; questions asked there rank first
 
 const BANK = {
-  se: 'PYQs/SE_PYQs_Unit_Wise.pdf',
   bda: 'PYQs/BDA_Unitwise_Questions.pdf',
 }
 
@@ -17,20 +16,6 @@ const P = (id, subject, date, label, source, course, relation = 'same', note) =>
 })
 
 export const papers = [
-  // ---------- Software Engineering ----------
-  P('se-ct2', 'se', '2026-11', "Class Test II, Nov '26", 'PYQs/SE MIDS.pdf', '22CSC21N', 'mid'),
-  P('se-ct1', 'se', '2026-09', "Class Test I, Sep '26", 'PYQs/SE MIDS.pdf', '22CSC21N', 'mid'),
-  P('se-nov25', 'se', '2025-11', "Nov '25", 'PYQs/2025-26/Software Engineering 22CSC21.pdf', '22CSC21'),
-  P('se-may25', 'se', '2025-05', "May '25", BANK.se, '22CSC21'),
-  P('se-dec24', 'se', '2024-12', "Dec '24", 'PYQs/2024-25/22CSC21 Software engineering.pdf', '22CSC21'),
-  P('se-jun24', 'se', '2024-06', "Jun '24", BANK.se, '20CSC22'),
-  P('se-dec23', 'se', '2023-12', "Dec '23", 'PYQs/2023-24/Software Engineering 20CSC22.pdf', '20CSC22'),
-  P('se-aug23', 'se', '2023-08', "Aug '23", BANK.se, '20CSC22'),
-  P('se-jun23', 'se', '2023-06', "Jun '23", BANK.se, '20CSC22'),
-  P('se-jan23', 'se', '2023-01', "Dec '22–Jan '23", 'PYQs/2022-23/Software Engineering 20CSC22.pdf', '20CSC22'),
-  P('se-aug22', 'se', '2022-08', "Aug '22", BANK.se, '20CSC22'),
-  P('se-jun22', 'se', '2022-06', "Jun '22", BANK.se, '20CSC22'),
-  P('se-dec21', 'se', '2021-12', "Dec '21", BANK.se, '20CSC22'),
 
 
 

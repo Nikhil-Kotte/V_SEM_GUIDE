@@ -20,56 +20,6 @@ export function FdsVenn() {
   )
 }
 
-export function FdsLifecycle() {
-  const id = 'fds-life'
-  const S = ['Define the problem', 'Collect data', 'Prepare / clean', 'Explore (EDA)', 'Model', 'Evaluate', 'Communicate and deploy']
-  const cx = 300, cy = 160, rx = 230, ry = 120
-  const pts = S.map((_, i) => { const a = (i / S.length) * 2 * Math.PI - Math.PI / 2; return [cx + Math.cos(a) * rx, cy + Math.sin(a) * ry] })
-  return (
-    <Svg w={600} h={320} id={id} label="The data science life cycle: define, collect, prepare, explore, model, evaluate, communicate and deploy, then repeat">
-      {pts.map(([x, y], i) => { const [x2, y2] = pts[(i + 1) % pts.length]; const k = 0.3; return <Arr key={i} id={id} x1={x + (x2 - x) * k} y1={y + (y2 - y) * k} x2={x + (x2 - x) * (1 - k)} y2={y + (y2 - y) * (1 - k)} color={C.blue} /> })}
-      {pts.map(([x, y], i) => <Box key={S[i]} x={x - 68} y={y - 17} w={136} h={34} fill={TINT[i % 6]} label={S[i]} size={11} />)}
-      <T x={cx} y={cy} weight={700}>iterative:</T><T x={cx} y={cy + 16} size={11}>new questions restart the cycle</T>
-    </Svg>
-  )
-}
-
-export function FdsDataTypes() {
-  const col = [['Structured', TINT[2], ['Fixed schema: rows and columns', 'Stored in RDBMS / spreadsheets', 'Queried with SQL', 'e.g. marks, attendance,', 'hospital records, sensor readings'], 'Easy to search and analyse'], ['Semi-structured', TINT[3], ['Tags or keys, flexible schema', 'JSON, XML, CSV, e-mail headers', 'NoSQL stores (MongoDB)', 'e.g. web logs, API data,', 'sensor messages with metadata'], 'Partly self-describing'], ['Unstructured', TINT[4], ['No predefined format', 'Text, images, audio, video', 'Data lakes, Hadoop, NoSQL', 'e.g. social-media posts, feedback,', 'scanned answer scripts, CCTV'], '≈80% of all data; hard to analyse']]
-  return (
-    <Svg w={630} h={250} id="fds-types" label="Structured, semi-structured and unstructured data compared">
-      {col.map(([t, f, items, foot], i) => (
-        <g key={t}>
-          <Box x={10 + i * 207} y={10} w={196} h={36} fill={f} label={t} size={13} />
-          <rect x={10 + i * 207} y={52} width={196} height={150} rx={8} fill="var(--surface)" stroke={C.line} />
-          {items.map((s, k) => <T key={s} x={108 + i * 207} y={78 + k * 26} size={10.5}>{s}</T>)}
-          <T x={108 + i * 207} y={228} size={11} weight={700} color={[C.green, C.gold, C.red][i]}>{foot}</T>
-        </g>
-      ))}
-    </Svg>
-  )
-}
-
-export function FdsPreprocess() {
-  const id = 'fds-pre'
-  const S = [['Data cleaning', 'missing values, noise,', 'duplicates, errors'], ['Data integration', 'merge sources; resolve', 'schema and value conflicts'], ['Data transformation', 'normalise, scale,', 'encode, aggregate'], ['Data reduction', 'fewer attributes (PCA,', 'feature selection) or rows'], ['Data discretization', 'continuous values', 'into intervals / labels']]
-  return (
-    <Svg w={640} h={190} id={id} label="Data preprocessing pipeline: cleaning, integration, transformation, reduction, discretization">
-      <Box x={4} y={60} w={70} h={50} fill="var(--surface)" label="Raw" sub="data" size={12} dash="5 3" />
-      {S.map(([t, a, b], i) => (
-        <g key={t}>
-          <Box x={88 + i * 108} y={50} w={100} h={70} fill={TINT[i]} label="" />
-          <T x={138 + i * 108} y={74} size={11} weight={700}>{t.split(' ')[0]}</T>
-          <T x={138 + i * 108} y={90} size={11} weight={700}>{t.split(' ')[1]}</T>
-          <T x={138 + i * 108} y={145} size={9.5}>{a}</T><T x={138 + i * 108} y={158} size={9.5}>{b}</T>
-          <Arr id={id} x1={i === 0 ? 74 : 80 + i * 108} y1={85} x2={86 + i * 108} y2={85} />
-        </g>
-      ))}
-      <T x={320} y={26} size={11} weight={700}>Each step improves data quality: accuracy, completeness, consistency</T>
-    </Svg>
-  )
-}
-
 export function FdsDikw() {
   const L = [['Wisdom', 'what to do: decisions'], ['Knowledge', 'how: patterns and rules'], ['Information', 'what: data with meaning'], ['Data', 'raw facts and numbers']]
   return (
@@ -90,61 +40,6 @@ export function FdsDikw() {
 
 // ============================ UNIT II ============================
 
-export function FdsAnalytics() {
-  const S = [['Descriptive', 'What happened?', 'reports, dashboards, totals'], ['Diagnostic', 'Why did it happen?', 'drill-down, correlation'], ['Predictive', 'What will happen?', 'regression, forecasting'], ['Prescriptive', 'What should we do?', 'optimisation']]
-  return (
-    <Svg w={620} h={270} id="fds-anl" label="The four types of analytics: descriptive, diagnostic, predictive and prescriptive, rising in value and difficulty">
-      <line x1={40} y1={240} x2={600} y2={240} stroke="currentColor" strokeWidth="1.4" />
-      <line x1={40} y1={240} x2={40} y2={14} stroke="currentColor" strokeWidth="1.4" />
-      <T x={320} y={262} size={11}>Difficulty / complexity →</T>
-      <g transform="translate(24 130) rotate(-90)"><T x={0} y={0} size={11}>Value →</T></g>
-      {S.map(([t, q, e], i) => (
-        <g key={t}>
-          <rect x={60 + i * 135} y={180 - i * 50} width={125} height={56 + i * 50} rx={6} fill={TINT[i]} stroke={C.line} />
-          <T x={122 + i * 135} y={200 - i * 50} weight={700}>{t}</T>
-          <T x={122 + i * 135} y={216 - i * 50} size={10.5} color={C.red}>{q}</T>
-          <T x={122 + i * 135} y={230 - i * 50} size={9.5}>{e}</T>
-        </g>
-      ))}
-    </Svg>
-  )
-}
-
-const curve = (f, x0, x1, y0, sc) => { let d = ''; for (let i = 0; i <= 60; i++) { const t = i / 60; const x = x0 + (x1 - x0) * t; d += `${i ? 'L' : 'M'} ${x} ${y0 - f(t) * sc} ` } return d }
-
-export function FdsSkew() {
-  const P = [['Negative (left) skew', (t) => Math.pow(t, 3) * Math.pow(1 - t, 0.8) * 9, 'mean < median < mode'], ['Symmetric (normal)', (t) => Math.exp(-((t - 0.5) ** 2) / 0.03), 'mean = median = mode'], ['Positive (right) skew', (t) => Math.pow(1 - t, 3) * Math.pow(t, 0.8) * 9, 'mode < median < mean']]
-  return (
-    <Svg w={630} h={200} id="fds-skew" label="Negative skew, symmetric and positive skew distributions with the order of mean, median and mode">
-      {P.map(([t, f, s], i) => (
-        <g key={t}>
-          <line x1={20 + i * 210} y1={150} x2={200 + i * 210} y2={150} stroke="currentColor" />
-          <path d={curve(f, 25 + i * 210, 195 + i * 210, 150, 110)} fill={TINT[i + 1]} fillOpacity=".7" stroke={C.blue} strokeWidth="2" />
-          <T x={110 + i * 210} y={172} weight={700} size={12}>{t}</T>
-          <T x={110 + i * 210} y={190} size={10.5} color={C.red}>{s}</T>
-        </g>
-      ))}
-    </Svg>
-  )
-}
-
-export function FdsCorrelation() {
-  const sets = [['Strong positive (r ≈ +0.9)', (x) => x * 0.9 + 0.05], ['No correlation (r ≈ 0)', () => null], ['Strong negative (r ≈ −0.9)', (x) => 0.95 - x * 0.9]]
-  const rnd = (i) => ((Math.sin(i * 12.9898) * 43758.5453) % 1 + 1) % 1
-  return (
-    <Svg w={630} h={210} id="fds-corr" label="Scatter plots of strong positive, zero and strong negative correlation">
-      {sets.map(([t, f], k) => (
-        <g key={t}>
-          <rect x={15 + k * 210} y={10} width={180} height={150} fill="var(--surface)" stroke={C.line} />
-          {Array.from({ length: 22 }, (_, i) => { const x = rnd(i + k * 7); const yv = f(x); const y = yv == null ? rnd(i * 3 + 1) : Math.min(1, Math.max(0, yv + (rnd(i + 50) - 0.5) * 0.18)); return <circle key={i} cx={25 + k * 210 + x * 160} cy={150 - y * 130} r={3.2} fill={C.blue} /> })}
-          <T x={105 + k * 210} y={182} weight={700} size={11.5}>{t}</T>
-        </g>
-      ))}
-      <T x={315} y={204} size={10.5}>r ranges from −1 (perfect negative) through 0 (no linear relation) to +1 (perfect positive)</T>
-    </Svg>
-  )
-}
-
 export function FdsBoxplot() {
   const X = (v) => 40 + (v - 10) * 30
   const q = { min: 12, q1: 15, med: 15, q3: 20, max: 25 }
@@ -160,23 +55,6 @@ export function FdsBoxplot() {
       <line x1={X(q.min)} y1={70} x2={X(q.min)} y2={90} stroke="currentColor" strokeWidth="1.6" />
       <line x1={X(q.max)} y1={70} x2={X(q.max)} y2={90} stroke="currentColor" strokeWidth="1.6" />
       <T x={310} y={182} size={10.5}>Complaints 12, 15, 15, 15, 18, 20, 25: long right whisker → positive skew; IQR = 20 − 15 = 5</T>
-    </Svg>
-  )
-}
-
-export function FdsNormal() {
-  const f = (z) => Math.exp(-z * z / 2)
-  const X = (z) => 310 + z * 80
-  let d = ''; for (let i = 0; i <= 120; i++) { const z = -3.5 + i * 7 / 120; d += `${i ? 'L' : 'M'} ${X(z)} ${170 - f(z) * 140} ` }
-  const band = (a, b, col) => { let p = `M ${X(a)} 170 `; for (let i = 0; i <= 40; i++) { const z = a + (b - a) * i / 40; p += `L ${X(z)} ${170 - f(z) * 140} ` } return <path d={p + `L ${X(b)} 170 Z`} fill={col} fillOpacity=".35" /> }
-  return (
-    <Svg w={620} h={230} id="fds-norm" label="Normal distribution with 68, 95 and 99.7 percent of values within one, two and three standard deviations">
-      {band(-3, 3, 'var(--yellow-tint)')}{band(-2, 2, 'var(--mint)')}{band(-1, 1, 'var(--blue-tint)')}
-      <path d={d} fill="none" stroke={C.blue} strokeWidth="2.4" />
-      <line x1={40} y1={170} x2={580} y2={170} stroke="currentColor" />
-      {[-3, -2, -1, 0, 1, 2, 3].map((z) => <T key={z} x={X(z)} y={186} size={10.5}>{z === 0 ? 'μ' : `μ${z > 0 ? '+' : '−'}${Math.abs(z)}σ`}</T>)}
-      <T x={310} y={120} weight={700} size={12}>68%</T>
-      <T x={310} y={206} size={11}>μ ± σ: 68%   ·   μ ± 2σ: 95%   ·   μ ± 3σ: 99.7%   (empirical rule)</T>
     </Svg>
   )
 }
@@ -262,23 +140,6 @@ export function FdsHypothesis() {
       <T x={525} y={135} size={10.5} weight={700} color={C.red}>reject H₀</T><T x={525} y={149} size={10} color={C.red}>α/2 = 2.5%</T>
       <T x={310} y={204} size={11}>Decision: if p-value ≤ α (0.05), reject H₀ in favour of H₁; otherwise fail to reject H₀.</T>
       <T x={310} y={222} size={10.5}>Type I error = rejecting a true H₀ (probability α); Type II error = failing to reject a false H₀ (β).</T>
-    </Svg>
-  )
-}
-
-export function FdsAnalysisTypes() {
-  const p = (cx, cy, k) => Array.from({ length: 14 }, (_, i) => { const a = Math.sin(i * 7.3 + k) * 0.5 + 0.5, b = Math.cos(i * 3.1 + k) * 0.5 + 0.5; return [cx + a * 120, cy + b * 90] })
-  return (
-    <Svg w={630} h={210} id="fds-uni" label="Univariate (one variable, histogram), bivariate (two variables, scatter plot) and multivariate (many variables, colour-coded scatter) analysis">
-      {[[18, 22, 34, 50, 40, 26, 14]].map((h) => h.map((v, i) => <rect key={i} x={25 + i * 24} y={130 - v * 2} width={22} height={v * 2} fill="var(--blue-tint)" stroke={C.blue} />))}
-      <line x1={20} y1={130} x2={200} y2={130} stroke="currentColor" />
-      {p(235, 35, 1).map(([x, y], i) => <circle key={i} cx={x} cy={130 - (y - 35) * 0.3 - (x - 235) * 0.6} r={3.2} fill={C.blue} />)}
-      <line x1={225} y1={130} x2={395} y2={130} stroke="currentColor" />
-      {p(440, 35, 2).map(([x, y], i) => <circle key={i} cx={x} cy={y} r={3.2 + (i % 3)} fill={[C.blue, C.red, C.green][i % 3]} fillOpacity=".8" />)}
-      <line x1={430} y1={130} x2={600} y2={130} stroke="currentColor" />
-      {[['Univariate', 'one variable: distribution', 'histogram, box plot'], ['Bivariate', 'two variables: relationship', 'scatter plot, correlation'], ['Multivariate', 'three or more variables', 'colour/size, pair plot, heat map']].map(([t, a, b], i) => (
-        <g key={t}><T x={110 + i * 205} y={156} weight={700}>{t}</T><T x={110 + i * 205} y={174} size={10.5}>{a}</T><T x={110 + i * 205} y={190} size={10.5} color={C.red}>{b}</T></g>
-      ))}
     </Svg>
   )
 }

@@ -1,211 +1,4 @@
 {
- "se-cohesion-types": {
-  "file": "diagrams/se/se-cohesion-types.webp",
-  "caption": "Cohesion from best to worst: functional, sequential, communicational, procedural, temporal, logical, coincidental.",
-  "credit": "SE Unit-3 cohesion/coupling/architecture slides, slide 7",
-  "syllabusId": "se.u4.coupling-cohesion",
-  "verified": true,
-  "w": 1300,
-  "h": 970
- },
- "se-coupling-types": {
-  "file": "diagrams/se/se-coupling-types.webp",
-  "caption": "Coupling from best (no direct coupling) to worst (content coupling): data, stamp, control, external, common, content.",
-  "credit": "SE Unit-3 cohesion/coupling/architecture slides, slide 16",
-  "syllabusId": "se.u4.coupling-cohesion",
-  "verified": true,
-  "w": 1066,
-  "h": 546
- },
- "se-sc-elements": {
-  "file": "diagrams/se/se-sc-elements.webp",
-  "caption": "Structure chart notation: modules as boxes, call lines, data parameters (hollow circle), control flags (filled circle), loops and decisions.",
-  "credit": "SE Unit-3 cohesion/coupling/architecture slides, slide 29",
-  "syllabusId": "se.u4.function-oriented",
-  "verified": true,
-  "w": 1056,
-  "h": 739
- },
- "se-sc-example": {
-  "file": "diagrams/se/se-sc-example.webp",
-  "caption": "Structure chart example: Main calls Configure, Process and UpdateReport; Process calls GetInput, CalculateArea and CalculateVolume.",
-  "credit": "SE Unit-3 cohesion/coupling/architecture slides, slide 30",
-  "syllabusId": "se.u4.function-oriented",
-  "verified": true,
-  "w": 1300,
-  "h": 921
- },
- "se-arch-data-centred": {
-  "file": "diagrams/se/se-arch-data-centred.webp",
-  "caption": "Data-centred (repository/blackboard) architecture: independent client components share one central data store.",
-  "credit": "SE Unit-3 cohesion/coupling/architecture slides, slide 36",
-  "syllabusId": "se.u4.arch-styles",
-  "verified": true,
-  "w": 1300,
-  "h": 820
- },
- "se-arch-data-flow": {
-  "file": "diagrams/se/se-arch-data-flow.webp",
-  "caption": "Data-flow (pipes and filters) architecture: data passes through a series of filters connected by pipes.",
-  "credit": "SE Unit-3 cohesion/coupling/architecture slides, slide 38",
-  "syllabusId": "se.u4.arch-styles",
-  "verified": true,
-  "w": 916,
-  "h": 472
- },
- "se-arch-call-return": {
-  "file": "diagrams/se/se-arch-call-return.webp",
-  "caption": "Call-and-return (main program/subprogram) architecture: a hierarchy of control from the main program down.",
-  "credit": "SE Unit-3 cohesion/coupling/architecture slides, slide 40",
-  "syllabusId": "se.u4.arch-styles",
-  "verified": true,
-  "w": 951,
-  "h": 438
- },
- "se-arch-layered": {
-  "file": "diagrams/se/se-arch-layered.webp",
-  "caption": "Layered architecture: core, utility, application and user-interface layers; each layer serves the one above it.",
-  "credit": "SE Unit-3 cohesion/coupling/architecture slides, slide 42",
-  "syllabusId": "se.u4.arch-styles",
-  "verified": true,
-  "w": 1048,
-  "h": 816
- },
- "se-gantt": {
-  "file": "diagrams/se/se-gantt.webp",
-  "caption": "A Gantt (timeline) chart: each task is a bar on a calendar, so overlaps and dependencies are easy to see.",
-  "credit": "SE Unit-3 effort estimation slides, slide 15",
-  "syllabusId": "se.u3.schedule-staffing",
-  "verified": true,
-  "w": 1074,
-  "h": 591
- },
- "se-dfd-symbols": {
-  "file": "diagrams/se/se-dfd-symbols.webp",
-  "caption": "DFD symbols: data flow (arrow), process (circle), external entity (rectangle) and data store (open rectangle / parallel lines).",
-  "credit": "SE Unit 4 notes (docx)",
-  "syllabusId": "se.u4.dfd",
-  "verified": true,
-  "w": 1084,
-  "h": 911
- },
- "se-dfd-l0-library": {
-  "file": "diagrams/se/se-dfd-l0-library.webp",
-  "caption": "Level-0 DFD (context diagram) of a library system: the whole system is one process talking to Student and Librarian.",
-  "credit": "SE Unit 4 notes (docx)",
-  "syllabusId": "se.u4.dfd",
-  "verified": true,
-  "w": 1057,
-  "h": 607
- },
- "se-dfd-l0-result": {
-  "file": "diagrams/se/se-dfd-l0-result.webp",
-  "caption": "Level-0 DFD of a student result management system with its external entities and outputs.",
-  "credit": "SE Unit 4 notes (docx)",
-  "syllabusId": "se.u4.dfd",
-  "verified": true,
-  "w": 1080,
-  "h": 976
- },
- "se-dfd-l1": {
-  "file": "diagrams/se/se-dfd-l1.webp",
-  "caption": "Level-1 DFD of the library system: the single process splits into 1.0 Issue Book and 2.0 Return Book, with data stores.",
-  "credit": "SE Unit 4 notes (docx)",
-  "syllabusId": "se.u4.dfd",
-  "verified": true,
-  "w": 937,
-  "h": 622
- },
- "se-dfd-l2": {
-  "file": "diagrams/se/se-dfd-l2.webp",
-  "caption": "Level-2 DFD: process 1.0 Issue Book decomposed into 1.1–1.4.",
-  "credit": "SE Unit 4 notes (docx)",
-  "syllabusId": "se.u4.dfd",
-  "verified": true,
-  "w": 760,
-  "h": 1109
- },
- "se-u4-img1": {
-  "file": "diagrams/se/se-u4-img1.webp",
-  "caption": "DFD of an ATM system: authenticate customer, process transaction, with account and transaction databases.",
-  "credit": "SE Unit 4 notes (docx)",
-  "syllabusId": "se.u4.function-oriented",
-  "verified": true,
-  "w": 742,
-  "h": 1127
- },
- "se-inspection": {
-  "file": "diagrams/se/se-inspection.webp",
-  "caption": "Code inspection process: planning → preparation → inspection meeting → rework → follow-up.",
-  "credit": "SE Software Architecture notes (docx)",
-  "syllabusId": "se.u4.code-inspection",
-  "verified": true,
-  "w": 1107,
-  "h": 715
- },
- "se-sa-img21": {
-  "file": "diagrams/se/se-sa-img21.webp",
-  "caption": "Incremental development of a student system: each increment adds a feature and re-tests everything built so far.",
-  "credit": "SE Software Architecture notes (docx)",
-  "syllabusId": "se.u4.component-design",
-  "verified": true,
-  "w": 1136,
-  "h": 695
- },
- "se-mccall": {
-  "file": "diagrams/se/se-mccall.webp",
-  "caption": "McCall's quality triangle: product operation (bottom), product revision (left) and product transition (right).",
-  "credit": "SE Testing Unit V notes (docx)",
-  "syllabusId": "se.u5.quality-models",
-  "verified": true,
-  "w": 1300,
-  "h": 998
- },
- "se-t-img9": {
-  "file": "diagrams/se/se-t-img9.webp",
-  "caption": "Sandwich (hybrid) integration: top-down and bottom-up integration run at the same time and meet in the middle.",
-  "credit": "SE Testing Unit V notes (docx)",
-  "syllabusId": "se.u5.strategies",
-  "verified": true,
-  "w": 682,
-  "h": 630
- },
- "se-t-img17": {
-  "file": "diagrams/se/se-t-img17.webp",
-  "caption": "The family tree of software testing: manual vs automation, white/black/grey box, functional vs non-functional.",
-  "credit": "SE Testing Unit V notes (docx)",
-  "syllabusId": "se.u5.strategies",
-  "verified": true,
-  "w": 1300,
-  "h": 995
- },
- "se-t-img19": {
-  "file": "diagrams/se/se-t-img19.webp",
-  "caption": "Levels of testing: unit → integration → system testing on the application code.",
-  "credit": "SE Testing Unit V notes (docx)",
-  "syllabusId": "se.u5.strategies",
-  "verified": true,
-  "w": 937,
-  "h": 419
- },
- "se-t-img16": {
-  "file": "diagrams/se/se-t-img16.webp",
-  "caption": "The software testing process as a cycle: set up environment → test cases → test data → execute → report defects → regression → log → retest.",
-  "credit": "SE Testing Unit V notes (docx)",
-  "syllabusId": "se.u5.validation",
-  "verified": true,
-  "w": 1625,
-  "h": 566
- },
- "se-risk": {
-  "file": "diagrams/se/se-risk.webp",
-  "caption": "Risk management = risk assessment (identify, analyse, prioritise) + risk control (plan, monitor, resolve).",
-  "credit": "SE Unit 3 notes (docx)",
-  "syllabusId": "se.u3.risk",
-  "verified": true,
-  "w": 1123,
-  "h": 689
- },
  "bda-yarn-arch": {
   "file": "diagrams/bda/bda-yarn-arch.webp",
   "caption": "YARN architecture: clients submit jobs to the ResourceManager; NodeManagers run containers, one of which holds each job's ApplicationMaster.",
@@ -539,463 +332,463 @@
   "w": 960,
   "h": 720
  },
- "se-xp-loops": {
-  "file": "diagrams/se/se-xp-loops.webp",
-  "caption": "XP planning and feedback loops: release plan (months) → iteration plan (weeks) → acceptance test (days) → stand-up (one day) → pair negotiation (hours) → unit test (minutes) → pair programming and code (seconds).",
-  "credit": "SE agile model slides, slide 21",
-  "syllabusId": "se.u2.xp",
+ "fds-what-is": {
+  "file": "diagrams/fds/fds-what-is.webp",
+  "caption": "What is data science? It brings together maths, statistics, domain knowledge, programming, predictive modelling, data visualisation, machine learning and data engineering.",
+  "credit": "FDS Unit-I slides, slide 10",
+  "syllabusId": "fds.u1.what",
   "verified": true,
-  "w": 1076,
-  "h": 1080
+  "w": 724,
+  "h": 562
  },
- "se-user-story": {
-  "file": "diagrams/se/se-user-story.webp",
-  "caption": "A user story card: \"As a <role>, I want <goal>, so that <benefit>\", with acceptance criteria that tell when the story is done.",
-  "credit": "SE Unit-2 agile slides, slide 39",
-  "syllabusId": "se.u2.xp",
+ "fds-3v": {
+  "file": "diagrams/fds/fds-3v.webp",
+  "caption": "The 3V model: volume, velocity and variety together make big data, which traditional models cannot handle — data science provides the tools.",
+  "credit": "FDS Unit-I slides, slide 14",
+  "syllabusId": "fds.u1.what",
   "verified": true,
-  "w": 1500,
-  "h": 900
- },
- "se-crc-card": {
-  "file": "diagrams/se/se-crc-card.webp",
-  "caption": "A CRC (class–responsibility–collaborator) index card: class name on top, its responsibilities on the left and the classes it collaborates with on the right.",
-  "credit": "SE Unit-2 agile slides, slide 38",
-  "syllabusId": "se.u2.xp",
-  "verified": true,
-  "w": 1024,
-  "h": 603
- },
- "se-scrum-framework": {
-  "file": "diagrams/se/se-scrum-framework.webp",
-  "caption": "Scrum framework: roles (product owner, scrum master, development team), events (sprint planning, daily scrum, sprint review, retrospective) and artifacts (product backlog, sprint backlog, increment).",
-  "credit": "SE Unit-2 agile slides, slide 64",
-  "syllabusId": "se.u2.scrum",
-  "verified": true,
-  "w": 956,
-  "h": 536
- },
- "se-burndown": {
-  "file": "diagrams/se/se-burndown.webp",
-  "caption": "A product burndown chart: remaining work (points) per sprint, estimated vs real burndown, with team velocity.",
-  "credit": "SE Unit-2 agile slides, slide 92",
-  "syllabusId": "se.u2.scrum",
-  "verified": true,
-  "w": 1094,
-  "h": 626
- },
- "se-moscow": {
-  "file": "diagrams/se/se-moscow.webp",
-  "caption": "MoSCoW prioritisation used in DSDM: Must have, Should have, Could have, Won't have (this time).",
-  "credit": "SE agile model slides, slide 51",
-  "syllabusId": "se.u2.dsdm",
-  "verified": true,
-  "w": 1006,
-  "h": 583
- },
- "se-re-process": {
-  "file": "diagrams/se/se-re-process.webp",
-  "caption": "Requirements engineering process: feasibility study (→ feasibility report), then requirements gathering ⇄ analysis ⇄ specification, ending in the SRS document.",
-  "credit": "SE Unit-2 Part-1 slides, page 6",
-  "syllabusId": "se.u2.problem-analysis",
-  "verified": true,
-  "w": 1800,
-  "h": 896
- },
- "se-winwin": {
-  "file": "diagrams/se/se-winwin.webp",
-  "caption": "Boehm's WinWin spiral for negotiation: identify stakeholders → identify their win conditions → reconcile win conditions → evaluate alternatives and risks → define the next level → validate → review and commit.",
-  "credit": "SE Unit-2 notes (PDF), page 122",
-  "syllabusId": "se.u2.negotiating",
-  "verified": true,
-  "w": 1704,
-  "h": 1080
- },
- "se-traceability": {
-  "file": "diagrams/se/se-traceability.webp",
-  "caption": "Generic traceability table: requirements (R01…Rnn) against aspects of the system or its environment (A01…Aii); a tick marks where a requirement is related.",
-  "credit": "SE Unit-2 requirements engineering slides, slide 20",
-  "syllabusId": "se.u2.validating",
-  "verified": true,
-  "w": 944,
-  "h": 649
- },
- "se-srs-users": {
-  "file": "diagrams/se/se-srs-users.webp",
-  "caption": "Users of an SRS: customers, managers, system engineers, system test engineers and maintenance engineers, and what each uses it for.",
-  "credit": "SE Unit-2 Part-1 slides, page 50",
-  "syllabusId": "se.u2.srs-value",
-  "verified": true,
-  "w": 1800,
-  "h": 1370
- },
- "se-srs-structure": {
-  "file": "diagrams/se/se-srs-structure.webp",
-  "caption": "Structure of an SRS (IEEE style): introduction, overall description, system features and requirements, and delivery for approval.",
-  "credit": "SE Unit-2 SRS slides, slide 3",
-  "syllabusId": "se.u2.req-spec",
-  "verified": true,
-  "w": 1600,
-  "h": 853
- },
- "se-cone": {
-  "file": "diagrams/se/se-cone.webp",
-  "caption": "Cone of uncertainty: early estimates can be off by 4× either way; accuracy improves as the project moves from feasibility to accepted software.",
-  "credit": "SE Unit-3 (A) slides, slide 12",
-  "syllabusId": "se.u3.effort",
-  "verified": true,
-  "w": 1800,
-  "h": 1571
- },
- "se-wbs": {
-  "file": "diagrams/se/se-wbs.webp",
-  "caption": "Work breakdown structure: \"Build communications software\" split into system planning (1.0), system design (2.0), coding, testing and delivery, each with numbered sub-tasks.",
-  "credit": "SE Unit-2/3 notes (PDF), page 66",
-  "syllabusId": "se.u3.schedule-staffing",
-  "verified": true,
-  "w": 1632,
-  "h": 962
- },
- "se-activity-network": {
-  "file": "diagrams/se/se-activity-network.webp",
-  "caption": "Activity network with durations: tasks 1.1…3.6 from START to FINISH; the longest path is the critical path.",
-  "credit": "SE Unit-2/3 notes (PDF), page 60",
-  "syllabusId": "se.u3.schedule-staffing",
-  "verified": true,
-  "w": 1493,
-  "h": 1152
- },
- "se-comm-lines": {
-  "file": "diagrams/se/se-comm-lines.webp",
-  "caption": "Why adding people adds effort: n people have n(n−1)/2 lines of communication (2 → 1, 3 → 3, 4 → 6, 5 → 10).",
-  "credit": "SE Unit-2/3 notes (PDF), page 73",
-  "syllabusId": "se.u3.schedule-staffing",
-  "verified": true,
-  "w": 1488,
-  "h": 1081
- },
- "se-chief-programmer": {
-  "file": "diagrams/se/se-chief-programmer.webp",
-  "caption": "Chief programmer team: chief programmer, assistant chief programmer, senior and junior programmers, with librarian, administration and test team support.",
-  "credit": "SE Unit-2/3 notes (PDF), page 79",
-  "syllabusId": "se.u3.schedule-staffing",
-  "verified": true,
-  "w": 1608,
-  "h": 1044
- },
- "se-risk-tree": {
-  "file": "diagrams/se/se-risk-tree.webp",
-  "caption": "Boehm's risk management breakdown: risk assessment (identification, analysis, prioritisation) and risk control (reduction, management planning, resolution) with their techniques.",
-  "credit": "SE Unit-2/3 notes (PDF), page 108",
-  "syllabusId": "se.u3.risk",
-  "verified": true,
-  "w": 1800,
-  "h": 1152
- },
- "se-cocomo-phases": {
-  "file": "diagrams/se/se-cocomo-phases.webp",
-  "caption": "Six phases of the COCOMO model: planning and requirements → system design → detailed design → module code and test → integration and test → cost constructive model.",
-  "credit": "SE Unit 3 notes (docx)",
-  "syllabusId": "se.u3.cocomo",
-  "verified": true,
-  "w": 1300,
-  "h": 1283
- },
- "se-modularity-cost": {
-  "file": "diagrams/se/se-modularity-cost.webp",
-  "caption": "Modularity and software cost: cost per module falls and integration cost rises as modules increase; the total is lowest in a middle region M.",
-  "credit": "SE Unit 4 Function notes (docx)",
-  "syllabusId": "se.u4.coupling-cohesion",
-  "verified": true,
-  "w": 1048,
-  "h": 596
- },
- "se-module-coupling": {
-  "file": "diagrams/se/se-module-coupling.webp",
-  "caption": "Module coupling: (a) uncoupled, no dependencies; (b) loosely coupled, some dependencies; (c) highly coupled, many dependencies.",
-  "credit": "SE Unit 4 notes (docx)",
-  "syllabusId": "se.u4.coupling-cohesion",
-  "verified": true,
-  "w": 1080,
-  "h": 540
- },
- "se-sc-symbols": {
-  "file": "diagrams/se/se-sc-symbols.webp",
-  "caption": "Structure chart symbols: module (box), call (arrow), data couple (hollow circle), control flag (filled circle), loop (curved arrow) and decision (diamond).",
-  "credit": "SE Unit 4 notes (docx)",
-  "syllabusId": "se.u4.function-oriented",
-  "verified": true,
-  "w": 720,
-  "h": 720
- },
- "se-dfd-l1-result": {
-  "file": "diagrams/se/se-dfd-l1-result.webp",
-  "caption": "Level-1 DFD of the student result management system: login, marks, student, subject and user-account processes, and report generation.",
-  "credit": "SE Unit 4 notes (docx)",
-  "syllabusId": "se.u4.dfd",
-  "verified": true,
-  "w": 1080,
-  "h": 1035
- },
- "se-arch-context": {
-  "file": "diagrams/se/se-arch-context.webp",
-  "caption": "Architectural context diagram: the target system with superordinate systems above, subordinate systems below, actors on the left and peers on the right.",
-  "credit": "SE software architecture notes (PDF), page 22",
-  "syllabusId": "se.u4.architecture",
-  "verified": true,
-  "w": 969,
-  "h": 653
- },
- "se-sc-traditional": {
-  "file": "diagrams/se/se-sc-traditional.webp",
-  "caption": "Structure chart for a traditional (function-oriented) system: job management → read data, select function → develop cost, build order, send to production → compute modules.",
-  "credit": "SE software architecture notes (PDF), page 31",
-  "syllabusId": "se.u4.component-design",
-  "verified": true,
-  "w": 1474,
-  "h": 1272
- },
- "se-flowchart-constructs": {
-  "file": "diagrams/se/se-flowchart-constructs.webp",
-  "caption": "Structured programming constructs as flowcharts: sequence, if-then-else, selection (case) and repetition (do-while, repeat-until).",
-  "credit": "SE software architecture notes (PDF), page 41",
-  "syllabusId": "se.u4.component-design",
-  "verified": true,
-  "w": 1600,
-  "h": 994
- },
- "se-decision-table": {
-  "file": "diagrams/se/se-decision-table.webp",
-  "caption": "Decision table: conditions (customer type) on top, actions (discounts) below; each column is one rule.",
-  "credit": "SE software architecture notes (PDF), page 42",
-  "syllabusId": "se.u4.component-design",
-  "verified": true,
-  "w": 939,
-  "h": 853
- },
- "se-inspection-checklist": {
-  "file": "diagrams/se/se-inspection-checklist.webp",
-  "caption": "A code inspection checklist: names, design conformance, conditions, loops, boundary values, interfaces, error handling, duplication, security and defect recording.",
-  "credit": "SE Software Architecture notes (docx)",
-  "syllabusId": "se.u4.code-inspection",
-  "verified": true,
-  "w": 722,
-  "h": 621
- },
- "se-test-steps": {
-  "file": "diagrams/se/se-test-steps.webp",
-  "caption": "Software testing steps: unit tests on code, integration tests on design, high-order tests against requirements.",
-  "credit": "SE Unit V testing notes (PDF), page 5",
-  "syllabusId": "se.u5.strategies",
-  "verified": true,
-  "w": 1800,
-  "h": 549
- },
- "se-top-down": {
-  "file": "diagrams/se/se-top-down.webp",
-  "caption": "Top-down integration: start from main module M1 and integrate downwards (depth-first M1, M2, M5, M8… or breadth-first), using stubs for modules not yet built.",
-  "credit": "SE Unit V testing notes (PDF), page 11",
-  "syllabusId": "se.u5.strategies",
-  "verified": true,
-  "w": 1742,
-  "h": 843
- },
- "se-bottom-up": {
-  "file": "diagrams/se/se-bottom-up.webp",
-  "caption": "Bottom-up integration: low-level modules are combined into clusters, tested with drivers (D1–D3), then integrated upwards to Ma, Mb and Mc.",
-  "credit": "SE Unit V testing notes (PDF), page 13",
-  "syllabusId": "se.u5.strategies",
-  "verified": true,
-  "w": 1746,
-  "h": 809
- },
- "se-alpha-beta": {
-  "file": "diagrams/se/se-alpha-beta.webp",
-  "caption": "After unit, integration and system testing comes acceptance testing: alpha testing (at the developer's site) followed by beta testing (at the customer's site).",
-  "credit": "SE Testing Unit V notes (docx)",
-  "syllabusId": "se.u5.validation",
-  "verified": true,
-  "w": 900,
-  "h": 900
- },
- "se-automation-process": {
-  "file": "diagrams/se/se-automation-process.webp",
-  "caption": "Test automation process: test tool selection → define scope of automation → planning, design and development → test execution → maintenance.",
-  "credit": "SE Unit V testing notes (PDF), page 44",
-  "syllabusId": "se.u5.auto-manual",
-  "verified": true,
-  "w": 1800,
-  "h": 727
- },
- "se-layers": {
-  "file": "diagrams/se/se-layers.webp",
-  "caption": "Software engineering layers: a \"quality\" focus at the base, then process, methods and tools.",
-  "credit": "SE Unit-1 slides (PDF), page 17",
-  "syllabusId": "se.u1.practice",
-  "verified": true,
-  "w": 1800,
+  "w": 562,
   "h": 670
  },
- "se-bathtub": {
-  "file": "diagrams/se/se-bathtub.webp",
-  "caption": "Bathtub curve (failure curve for hardware): high infant mortality, a low steady period, then wear-out.",
-  "credit": "SE Unit-1 slides (PDF), page 9",
-  "syllabusId": "se.u1.practice",
+ "fds-related-fields": {
+  "file": "diagrams/fds/fds-related-fields.webp",
+  "caption": "How data science relates to other fields: statistics, mathematics, computer science, AI and machine learning, business and management, and domain knowledge.",
+  "credit": "FDS Unit-I slides, slide 21",
+  "syllabusId": "fds.u1.related-fields",
   "verified": true,
-  "w": 1800,
-  "h": 975
+  "w": 1220,
+  "h": 1036
  },
- "se-failure-curves": {
-  "file": "diagrams/se/se-failure-curves.webp",
-  "caption": "Failure curves for software: software does not wear out (idealized curve), but each change introduces side effects, so the actual curve spikes and slowly rises — software deteriorates.",
-  "credit": "SE Unit-1 slides (PDF), page 10",
-  "syllabusId": "se.u1.practice",
+ "fds-stats-concepts": {
+  "file": "diagrams/fds/fds-stats-concepts.webp",
+  "caption": "Key mathematical and statistical concepts for data science: descriptive statistics, probability, inferential statistics, linear algebra, calculus, correlation and regression, distributions and machine learning metrics.",
+  "credit": "FDS Unit-I slides, slide 24",
+  "syllabusId": "fds.u1.related-fields",
   "verified": true,
-  "w": 1800,
-  "h": 999
+  "w": 1199,
+  "h": 961
  },
- "se-process-framework": {
-  "file": "diagrams/se/se-process-framework.webp",
-  "caption": "Software process framework: umbrella activities over framework activities #1…#n, each made of software engineering actions with task sets (work tasks, work products, quality assurance points, milestones).",
-  "credit": "SE Unit-1 slides, slide 37",
-  "syllabusId": "se.u1.process",
+ "fds-css": {
+  "file": "diagrams/fds/fds-css.webp",
+  "caption": "Computational social science combines social science, data science and computer science.",
+  "credit": "FDS Unit-I slides, slide 30",
+  "syllabusId": "fds.u1.related-fields",
   "verified": true,
-  "w": 662,
-  "h": 1121
+  "w": 1300,
+  "h": 713
  },
- "se-process-flows": {
-  "file": "diagrams/se/se-process-flows.webp",
-  "caption": "Process flows: (a) linear, (b) iterative, (c) evolutionary and (d) parallel arrangement of communication, planning, modelling, construction and deployment.",
-  "credit": "SE Unit-1 slides, slide 40",
-  "syllabusId": "se.u1.generic-model",
+ "fds-info-science": {
+  "file": "diagrams/fds/fds-info-science.webp",
+  "caption": "Data science and information science: information science manages the life cycle of information; data science extracts knowledge from it; both aim to turn data into decisions.",
+  "credit": "FDS Unit-I slides, slide 32",
+  "syllabusId": "fds.u1.info-science",
   "verified": true,
-  "w": 713,
-  "h": 792
+  "w": 842,
+  "h": 842
  },
- "se-v-model": {
-  "file": "diagrams/se/se-v-model.webp",
-  "caption": "The V-model: requirements modelling, architectural design, component design and code generation on the left are verified by acceptance, system, integration and unit testing on the right.",
-  "credit": "SE Unit-1 slides, slide 52",
-  "syllabusId": "se.u1.waterfall",
+ "fds-comp-thinking": {
+  "file": "diagrams/fds/fds-comp-thinking.webp",
+  "caption": "Computational thinking as a cycle: (1) abstraction — problem formulation, (2) automation — solution expression, (3) analysis — solution execution and evaluation.",
+  "credit": "FDS Unit-I slides, slide 38",
+  "syllabusId": "fds.u1.computational-thinking",
   "verified": true,
-  "w": 590,
-  "h": 613
+  "w": 950,
+  "h": 777
  },
- "se-waterfall": {
-  "file": "diagrams/se/se-waterfall.webp",
-  "caption": "Waterfall model: requirement analysis → system design → implementation → testing → deployment → maintenance, each phase finishing before the next starts.",
-  "credit": "SE Unit-1 slides, slide 54",
-  "syllabusId": "se.u1.waterfall",
+ "fds-ct-action": {
+  "file": "diagrams/fds/fds-ct-action.webp",
+  "caption": "Computational thinking in action: finding the shortest path on a map (Dijkstra) and sorting numbers, using decomposition, abstraction, pattern recognition and algorithm design.",
+  "credit": "FDS Unit-I slides, slide 42",
+  "syllabusId": "fds.u1.computational-thinking",
+  "verified": true,
+  "w": 960,
+  "h": 618
+ },
+ "fds-data-types": {
+  "file": "diagrams/fds/fds-data-types.webp",
+  "caption": "Two types of data: structured and unstructured.",
+  "credit": "FDS Unit-I slides, slide 49",
+  "syllabusId": "fds.u1.data-types",
   "verified": true,
   "w": 1080,
-  "h": 722
+  "h": 407
  },
- "se-rad": {
-  "file": "diagrams/se/se-rad.webp",
-  "caption": "RAD model: modules developed in parallel by separate teams, each going through business, data and process modelling, application generation and testing & turnover.",
-  "credit": "SE Unit-1 slides, slide 62",
-  "syllabusId": "se.u1.rad",
+ "fds-social-api": {
+  "file": "diagrams/fds/fds-social-api.webp",
+  "caption": "API data flow in social media: the application sends an API request, the platform processes it and returns JSON/XML, and the application uses the data.",
+  "credit": "FDS Unit-I slides, slide 58",
+  "syllabusId": "fds.u1.collections",
+  "verified": true,
+  "w": 691,
+  "h": 756
+ },
+ "fds-rss": {
+  "file": "diagrams/fds/fds-rss.webp",
+  "caption": "How RSS works: the website publishes content → the RSS feed is updated → the RSS reader checks the feed → new content is found → the user is notified and reads it.",
+  "credit": "FDS Unit-I slides, slide 63",
+  "syllabusId": "fds.u1.collections",
   "verified": true,
   "w": 1300,
-  "h": 773
+  "h": 475
  },
- "se-incremental": {
-  "file": "diagrams/se/se-incremental.webp",
-  "caption": "The incremental model: staggered linear sequences of communication, planning, modelling, construction and deployment; each delivers an increment, so functionality grows over calendar time.",
-  "credit": "SE Unit-1 process notes (PDF), page 5",
-  "syllabusId": "se.u1.incremental",
+ "fds-preprocess": {
+  "file": "diagrams/fds/fds-preprocess.webp",
+  "caption": "Data pre-processing steps: raw (dirty) data → cleaning → integration → transformation → reduction → discretization → clean data ready for analysis.",
+  "credit": "FDS Unit-I slides, slide 72",
+  "syllabusId": "fds.u1.cleaning",
   "verified": true,
-  "w": 1800,
-  "h": 807
+  "w": 918,
+  "h": 1040
  },
- "se-prototyping": {
-  "file": "diagrams/se/se-prototyping.webp",
-  "caption": "The prototyping model: communication → quick design → modelling quick design → construction of prototype → deployment, delivery and feedback, round again.",
-  "credit": "SE Unit-1 slides (PDF), page 49",
-  "syllabusId": "se.u1.prototyping",
+ "fds-integration": {
+  "file": "diagrams/fds/fds-integration.webp",
+  "caption": "Data integration: data from several sources (CRM, sales database, web analytics, CSV files) is merged, cleaned and standardised into one unified dataset for analysis.",
+  "credit": "FDS Unit-I slides, slide 78",
+  "syllabusId": "fds.u1.integration",
   "verified": true,
-  "w": 1800,
-  "h": 1318
+  "w": 713,
+  "h": 810
  },
- "se-spiral": {
-  "file": "diagrams/se/se-spiral.webp",
-  "caption": "The spiral model: starting at the centre, each loop passes through communication, planning, modelling, construction and deployment; the spiral grows outward with each iteration.",
-  "credit": "SE Unit-1 notes (PDF), page 65",
-  "syllabusId": "se.u1.spiral",
-  "verified": true,
-  "w": 1800,
-  "h": 866
- },
- "se-cost-of-change": {
-  "file": "diagrams/se/se-cost-of-change.webp",
-  "caption": "Cost of change against development progress: it rises steeply for conventional processes, stays lower for agile processes, and is ideally almost flat.",
-  "credit": "SE Unit-2 agile slides, slide 9",
-  "syllabusId": "se.u2.agility",
-  "verified": true,
-  "w": 815,
-  "h": 527
- },
- "se-xp": {
-  "file": "diagrams/se/se-xp.webp",
-  "caption": "The Extreme Programming process: planning (user stories, values, acceptance criteria, iteration plan) → design (simple design, CRC cards, spike solutions, refactoring) → coding (pair programming) → testing (unit tests, continuous integration, acceptance testing) → release of a software increment.",
-  "credit": "SE agile model slides, slide 30",
-  "syllabusId": "se.u2.xp",
-  "verified": true,
-  "w": 984,
-  "h": 656
- },
- "se-asd": {
-  "file": "diagrams/se/se-asd.webp",
-  "caption": "Adaptive Software Development: speculation (adaptive cycle planning, time-boxed release plan) → collaboration (requirements gathering, JAD, mini-specs) → learning (components implemented and tested, focus groups, formal technical reviews, postmortems).",
-  "credit": "SE agile model slides, slide 36",
-  "syllabusId": "se.u2.asd",
+ "fds-lifecycle": {
+  "file": "diagrams/fds/fds-lifecycle.webp",
+  "caption": "The six stages of the data science life cycle: business understanding → data collection → data processing → data analysis → data modelling → model deployment.",
+  "credit": "FDS Unit-I slides, slide 83",
+  "syllabusId": "fds.u1.what",
   "verified": true,
   "w": 1300,
-  "h": 1092
+  "h": 920
  },
- "se-scrum": {
-  "file": "diagrams/se/se-scrum.webp",
-  "caption": "Scrum process flow: product backlog (prioritised by the product owner) → sprint backlog → 30-day sprint with a 24-hour daily scrum meeting → potentially shippable product increment.",
-  "credit": "SE Unit-2 agile slides, slide 67",
-  "syllabusId": "se.u2.scrum",
+ "fds-analytics": {
+  "file": "diagrams/fds/fds-analytics.webp",
+  "caption": "The four types of analytics with a doctor–patient example: descriptive (what happened?), diagnostic (why did it happen?), predictive (what will happen?) and prescriptive (what should we do?).",
+  "credit": "FDS Unit-2.1 notes, page 38",
+  "syllabusId": "fds.u2.analysis-analytics",
   "verified": true,
-  "w": 990,
-  "h": 664
+  "w": 1800,
+  "h": 1197
  },
- "se-dsdm": {
-  "file": "diagrams/se/se-dsdm.webp",
-  "caption": "DSDM life cycle: feasibility and business study (phases 1–2), functional model iteration (phase 3), design and build iteration (phase 4) and implementation (phase 5).",
-  "credit": "SE Unit-2 agile slides, slide 56",
-  "syllabusId": "se.u2.dsdm",
+ "fds-diagnostic": {
+  "file": "diagrams/fds/fds-diagnostic.webp",
+  "caption": "Diagnostic analytics asks why it happened — e.g. umbrella sales rose because it rained a lot.",
+  "credit": "FDS Unit-2.1 notes, page 39",
+  "syllabusId": "fds.u2.diagnostic",
   "verified": true,
-  "w": 971,
-  "h": 734
+  "w": 1800,
+  "h": 912
  },
- "se-fdd": {
-  "file": "diagrams/se/se-fdd.webp",
-  "caption": "Feature Driven Development: develop an overall model → build a features list → plan by feature → design by feature → build by feature (the last two repeat per feature).",
-  "credit": "SE Unit-2 agile slides, slide 96",
-  "syllabusId": "se.u2.fdd",
+ "fds-predictive": {
+  "file": "diagrams/fds/fds-predictive.webp",
+  "caption": "Process of predictive analytics: collect data → clean data → identify patterns (insight) → make predictions (foresight).",
+  "credit": "FDS Unit-2.1 notes, page 47",
+  "syllabusId": "fds.u2.predictive-prescriptive",
   "verified": true,
-  "w": 1082,
-  "h": 558
+  "w": 1800,
+  "h": 513
  },
- "se-test-spiral": {
-  "file": "diagrams/se/se-test-spiral.webp",
-  "caption": "Testing strategy spiral: unit testing at the vortex (code), then integration testing (design), validation testing (requirements) and system testing (system engineering).",
-  "credit": "SE Unit V testing notes (PDF), page 3",
-  "syllabusId": "se.u5.strategies",
+ "fds-categorical": {
+  "file": "diagrams/fds/fds-categorical.webp",
+  "caption": "Categorical variables are either nominal or ordinal.",
+  "credit": "FDS Unit-2.1 notes, page 9",
+  "syllabusId": "fds.u2.attributes",
   "verified": true,
-  "w": 1569,
-  "h": 500
+  "w": 1800,
+  "h": 749
  },
- "se-rollback": {
-  "file": "diagrams/se/se-rollback.webp",
-  "caption": "Deployment with rollback: artifact creation → deployment → check metrics → finish deployment, or roll back and mark the deployment failed.",
-  "credit": "SE Testing Unit V notes (docx)",
-  "syllabusId": "se.u5.deployment",
+ "fds-nominal-ordinal": {
+  "file": "diagrams/fds/fds-nominal-ordinal.webp",
+  "caption": "Nominal attributes are labels with no order (gender, colour, vehicle type); ordinal attributes have a natural order (ratings, education level, size).",
+  "credit": "FDS Unit-2.1 notes, page 67",
+  "syllabusId": "fds.u2.attributes",
   "verified": true,
-  "w": 1255,
-  "h": 335
+  "w": 1800,
+  "h": 1075
+ },
+ "fds-attr-classes": {
+  "file": "diagrams/fds/fds-attr-classes.webp",
+  "caption": "Classification of attributes: categorical (nominal, ordinal), numeric (interval-scaled, ratio-scaled) and discrete or continuous.",
+  "credit": "FDS Unit-2.1 notes, page 71",
+  "syllabusId": "fds.u2.attributes",
+  "verified": true,
+  "w": 1800,
+  "h": 1148
+ },
+ "fds-descriptive": {
+  "file": "diagrams/fds/fds-descriptive.webp",
+  "caption": "Descriptive statistics: distribution, measures of central tendency (mean, median, mode) and measures of variability (range, standard deviation, variance, interquartile range).",
+  "credit": "FDS Unit-2.2 slides, slide 2",
+  "syllabusId": "fds.u2.descriptive",
+  "verified": true,
+  "w": 1134,
+  "h": 450
+ },
+ "fds-histogram": {
+  "file": "diagrams/fds/fds-histogram.webp",
+  "caption": "Histogram of student marks: bars show how many values fall in each range (bin).",
+  "credit": "FDS Unit-2.1 notes, page 15",
+  "syllabusId": "fds.u2.descriptive",
+  "verified": true,
+  "w": 1202,
+  "h": 991
+ },
+ "fds-pie": {
+  "file": "diagrams/fds/fds-pie.webp",
+  "caption": "Pie chart for categorical data: the share of students preferring each programming language.",
+  "credit": "FDS Unit-2.1 notes, page 16",
+  "syllabusId": "fds.u2.descriptive",
+  "verified": true,
+  "w": 1134,
+  "h": 932
+ },
+ "fds-central": {
+  "file": "diagrams/fds/fds-central.webp",
+  "caption": "Measures of central tendency: mean (sum of values ÷ n), median (middle value after sorting) and mode (most frequent value), with a worked example.",
+  "credit": "FDS Unit-2.1 notes, page 23",
+  "syllabusId": "fds.u2.central-tendency",
+  "verified": true,
+  "w": 1450,
+  "h": 1340
+ },
+ "fds-dispersion": {
+  "file": "diagrams/fds/fds-dispersion.webp",
+  "caption": "Measures of centrality tell where the centre of the data is; measures of dispersion tell how spread out it is.",
+  "credit": "FDS Unit-2.1 notes, page 28",
+  "syllabusId": "fds.u2.dispersion",
+  "verified": true,
+  "w": 1800,
+  "h": 913
+ },
+ "fds-skew": {
+  "file": "diagrams/fds/fds-skew.webp",
+  "caption": "Skewness (positively and negatively skewed distributions) and kurtosis (peaked or flat compared with the normal curve).",
+  "credit": "FDS Unit-2.1 notes, page 20",
+  "syllabusId": "fds.u2.skew-kurtosis",
+  "verified": true,
+  "w": 1527,
+  "h": 1124
+ },
+ "fds-kurtosis": {
+  "file": "diagrams/fds/fds-kurtosis.webp",
+  "caption": "Kurtosis: leptokurtic (tall, heavy tails), normal (mesokurtic) and platykurtic (flat, light tails) distributions.",
+  "credit": "FDS Unit-2.1 notes, page 21",
+  "syllabusId": "fds.u2.skew-kurtosis",
+  "verified": true,
+  "w": 1800,
+  "h": 1111
+ },
+ "fds-normal": {
+  "file": "diagrams/fds/fds-normal.webp",
+  "caption": "The normal (Gaussian) distribution: bell-shaped and symmetric about the centre; mean, median and mode are equal.",
+  "credit": "FDS Unit-2.1 notes, page 18",
+  "syllabusId": "fds.u2.distributions",
+  "verified": true,
+  "w": 1240,
+  "h": 718
+ },
+ "fds-uniform": {
+  "file": "diagrams/fds/fds-uniform.webp",
+  "caption": "Uniform distribution: every value in the range [a, b] is equally likely, so the frequency is flat.",
+  "credit": "FDS Unit-2.2 slides, slide 10",
+  "syllabusId": "fds.u2.distributions",
+  "verified": true,
+  "w": 713,
+  "h": 702
+ },
+ "fds-exponential": {
+  "file": "diagrams/fds/fds-exponential.webp",
+  "caption": "Exponential distribution: models the waiting time until an event; short waits are most likely and the curve falls off quickly.",
+  "credit": "FDS Unit-2.2 slides, slide 13",
+  "syllabusId": "fds.u2.distributions",
+  "verified": true,
+  "w": 1177,
+  "h": 756
+ },
+ "fds-sampling": {
+  "file": "diagrams/fds/fds-sampling.webp",
+  "caption": "Sampling techniques are either probability sampling or non-probability sampling.",
+  "credit": "FDS Unit-2.1 notes, page 87",
+  "syllabusId": "fds.u2.sampling-tests",
+  "verified": true,
+  "w": 1800,
+  "h": 523
+ },
+ "fds-correlation": {
+  "file": "diagrams/fds/fds-correlation.webp",
+  "caption": "Scatter plots for perfect, high, low and no correlation, positive and negative: r runs from +1 (perfect positive) through 0 to −1 (perfect negative).",
+  "credit": "FDS Unit-IV slides, slide 52",
+  "syllabusId": "fds.u2.covariance-correlation",
+  "verified": true,
+  "w": 1300,
+  "h": 351
+ },
+ "fds-onehot": {
+  "file": "diagrams/fds/fds-onehot.webp",
+  "caption": "One-hot encoding: the Branch column becomes Branch_CSE, Branch_IT, Branch_AIML and Branch_IOT, with 1 for the row's branch and 0 elsewhere.",
+  "credit": "FDS Unit-IV slides, slide 38",
+  "syllabusId": "fds.u4.encoding",
+  "verified": true,
+  "w": 1300,
+  "h": 723
+ },
+ "fds-univariate": {
+  "file": "diagrams/fds/fds-univariate.webp",
+  "caption": "Univariate analysis: a distribution plot of one variable (car price) — most cars cost between 5,000 and 10,000.",
+  "credit": "FDS Unit-IV slides, slide 57",
+  "syllabusId": "fds.u4.correlation",
+  "verified": true,
+  "w": 853,
+  "h": 885
+ },
+ "fds-bivariate": {
+  "file": "diagrams/fds/fds-bivariate.webp",
+  "caption": "Bivariate analysis: a scatter plot of horsepower against price — price rises with horsepower.",
+  "credit": "FDS Unit-IV slides, slide 58",
+  "syllabusId": "fds.u4.correlation",
+  "verified": true,
+  "w": 778,
+  "h": 605
+ },
+ "fds-multivariate": {
+  "file": "diagrams/fds/fds-multivariate.webp",
+  "caption": "Multivariate analysis: a pair plot of normalised-losses, price and horsepower — histograms on the diagonal, scatter plots with regression lines elsewhere.",
+  "credit": "FDS Unit-IV slides, slide 61",
+  "syllabusId": "fds.u4.correlation",
+  "verified": true,
+  "w": 1048,
+  "h": 843
+ },
+ "fds-titanic-sex": {
+  "file": "diagrams/fds/fds-titanic-sex.webp",
+  "caption": "Titanic: number of passengers by sex, and survived versus dead by sex — most men died, most women survived.",
+  "credit": "FDS Unit-IV slides, slide 69",
+  "syllabusId": "fds.u4.titanic",
+  "verified": true,
+  "w": 1300,
+  "h": 818
+ },
+ "fds-supervised": {
+  "file": "diagrams/fds/fds-supervised.webp",
+  "caption": "Supervised learning: regression predicts a continuous value (e.g. marks from hours studied); classification predicts a category (e.g. pass/fail).",
+  "credit": "FDS Unit-5.1 slides, slide 12",
+  "syllabusId": "fds.u5.linear",
+  "verified": true,
+  "w": 1536,
+  "h": 1024
+ },
+ "fds-corr-heatmap": {
+  "file": "diagrams/fds/fds-corr-heatmap.webp",
+  "caption": "Correlation heatmap of the blood-pressure dataset: Weight and BSA (0.88) and BP and Weight (0.95) are highly correlated — a sign of multicollinearity.",
+  "credit": "FDS Unit-5.1 slides, slide 29",
+  "syllabusId": "fds.u5.multicollinearity",
+  "verified": true,
+  "w": 968,
+  "h": 729
+ },
+ "fds-train-test": {
+  "file": "diagrams/fds/fds-train-test.webp",
+  "caption": "Training and testing data: the overall dataset is split into a training set (to fit the model) and a testing set (to evaluate it).",
+  "credit": "FDS Unit-5.1 slides, slide 37",
+  "syllabusId": "fds.u5.model-dev",
+  "verified": true,
+  "w": 1179,
+  "h": 841
+ },
+ "fds-poly": {
+  "file": "diagrams/fds/fds-poly.webp",
+  "caption": "Polynomial regression fits a curve through data that a straight line cannot follow.",
+  "credit": "FDS Unit-5.1 slides, slide 52",
+  "syllabusId": "fds.u5.polynomial",
+  "verified": true,
+  "w": 1300,
+  "h": 1008
+ },
+ "fds-logistic-types": {
+  "file": "diagrams/fds/fds-logistic-types.webp",
+  "caption": "Types of logistic regression: binary (two classes, e.g. pass/fail), multinomial (three or more unordered classes) and ordinal (ordered classes).",
+  "credit": "FDS Unit-5.1 slides, slide 62",
+  "syllabusId": "fds.u5.logistic",
+  "verified": true,
+  "w": 1536,
+  "h": 1024
+ },
+ "fds-unsupervised": {
+  "file": "diagrams/fds/fds-unsupervised.webp",
+  "caption": "Types of unsupervised learning algorithms: dimensionality reduction, clustering and association rules.",
+  "credit": "FDS Unit-5.2 slides, slide 4",
+  "syllabusId": "fds.u5.pca",
+  "verified": true,
+  "w": 1134,
+  "h": 163
+ },
+ "elbow": {
+  "file": "diagrams/fds/elbow.webp",
+  "caption": "Elbow method: plot WCSS against the number of clusters k; the elbow point, where the curve stops falling sharply, is the best k.",
+  "credit": "FDS Unit-5.2 slides, slide 24",
+  "syllabusId": "fds.u5.num-clusters",
+  "verified": true,
+  "w": 1210,
+  "h": 893
+ },
+ "fds-wcss": {
+  "file": "diagrams/fds/fds-wcss.webp",
+  "caption": "WCSS (within-cluster sum of squares) adds up the squared distances from each point to its cluster centroid (K1, K2, K3).",
+  "credit": "FDS Unit-5.2 slides, slide 23",
+  "syllabusId": "fds.u5.num-clusters",
+  "verified": true,
+  "w": 1136,
+  "h": 947
+ },
+ "fds-silhouette-plot": {
+  "file": "diagrams/fds/fds-silhouette-plot.webp",
+  "caption": "Silhouette analysis for optimal k: the highest average silhouette score (here at k = 3) gives the best number of clusters.",
+  "credit": "FDS Unit-5.2 slides, slide 27",
+  "syllabusId": "fds.u5.num-clusters",
+  "verified": true,
+  "w": 1066,
+  "h": 612
+ },
+ "fds-kmeans-converged": {
+  "file": "diagrams/fds/fds-kmeans-converged.webp",
+  "caption": "K-means steps 5 and 6: repeat assignment and centroid update until the clusters stop changing (converged).",
+  "credit": "FDS Unit-5.3 clustering slides, slide 6",
+  "syllabusId": "fds.u5.kmeans",
+  "verified": true,
+  "w": 1076,
+  "h": 515
+ },
+ "fds-dendrogram-steps": {
+  "file": "diagrams/fds/fds-dendrogram-steps.webp",
+  "caption": "Dendrogram from the worked agglomerative example: (42, 43) merge first, then 25 and 27, then 22, then 18, and finally the two groups.",
+  "credit": "FDS Unit-5.3 clustering slides, slide 21",
+  "syllabusId": "fds.u5.hierarchical",
+  "verified": true,
+  "w": 1300,
+  "h": 626
+ },
+ "fds-dendrogram-plot": {
+  "file": "diagrams/fds/fds-dendrogram-plot.webp",
+  "caption": "Hierarchical clustering dendrogram drawn by scipy (Ward linkage): the height of each join is the distance at which clusters merge.",
+  "credit": "FDS Unit-5.3 clustering slides, slide 22",
+  "syllabusId": "fds.u5.hierarchical",
+  "verified": true,
+  "w": 1012,
+  "h": 827
+ },
+ "fds-dbscan": {
+  "file": "diagrams/fds/fds-dbscan.webp",
+  "caption": "DBSCAN on the two-moons data: density-based clustering finds the two curved clusters that k-means cannot.",
+  "credit": "FDS Unit-5.3 clustering slides, slide 26",
+  "syllabusId": "fds.u5.dbscan",
+  "verified": true,
+  "w": 1057,
+  "h": 819
+ },
+ "fds-spectral-result": {
+  "file": "diagrams/fds/fds-spectral-result.webp",
+  "caption": "Spectral clustering on the two-moons data separates the two interleaved shapes.",
+  "credit": "FDS Unit-5.3 clustering slides, slide 31",
+  "syllabusId": "fds.u5.spectral",
+  "verified": true,
+  "w": 1057,
+  "h": 819
  }
 }

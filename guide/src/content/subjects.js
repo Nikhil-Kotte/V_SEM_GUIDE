@@ -2,13 +2,6 @@
 // `exam` is the date of the paper (CSE column of the November 2026 time-table); the list is kept in exam order.
 const list = [
   {
-    id: 'se', short: 'SE', code: '22CSC21N', name: 'Software Engineering',
-    exam: '2026-11-25',
-    blurb: 'Estimate it, design it, test it, ship it.',
-    accent: 'var(--blue)', tint: 'var(--blue-tint)', materialDir: 'Material/SE',
-    load: () => import('./se/index.js'),
-  },
-  {
     id: 'fds', short: 'FDS', code: '22CSC59', name: 'Fundamentals of Data Science',
     exam: '2026-11-28',
     blurb: 'pandas, cleaning, testing ideas, and machine learning.',

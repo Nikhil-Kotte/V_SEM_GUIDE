@@ -8,6 +8,8 @@ export default {
       { img: 'fds-venn' },
       '**Data science** turns raw data into useful knowledge. It sits where **statistics**, **computer science** and **domain (subject) knowledge** meet.',
       { flow: ['Ask a question', 'Collect data', 'Clean and prepare', 'Explore and analyse', 'Model', 'Communicate results', 'Act on them'], loop: 'New questions lead back to the start' },
+      { img: 'fds-what-is' },
+      { img: 'fds-3v' },
       { h: 'The data science project life cycle' },
       { table: { head: ['Stage', 'What happens'], rows: [
         ['Define the goal', 'Understand the business problem and what success means'],
@@ -59,6 +61,9 @@ export default {
         ['Social science', 'Studies people and society; computational social science uses big data (social media) to study behaviour'],
       ] } },
       { tip: 'One line to remember: statistics asks "what can we infer?", computer science asks "how do we compute it?", and data science asks both, for a real decision.' },
+      { img: 'fds-related-fields' },
+      { img: 'fds-stats-concepts' },
+      { img: 'fds-css' },
       { h: 'How the fields contribute to an integrated smart-city system (Class Test I, question 4a)' },
       { table: { head: ['Field', 'Contribution to integrating traffic, transport, healthcare and social-media data'], rows: [['**Data science**', 'Defines the questions (congestion, emergencies), integrates and cleans the heterogeneous data, builds predictive models (traffic forecasting, hospital demand), and turns results into dashboards and decisions'], ['**Statistics**', 'Sampling and summary statistics, correlation between events (rain vs accidents), hypothesis tests for interventions, confidence in predictions, time-series forecasting'], ['**Computer science**', 'Algorithms and machine learning (clustering hotspots, NLP on social-media posts, route optimisation), databases and big-data processing (Hadoop/Spark), real-time stream processing, security and privacy'], ['**Engineering**', 'Sensors and IoT devices, networks and data pipelines, cloud storage and computing infrastructure, deploying systems that act (adaptive traffic signals, ambulance routing)']] } },
       'Together: engineering collects the data, computer science processes it at scale, statistics makes the conclusions reliable, and data science ties them into an end-to-end system that serves the city.',
@@ -77,6 +82,7 @@ export default {
         { title: 'Data', items: ['Raw facts and numbers', 'No meaning on its own', '"72, 65, 80, 91"'] },
       ] },
       { flow: ['Data', 'Information', 'Knowledge', 'Wisdom'], label: 'The DIKW pyramid, bottom to top' },
+      { img: 'fds-info-science' },
       { h: 'Users in information science' },
       'Information science focuses on **users**: how people search for, find and use information (library catalogues, search engines). Data science brings tools to analyse that behaviour at scale.',
       { h: 'iSchools' },
@@ -91,6 +97,8 @@ export default {
     blocks: [
       { def: "Computational thinking", text: "A **problem-solving process** that formulates a problem and its solution so that it can be carried out by a computer (or a person): it involves **decomposition, pattern recognition, abstraction and algorithm design** (Jeannette Wing)." },
       { flow: ['Decomposition: break it into parts', 'Pattern recognition: spot similarities', 'Abstraction: keep only what matters', 'Algorithm design: write clear steps'] },
+      { img: 'fds-comp-thinking' },
+      { img: 'fds-ct-action' },
       { h: 'Example: finding the class topper' },
       { ul: ['Decompose: read each mark, compare, remember the best.', 'Pattern: the same comparison for every student.', 'Abstract: we only need name and total, not addresses.', 'Algorithm: best = first student; for each next student, if total > best, best = this student.'] },
       'It is a way of thinking, not just programming: useful for planning a trip, organising data or designing an experiment.',
@@ -173,6 +181,8 @@ export default {
         '**Social media data**: posts, likes, follows, collected through APIs; large, fast and unstructured.',
         '**Multimodal data**: several types together (a video with audio and captions, a patient record with scans and notes).',
       ] },
+      { img: 'fds-social-api' },
+      { img: 'fds-rss' },
       { h: 'Storage and presentation' },
       { table: { head: ['Storage', 'Good for'], rows: [['Flat files (CSV, JSON)', 'Small data, sharing'], ['Relational databases (MySQL)', 'Structured data, SQL queries'], ['NoSQL (MongoDB)', 'Semi-structured, flexible'], ['Cloud storage, data lakes', 'Huge, mixed data']] } },
       'Presentation means choosing the right chart or table so the reader understands the result quickly: bar chart for comparison, line chart for trends, scatter plot for relationships.',
@@ -207,6 +217,7 @@ export default {
     blocks: [
       { def: "Data integration", text: "The process of **combining data from multiple sources into a coherent, unified view** (data store), resolving schema integration problems, entity identification (the same entity with different names or IDs), redundancy and **data value conflicts** (different units or scales)." },
       { flow: ['Source A (sales DB)', 'Source B (website CSV)', 'Match schemas and keys', 'Resolve conflicts', 'One combined dataset'] },
+      { img: 'fds-integration' },
       { h: 'Issues' },
       { ul: [
         '**Entity identification / schema matching**: "cust_id" in one source and "customer_no" in another mean the same thing.',

@@ -5,6 +5,7 @@ export default {
     oneLine: 'Regression predicts a continuous number; linear regression fits a straight line y = β₀ + β₁x, and multiple linear regression uses several inputs y = β₀ + β₁x₁ + … + βₙxₙ.',
     blocks: [
       { def: "Linear regression", text: "A supervised learning method that models the **linear relationship between a dependent variable y and one (simple) or more (multiple) independent variables x** by fitting the line (or hyperplane) that minimises the sum of squared residuals (least squares): y = β₀ + β₁x (+ β₂x₂ + …) + ε." },
+      { img: 'fds-supervised' },
       { img: 'fds-linreg' },
       { ul: ['**Simple linear regression**: one input (e.g. study hours → marks).', '**Multiple linear regression**: many inputs (hours, attendance, past GPA → marks).', 'Coefficients are chosen by **least squares**: minimise Σ(yᵢ − ŷᵢ)².', 'β₁ = how much y changes when x increases by 1 (others fixed).'] },
       { h: 'Assumptions' },
@@ -25,6 +26,7 @@ model.predict([[6, 90]])` },
     blocks: [
       { def: "Multicollinearity", text: "A situation in multiple regression where **two or more independent variables are highly correlated** with each other, making coefficient estimates unstable and hard to interpret. Detected with a correlation matrix or the **variance inflation factor (VIF > 5–10)**; removed by dropping or combining variables, PCA or regularisation." },
       { h: 'Detecting it' },
+      { img: 'fds-corr-heatmap' },
       { ul: ['**Correlation matrix / heatmap**: |r| > 0.8 between inputs is a warning.', '**VIF (variance inflation factor)** for each input: VIF = 1 / (1 − R²ᵢ), where R²ᵢ comes from regressing that input on all the others. VIF > 5 (or 10) means serious multicollinearity.'] },
       { code: `from statsmodels.stats.outliers_influence import variance_inflation_factor
 X = df[["size", "rooms", "age"]].assign(const=1)
@@ -57,6 +59,7 @@ vif = {c: variance_inflation_factor(X.values, i) for i, c in enumerate(X.columns
     oneLine: 'Developing a regression model follows a fixed pipeline: load and clean data, choose features, split train/test, fit, predict and evaluate.',
     blocks: [
       { def: "Developing a regression model", text: "The end-to-end process of **preparing data, splitting it into training and test sets, fitting the model, predicting and evaluating** it, and iterating (feature engineering, checking assumptions) until performance is acceptable." },
+      { img: 'fds-train-test' },
       { code: `import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LinearRegression
@@ -110,6 +113,7 @@ print(r2_score(y_te, pred), mean_squared_error(y_te, pred) ** 0.5)  # 8. evaluat
       { def: "Polynomial regression", text: "A form of regression that models a **non-linear relationship by adding powers of the predictor** (x², x³, …) as features: y = β₀ + β₁x + β₂x² + … + βₙxⁿ; it is still linear in the coefficients and is fitted by least squares." },
       { formula: 'y = β₀ + β₁x + β₂x² + … + βₙxⁿ + ε' },
       'It is still **linear in the coefficients**, so ordinary least squares fits it.',
+      { img: 'fds-poly' },
       { code: `from sklearn.preprocessing import PolynomialFeatures
 from sklearn.pipeline import make_pipeline
 model = make_pipeline(PolynomialFeatures(degree=2), LinearRegression())
@@ -135,6 +139,7 @@ model.fit(X, y)` },
       { h: 'Characteristics' },
       'Output between 0 and 1; S-shaped curve; fitted by maximum likelihood (not least squares); coefficients show how each input changes the log-odds; linear decision boundary.',
       { h: 'Types' },
+      { img: 'fds-logistic-types' },
       { ul: ['**Binary**: two classes (spam / not spam).', '**Multinomial**: 3+ unordered classes (CSE / ECE / IT).', '**Ordinal**: 3+ ordered classes (low / medium / high).'] },
       { compare: [
         { title: 'Advantages', items: ['Simple, fast, interpretable', 'Gives probabilities', 'Works well when classes are linearly separable', 'Less prone to overfitting with regularisation'] },
@@ -162,6 +167,7 @@ print(accuracy_score(y_te, pred)); print(confusion_matrix(y_te, pred))` },
     blocks: [
       { def: "Principal component analysis (PCA)", text: "An unsupervised **dimensionality-reduction technique that transforms correlated features into a smaller set of uncorrelated variables called principal components**, ordered so that the first few retain most of the variance in the data." },
       { img: 'fds-pca' },
+      { img: 'fds-unsupervised' },
       { h: 'Why reduce dimensions' },
       'Fewer features → faster models, less overfitting, removes multicollinearity, and lets you visualise high-dimensional data in 2-D/3-D (the "curse of dimensionality").',
       { h: 'Steps of PCA' },
@@ -188,8 +194,10 @@ pca.explained_variance_ratio_      # e.g. [0.73, 0.23] → 96% kept` },
       { h: 'Elbow method' },
       { img: 'elbow' },
       'Run k-means for k = 1…10, record **WCSS** (within-cluster sum of squares, `inertia_`), plot it, and pick the k at the "elbow" of the curve.',
+      { img: 'fds-wcss' },
       { h: 'Silhouette method' },
       { img: 'fds-silhouette' },
+      { img: 'fds-silhouette-plot' },
       { formula: 's(i) = (b(i) − a(i)) / max(a(i), b(i))' },
       'a(i) = average distance to points in the same cluster; b(i) = average distance to the nearest other cluster. s ranges from −1 to +1: near **+1** well clustered, **0** on a boundary, negative = probably in the wrong cluster. Choose k with the highest mean silhouette.',
       { code: `from sklearn.cluster import KMeans
@@ -213,6 +221,7 @@ for k in range(2, 11):
       { h: 'Algorithm' },
       { steps: ['Choose k.', 'Initialise k centroids (randomly or with k-means++).', '**Assign** each point to the nearest centroid (Euclidean distance).', '**Update** each centroid to the mean of its assigned points.', 'Repeat assign/update until assignments stop changing (or max iterations).'] },
       { img: 'fds-kmeans' },
+      { img: 'fds-kmeans-converged' },
       { h: 'Worked mini example (1-D)' },
       'Points 2, 4, 10, 12, 3, 20, 30, 11, 25 with k = 2, initial centres 2 and 4 → after a few rounds centres settle near 7 (2, 3, 4, 10, 11, 12) and 25 (20, 25, 30).',
       { sim: 'fds-kmeans' },
@@ -236,6 +245,8 @@ for k in range(2, 11):
     blocks: [
       { def: "Hierarchical clustering", text: "A clustering method that **builds a hierarchy (tree) of clusters**, shown as a **dendrogram**: **agglomerative** (bottom-up: start with each point as a cluster and repeatedly merge the closest pair, using single, complete, average or Ward linkage) or **divisive** (top-down splitting)." },
       { img: 'fds-agglo' },
+      { img: 'fds-dendrogram-steps' },
+      { img: 'fds-dendrogram-plot' },
       { h: 'Agglomerative steps' },
       { steps: ['Start with every point as its own cluster.', 'Compute the distance matrix.', 'Merge the two closest clusters.', 'Update distances using a **linkage** rule.', 'Repeat until one cluster remains; cut the dendrogram at a height to get k clusters.'] },
       { table: { head: ['Linkage', 'Distance between clusters'], rows: [['Single', 'Closest pair of points (can chain)'], ['Complete', 'Farthest pair of points (compact clusters)'], ['Average', 'Average of all pairs'], ['Ward', 'Increase in within-cluster variance (similar-size clusters)']] } },
@@ -255,6 +266,7 @@ labels = AgglomerativeClustering(n_clusters=3, linkage="ward").fit_predict(X)` }
       { def: "DBSCAN", text: "**Density-Based Spatial Clustering of Applications with Noise**: groups points that are **closely packed** (at least MinPts neighbours within radius ε) into clusters, marks points in low-density regions as **noise (outliers)**, finds arbitrarily shaped clusters and does not need k in advance." },
       { ul: ['**eps (ε)**: neighbourhood radius.', '**minPts**: minimum points within ε to be dense.', '**Core point**: has ≥ minPts neighbours within ε.', '**Border point**: within ε of a core point but not core itself.', '**Noise point**: neither — an outlier.'] },
       { steps: ['Pick an unvisited point; find its ε-neighbours.', 'If it is a core point, start a cluster and add all density-reachable points.', 'Otherwise mark it as noise (it may later become a border point).', 'Repeat until all points are visited.'] },
+      { img: 'fds-dbscan' },
       { code: `from sklearn.cluster import DBSCAN
 labels = DBSCAN(eps=0.5, min_samples=5).fit_predict(X)   # -1 = noise` },
       { compare: [
@@ -271,6 +283,7 @@ labels = DBSCAN(eps=0.5, min_samples=5).fit_predict(X)   # -1 = noise` },
     blocks: [
       { def: "Spectral clustering", text: "A clustering technique that builds a **similarity graph** of the data, computes the **eigenvectors of its graph Laplacian** to embed the points in a low-dimensional space, and then clusters them (usually with k-means); it finds non-convex clusters that k-means misses." },
       { img: 'fds-spectral' },
+      { img: 'fds-spectral-result' },
       { steps: ['Build a **similarity (affinity) matrix** W (e.g. Gaussian/RBF or k-nearest-neighbours).', 'Form the **graph**; compute the degree matrix D.', 'Compute the **Laplacian** L = D − W (or a normalised version).', 'Take the **k eigenvectors** with the smallest eigenvalues → new features.', 'Run **k-means** on those rows to form the clusters.'] },
       { code: `from sklearn.cluster import SpectralClustering
 labels = SpectralClustering(n_clusters=2, affinity="nearest_neighbors").fit_predict(X)` },

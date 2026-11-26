@@ -85,6 +85,7 @@ df["dept_code"] = LabelEncoder().fit_transform(df["dept"])
 enc = OrdinalEncoder(categories=[["Low", "Medium", "High"]])
 df[["risk"]] = enc.fit_transform(df[["risk"]])` },
       { warn: 'Label-encoding a nominal feature (CSE=0, ECE=1, IT=2) makes a linear model think IT > ECE > CSE. Use one-hot for unordered categories.' },
+      { img: 'fds-onehot' },
       { h: 'The three encoders with examples (Class Test II, question 5a)' },
       { table: { head: ['Encoding', 'How it works', 'Example', 'Use when'], rows: [['**One-hot**', 'Creates one binary column per category; 1 for the row\'s category, 0 elsewhere', 'Colour {Red, Green, Blue} → Red = [1,0,0], Green = [0,1,0], Blue = [0,0,1]', 'Nominal data with no order and few categories'], ['**Label**', 'Assigns each category an integer code (alphabetical by default)', 'Blue → 0, Green → 1, Red → 2', 'Target labels, or tree-based models; may imply a false order'], ['**Ordinal**', 'Assigns integers in a defined order', 'Size: Small → 0, Medium → 1, Large → 2', 'Categories with a natural order (grades, ratings)']] } },
       { code: 'pd.get_dummies(df["Colour"])                       # one-hot\nfrom sklearn.preprocessing import LabelEncoder, OrdinalEncoder\nLabelEncoder().fit_transform(df["Colour"])          # label\nOrdinalEncoder(categories=[["Small", "Medium", "Large"]]).fit_transform(df[["Size"]])  # ordinal' },
@@ -97,7 +98,9 @@ df[["risk"]] = enc.fit_transform(df[["risk"]])` },
     oneLine: 'Correlation measures how strongly two numeric variables move together (−1 to +1); univariate, bivariate and multivariate analysis study one, two or many variables at a time.',
     blocks: [
       { def: "Univariate, bivariate and multivariate analysis", text: "Classification of exploratory analysis by the **number of variables examined at once**: one (univariate: distribution of a single variable), two (bivariate: relationship between a pair) or more than two (multivariate: interactions among several variables)." },
-      { img: 'fds-analysis-types' },
+      { img: 'fds-univariate' },
+      { img: 'fds-bivariate' },
+      { img: 'fds-multivariate' },
       { h: 'Types of analysis' },
       { table: { head: ['Analysis', 'Studies', 'Tools'], rows: [
         ['**Univariate**', 'One variable: its distribution, centre, spread', 'Mean, median, mode, std, histogram, box plot, value_counts'],
@@ -133,6 +136,7 @@ pd.pivot_table(titanic, values="survived", index="sex",
                columns="pclass", aggfunc="mean")             # multivariate: sex × class
 sns.heatmap(titanic.select_dtypes("number").corr(), annot=True)
 sns.catplot(data=titanic, x="pclass", y="survived", hue="sex", kind="bar")` },
+      { img: 'fds-titanic-sex' },
       { h: 'Insights' },
       { ul: ['Women survived far more than men ("women and children first").', 'First-class passengers survived more than third class.', 'Combining both: almost all first-class women survived; most third-class men did not.', 'Fare is positively correlated with survival (it reflects class).', 'Children had higher survival than adults.'] },
       'Multivariate analysis shows how factors **interact**: class alone or sex alone hides how strong the combined effect is.',

@@ -165,7 +165,9 @@ OrdinalEncoder(categories=[["High school", "Graduate", "Postgraduate"]]
 
   'fds-mid-uni-bi-multi': {
     blocks: [
-      { img: 'fds-analysis-types' },
+      { img: 'fds-univariate' },
+      { img: 'fds-bivariate' },
+      { img: 'fds-multivariate' },
       { table: { head: ['Aspect', 'Univariate', 'Bivariate', 'Multivariate'], rows: [
         ['Number of variables', 'One', 'Two', 'Three or more'],
         ['Purpose', 'Describe one variable: centre, spread, shape', 'Study the relationship between two variables', 'Study interactions among many variables together'],

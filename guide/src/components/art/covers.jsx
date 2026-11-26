@@ -8,33 +8,6 @@ const Art = ({ children, className = '' }) => (
   </svg>
 )
 
-// Software Engineering: a flowchart that ends in a passed test.
-function SE() {
-  return (
-    <Art>
-      <rect className="f-tint" x="18" y="12" width="64" height="24" rx="12" />
-      <path d="M50 36v14m-5-5 5 6 5-6" />
-      <path className="f-paper" d="M50 52 78 72 50 92 22 72z" />
-      <path className="soft" d="M40 72h20" />
-      <path d="M78 72h22m-6-5 7 5-7 5" />
-      <rect className="f-paper" x="102" y="54" width="62" height="36" rx="3" />
-      <path className="soft" d="M112 64h30M112 72h42M112 80h22" />
-      <path d="M50 92v12m-5-5 5 6 5-6" />
-      <rect className="f-tint" x="20" y="106" width="60" height="24" rx="3" />
-      <path className="soft" d="M30 118h40" />
-      <path d="M134 90v12m-5-5 5 6 5-6" />
-      <circle className="f-paper" cx="134" cy="118" r="13" />
-      <path className="ok" d="M127 118l5 6 9-12" />
-      <g transform="translate(176 30)">
-        <circle className="f-tint" r="10" />
-        <circle r="3.5" />
-        <path d="M0-10v-6M0 10v6M-10 0h-6M10 0h6M-7-7l-4-4M7 7l4 4M-7 7l-4 4M7-7l4-4" />
-      </g>
-      <path className="hot" d="M168 104l14 14m0-14-14 14" />
-    </Art>
-  )
-}
-
 // Data Science: a scatter plot, the line through it and a small table.
 function FDS() {
   return (
@@ -114,7 +87,7 @@ function PDT() {
   )
 }
 
-const COVERS = { se: SE, fds: FDS, bda: BDA, pdt: PDT }
+const COVERS = { fds: FDS, bda: BDA, pdt: PDT }
 
 export default function CoverArt({ id }) {
   const C = COVERS[id]

@@ -29,7 +29,6 @@ if (!syllabus[subject]) {
 }
 
 const SUBJECT_WORDS = {
-  se: 'software engineering',
   fds: 'data science',
   bda: 'big data hadoop',
   pdt: 'design thinking',
@@ -37,33 +36,6 @@ const SUBJECT_WORDS = {
 
 // Better search words where the syllabus title alone is vague. Keyed by topic id or "sim:<id>".
 const QUERY = {
-  'se.u1.practice': 'software engineering practice essence general principles',
-  'se.u1.process': 'software process framework activities umbrella activities',
-  'se.u1.generic-model': 'generic process model framework activities',
-  'se.u1.specialized': 'specialized process models component based formal methods',
-  'se.u2.am': 'agile modeling principles',
-  'se.u2.asd': 'adaptive software development ASD agile',
-  'se.u2.fdd': 'feature driven development FDD agile',
-  'se.u2.eliciting': 'requirements elicitation techniques',
-  'se.u2.negotiating': 'negotiating requirements requirement engineering',
-  'se.u2.validating': 'requirements validation requirement engineering',
-  'se.u2.problem-analysis': 'problem analysis software requirements',
-  'se.u2.groundwork': 'establishing the groundwork requirements engineering',
-  'se.u3.decomposition': 'decomposition techniques software project estimation',
-  'se.u3.problem-based': 'problem based estimation LOC FP',
-  'se.u3.sizing': 'software sizing estimation',
-  'se.u3.quality-planning': 'software quality planning project',
-  'se.u3.schedule-staffing': 'project scheduling staffing software',
-  'se.u4.code-inspection': 'code inspection review process',
-  'se.u4.coding': 'coding principles guidelines standards',
-  'se.u4.incremental-code': 'incremental development of code',
-  'se.u4.component-design': 'component level design',
-  'se.u5.deployment': 'software deployment planning rollback',
-  'se.u5.reviews': 'formal technical review FTR',
-  'se.u5.quality-models': 'McCall quality model factors',
-  'se.u5.quality-concepts': 'software quality concepts',
-  'se.u5.testing-process': 'software testing life cycle STLC process',
-  'se.u5.auto-manual': 'manual testing vs automation testing',
   'fds.u1.what': 'what is data science',
   'fds.u1.where': 'applications of data science real world',
   'fds.u1.related-fields': 'data science vs statistics vs computer science',
@@ -90,10 +62,6 @@ const QUERY = {
   'fds.u3.stacking-splitting': 'numpy stack split arrays hstack vstack',
   'fds.u1.integration': 'data integration data preprocessing',
   'pdt.u2.empathize': 'empathize stage design thinking',
-  'se.u2.am': 'agile modeling principles Scott Ambler',
-  'sim:se-cocomo': 'COCOMO model numerical example software engineering',
-  'sim:se-fp': 'function point analysis numerical example',
-  'sim:se-cyclomatic': 'cyclomatic complexity numerical example',
   'sim:fds-metrics': 'regression metrics MAE MSE RMSE R squared explained',
   'sim:fds-kmeans': 'k means clustering numerical example',
 }
@@ -176,7 +144,6 @@ function pick(results, query) {
 // The preferred channel teaches many courses, so its videos must clearly be about this topic:
 // the title names the subject, and most of the topic's own words are in it (whole words, plural or not).
 const SUBJECT_MARK = {
-  se: /software engineering|se|software/i,
   fds: /data science|python|pandas|numpy|machine learning/i,
   bda: /big data|hadoop|spark|hive|pig|map ?reduce|hdfs|yarn/i,
   pdt: /design thinking/i,

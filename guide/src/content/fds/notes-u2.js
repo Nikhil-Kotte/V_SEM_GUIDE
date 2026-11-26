@@ -24,11 +24,14 @@ export default {
     blocks: [
       { def: "Descriptive analysis", text: "Analysis that **summarises and describes the main features of a dataset** (what happened) using measures of central tendency, dispersion, frequency distributions, tables and charts, without drawing conclusions beyond the data." },
       { def: "Frequency distribution", text: "A table that shows **how often each value (or class interval) occurs** in a dataset; relative frequency = frequency ÷ total, cumulative frequency = running total." },
+      { img: 'fds-descriptive' },
       { h: 'Variables' },
       { tree: { root: 'Variables', kids: ['Categorical: nominal (colour), ordinal (grade A/B/C)', 'Numerical: discrete (count of children), continuous (height)'] } },
       { h: 'Frequency distribution' },
       { table: { head: ['Marks', 'Frequency', 'Relative frequency', 'Cumulative'], rows: [['0–20', '2', '0.10', '2'], ['20–40', '5', '0.25', '7'], ['40–60', '8', '0.40', '15'], ['60–80', '4', '0.20', '19'], ['80–100', '1', '0.05', '20']] } },
       'Shown as a histogram (numerical) or bar chart (categorical).',
+      { img: 'fds-histogram' },
+      { img: 'fds-pie' },
       { code: "df['grade'].value_counts()          # frequency of each category\npd.cut(df['marks'], bins=5).value_counts().sort_index()" },
     ],
     terms: [['Frequency distribution', 'A table of how often each value or range occurs.'], ['Relative frequency', 'Frequency divided by the total count.']],
@@ -41,6 +44,7 @@ export default {
       { def: "Diagnostic analytics", text: "Analytics that answers **\"why did it happen?\"** by drilling down, comparing segments, and finding relationships (correlation) between variables to identify the causes of observed outcomes." },
       { flow: ['Notice a change (sales fell)', 'Drill down by region, product, time', 'Find correlated factors', 'Test the explanation'] },
       { ul: ['Techniques: drill-down, data discovery, correlation analysis, comparisons.', 'Correlation measures how strongly two variables move together, from −1 to +1.', '**Correlation is not causation**: ice-cream sales and drownings both rise in summer, because of heat.'] },
+      { img: 'fds-diagnostic' },
       { img: 'fds-correlation' },
     ],
     terms: [['Drill-down', 'Breaking a total into finer parts to locate the cause.'], ['Correlation', 'A measure of how two variables vary together.']],
@@ -52,6 +56,7 @@ export default {
     blocks: [
       { def: "Predictive analytics", text: "Uses historical data with **statistical and machine-learning models to forecast what is likely to happen** (e.g. next month's sales, a customer leaving)." },
       { def: "Prescriptive analytics", text: "Goes a step further and **recommends what action to take** to achieve the best outcome, using optimisation, simulation and decision models." },
+      { img: 'fds-predictive' },
       { compare: [
         { title: 'Predictive', items: ['What will happen?', 'Regression, classification, time-series forecasting', '"This customer has a 70% chance of leaving"'] },
         { title: 'Prescriptive', items: ['What should we do?', 'Optimisation, simulation, decision rules', '"Offer this customer a 10% discount"'] },
@@ -82,6 +87,9 @@ export default {
     oneLine: 'An attribute is a property of an object; attributes are nominal, binary, ordinal or numeric (interval, ratio), and either discrete or continuous.',
     blocks: [
       { def: "Attribute", text: "A **data field representing a characteristic or feature of a data object** (also called dimension, feature or variable), e.g. a student's age, name or grade. Types: **nominal, binary, ordinal** (qualitative) and **numeric: interval and ratio** (quantitative); discrete or continuous." },
+      { img: 'fds-categorical' },
+      { img: 'fds-nominal-ordinal' },
+      { img: 'fds-attr-classes' },
       { table: { head: ['Type', 'Meaning', 'Example', 'Allowed operations'], rows: [
         ['Nominal', 'Names or labels, no order', 'Colour, city', '=, ≠ (mode)'],
         ['Binary', 'Two states', 'Pass/fail, smoker yes/no', 'Mode'],
@@ -104,6 +112,7 @@ export default {
     blocks: [
       { def: "Measures of central tendency", text: "Single values that **represent the centre (typical value) of a distribution**: the **mean** (arithmetic average), the **median** (middle value of ordered data) and the **mode** (most frequent value)." },
       { table: { head: ['Measure', 'How', 'Best for'], rows: [['Mean', 'Sum ÷ count', 'Symmetric numeric data'], ['Median', 'Middle of sorted data', 'Skewed data or outliers (salaries)'], ['Mode', 'Most frequent value', 'Categorical data']] } },
+      { img: 'fds-central' },
       { h: 'Worked example' },
       'Data: 2, 4, 4, 4, 5, 5, 7, 9 (n = 8).',
       { ul: ['Mean = 40 / 8 = **5**.', 'Median = average of 4th and 5th values = (4 + 5) / 2 = **4.5**.', 'Mode = **4** (appears three times).'] },
@@ -123,6 +132,7 @@ export default {
     blocks: [
       { def: "Measures of dispersion", text: "Measures of **how spread out the data values are** around the centre: range, quartiles and interquartile range (IQR), mean deviation, **variance** and **standard deviation**, and the coefficient of variation." },
       { formula: 'Variance σ² = Σ(x − x̄)² / n  (sample: divide by n − 1)    SD = √variance    IQR = Q3 − Q1' },
+      { img: 'fds-dispersion' },
       { h: 'Worked example (2, 4, 4, 4, 5, 5, 7, 9)' },
       { ul: ['Range = 9 − 2 = **7**.', 'Deviations from mean 5: −3, −1, −1, −1, 0, 0, 2, 4; squares sum to **32**.', 'Population variance = 32 / 8 = **4**, SD = **2**. Sample variance = 32 / 7 ≈ 4.57, SD ≈ 2.14.', 'Q1 = 4, Q3 = 6, IQR = **2**. Outlier fences: Q1 − 1.5 × IQR = 1 and Q3 + 1.5 × IQR = 9.'] },
       { tip: 'A **box plot** draws min, Q1, median, Q3 and max, so it shows centre, spread and outliers at a glance.' },
@@ -140,6 +150,7 @@ export default {
       { def: "Skewness", text: "A measure of the **asymmetry** of a distribution about its mean: **positive (right) skew** has a long right tail (mean > median), **negative (left) skew** a long left tail (mean < median), zero for a symmetric distribution." },
       { def: "Kurtosis", text: "A measure of the **\"tailedness\" (peakedness) of a distribution** relative to the normal: **leptokurtic** (> 3, heavy tails, sharp peak), **mesokurtic** (= 3, normal), **platykurtic** (< 3, light tails, flat)." },
       { img: 'fds-skew' },
+      { img: 'fds-kurtosis' },
       { table: { head: ['Skew', 'Shape', 'Order of mean, median, mode'], rows: [['Positive (right)', 'Long tail to the right', 'Mean > median > mode'], ['Zero', 'Symmetric', 'All equal'], ['Negative (left)', 'Long tail to the left', 'Mean < median < mode']] } },
       'Income is right-skewed (a few very high earners); marks in an easy exam are left-skewed (most score high).',
       { formula: 'Pearson\'s skewness ≈ 3 (mean − median) / SD' },
@@ -181,6 +192,7 @@ export default {
     blocks: [
       { def: "Sampling", text: "Selecting a **subset (sample) of individuals from a population** to estimate characteristics of the whole population: probability methods (simple random, stratified, systematic, cluster) and non-probability methods (convenience, quota, purposive)." },
       { def: "Parametric tests", text: "Statistical tests that **assume the data follow a known distribution (usually normal) with parameters** such as mean and variance: z-test, t-test, ANOVA, Pearson correlation. Non-parametric tests (Mann–Whitney, chi-square, Spearman) make no such assumption." },
+      { img: 'fds-sampling' },
       { tree: { root: 'Sampling methods', kids: ['Simple random', 'Stratified (sample within groups)', 'Systematic (every k-th)', 'Cluster (pick whole groups)', 'Convenience (non-random)'] } },
       { h: 'Making a random sample group column (asked)' },
       { code: "import numpy as np\ndf['sample_group'] = np.random.uniform(0, 1, len(df))   # one random number per row\ntrain = df[df['sample_group'] <= 0.8]                   # about 80%\ntest = df[df['sample_group'] > 0.8]                     # about 20%\n# or: df.sample(frac=0.8, random_state=1)" },
@@ -197,6 +209,8 @@ export default {
     blocks: [
       { def: "Probability distribution", text: "A function that gives the **probabilities of the possible values of a random variable**: discrete (binomial, Poisson) or continuous (uniform, normal, exponential)." },
       { img: 'fds-normal' },
+      { img: 'fds-uniform' },
+      { img: 'fds-exponential' },
       { table: { head: ['Distribution', 'Shape and use', 'Key formula'], rows: [
         ['Uniform (a, b)', 'Flat: every value equally likely (a fair die, random number)', 'Mean = (a + b)/2'],
         ['Normal (μ, σ)', 'Symmetric bell; heights, exam scores', '68% within 1σ, 95% within 2σ, 99.7% within 3σ'],

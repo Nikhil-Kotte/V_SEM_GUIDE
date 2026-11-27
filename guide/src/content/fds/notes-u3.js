@@ -1,278 +1,563 @@
 // Fundamentals of Data Science, Unit III: NumPy and pandas.
-// Follows the FDS unit slides and notes.
+// Detailed exam notes written from the FDS Unit-3 notes and slides (S. Durga Devi), with the
+// Class Test I/II questions answered where they belong and class-test-style practice questions per topic.
 export default {
   'fds.u3.numpy-arrays': {
-    oneLine: 'A NumPy array (ndarray) is a fast, fixed-type, multi-dimensional grid of numbers; its dtype (int64, float64, bool…) sets how each element is stored.',
+    oneLine: 'NumPy is Python’s numerical library; its ndarray is a fast, fixed-type, multidimensional array created with array(), arange(), zeros(), ones(), full(), eye() and random(), and every array has a dtype.',
     blocks: [
-      { def: "NumPy", text: "**Numerical Python**: the fundamental Python library for scientific computing, providing the **ndarray**, a fast, fixed-type, multidimensional array, with vectorised operations, broadcasting, linear algebra and random numbers." },
-      { def: "ndarray", text: "A **homogeneous, n-dimensional array** of elements of the same data type (dtype) stored in contiguous memory, with attributes **shape, ndim, size, dtype and itemsize**." },
-      { code: "import numpy as np\na = np.array([1, 2, 3])            # from a list\nb = np.zeros((2, 3)); c = np.ones(4); d = np.arange(0, 10, 2)\ne = np.linspace(0, 1, 5)          # 5 evenly spaced values\na.ndim, a.shape, a.size, a.dtype  # 1, (3,), 3, int64" },
+      { def: "NumPy", text: "**NumPy (Numerical Python)** is a Python library for scientific computing. Its main data structure is the **multidimensional array, ndarray**, which stores elements of **one common data type** and performs fast (vectorised) operations on large numerical datasets." },
+      { h: 'Why NumPy is used' },
+      { ul: ['**Data preparation**: data is collected, cleaned, manipulated and transformed before ML — NumPy arrays hold it efficiently.', '**Arrays**: creation, indexing, manipulation and vectorised computation without Python loops.', '**Matrices**: linear algebra on multidimensional data.', '**Statistics**: mean, standard deviation, variance.', '**Foundation of the ecosystem**: pandas, SciPy, scikit-learn and TensorFlow are built on NumPy (NumPy itself is not an ML library).'] },
       { compare: [
-        { title: 'Python list', items: ['Any mix of types', 'Slow loops', 'More memory'] },
-        { title: 'NumPy array', items: ['One fixed type', 'Fast vectorised maths (written in C)', 'Compact memory'] },
+        { title: 'Python list', items: ['Can mix types', 'Slow loops for maths', 'More memory', 'No element-wise + or *'] },
+        { title: 'NumPy array', items: ['One dtype for all elements', 'Fast vectorised operations (C code)', 'Compact memory', 'a + b adds element-wise'] },
       ] },
-      { h: 'Numerical data types' },
-      { table: { head: ['Type', 'Meaning'], rows: [['int8, int16, int32, int64', 'Signed integers of 8 to 64 bits'], ['uint8…', 'Unsigned integers'], ['float16, float32, float64', 'Decimal numbers'], ['complex64, complex128', 'Complex numbers'], ['bool', 'True / False']] } },
+      { h: 'Creating arrays' },
+      { code: `import numpy as np
+a = np.array([2, 4, 6, 8, 10])        # [ 2  4  6  8 10]
+np.arange(1, 20, 2)                    # [ 1  3  5 ... 19]  arange(start, stop, step), stop excluded
+np.arange(1, 11)                       # [ 1  2 ... 10]
+np.zeros((3, 3))                       # 3x3 of 0.0
+np.ones((2, 2))                        # 2x2 of 1.0
+np.full((2, 2), 4)                     # 2x2 filled with 4
+np.eye(4)                              # 4x4 identity matrix
+np.random.random((3, 3))               # 3x3 random floats in [0, 1)
+print(a.shape, a.ndim, a.size)         # (5,) 1 5` },
+      { table: { head: ['Attribute', 'Meaning'], rows: [['shape', 'Size of each dimension, e.g. (3, 4)'], ['ndim', 'Number of axes (dimensions)'], ['size', 'Total number of elements'], ['dtype', 'Data type of the elements'], ['itemsize', 'Bytes per element']] } },
+      { h: 'NumPy numerical data types' },
+      'A **dtype** specifies the kind of value, its precision, range and memory per element. All elements of an array share the same dtype.',
+      { table: { head: ['dtype', 'Size', 'Range / meaning'], rows: [['bool', '1 byte', 'True / False'], ['int8', '1 byte', '−128 to 127'], ['int16', '2 bytes', '−32,768 to 32,767'], ['int32', '4 bytes', '−2³¹ to 2³¹ − 1'], ['int64', '8 bytes', '−2⁶³ to 2⁶³ − 1'], ['uint8', '1 byte', '0 to 255'], ['float16 / 32 / 64', '2 / 4 / 8 bytes', 'Half / single / double precision'], ['complex64 / 128', '8 / 16 bytes', 'Real + imaginary parts']] } },
+      { table: { head: ['Character code', 'Type'], rows: [['i', 'Signed integer'], ['u', 'Unsigned integer'], ['f', 'Single float'], ['d', 'Double float'], ['?', 'Boolean'], ['D', 'Complex double'], ['S / U', 'Byte string / Unicode'], ['V', 'Void']] } },
+      { code: `a = np.array([2, 4, 6, 8, 10], dtype=np.int64)
+print(a.dtype, a.dtype.itemsize, a.nbytes)   # int64 8 40
+np.float64(21)     # 21.0
+np.int8(21.8)      # 21
+np.bool_(0)        # False
+np.arange(1, 11, dtype='f')    # float32 1.0 ... 10.0` },
+      { exam: 'Define NumPy and ndarray, give 4–5 uses, compare list vs array, write creation code (array, arange, zeros, ones, full, eye, random) and the dtype table with itemsize.' },
+      { h: 'Class-test-style practice' },
+      { example: '**Q. Write NumPy code to create a 3×3 identity matrix, a 2×4 array of 7s and the even numbers from 2 to 20, and print their shapes. (2M)** `np.eye(3)`, `np.full((2, 4), 7)`, `np.arange(2, 21, 2)`; shapes (3, 3), (2, 4), (10,).' },
     ],
-    terms: [['ndarray', 'NumPy\'s n-dimensional array object.'], ['dtype', 'The data type of every element in an array.'], ['Vectorisation', 'Applying an operation to a whole array without a Python loop.']],
-    exam: 'Show ways to create arrays, list the attributes (ndim, shape, size, dtype), compare with lists, and list the numeric dtypes.',
-    revise: ['array, zeros, ones, arange, linspace', 'ndim, shape, size, dtype'],
+    terms: [['ndarray', 'NumPy’s n-dimensional array of one dtype.'], ['dtype', 'Data type of array elements.'], ['Vectorisation', 'Operating on whole arrays without explicit loops.']],
+    exam: 'Define NumPy/ndarray, list uses, creation functions and the numerical data types.',
+    revise: ['ndarray: one dtype, fast, multidimensional', 'array, arange, zeros, ones, full, eye, random', 'int8…int64, float16…64, bool, complex'],
   },
+
   'fds.u3.shapes': {
-    oneLine: 'Array shapes are changed with reshape (new shape, same data), ravel/flatten (to 1-D), transpose (swap axes) and resize.',
+    oneLine: 'Shape manipulation rearranges array elements: reshape() changes dimensions, flatten() and ravel() make 1-D arrays (copy vs view), transpose() swaps axes, resize() changes the size in place.',
     blocks: [
-      { def: "Array shape manipulation", text: "Changing the **dimensions (shape) of an array without changing its data**: reshape(), ravel()/flatten(), transpose()/T, resize(), and adding/removing axes (np.newaxis, squeeze)." },
-      { code: "a = np.arange(12)          # [0 ... 11]\nb = a.reshape(3, 4)        # 3 rows, 4 columns\nb.ravel()                  # back to 1-D (a view if possible)\nb.flatten()                # 1-D copy\nb.T.shape                  # (4, 3) transpose\na.reshape(2, -1).shape     # (2, 6): -1 means 'work it out'\nb.shape = (6, 2)           # change shape in place" },
-      { tip: 'The total number of elements must stay the same: 12 elements can be (3, 4), (2, 6), (12,) but not (5, 3).' },
-    ],
-    terms: [['reshape', 'Return the same data with a new shape.'], ['ravel', 'Flatten to 1-D, returning a view when possible.'], ['Transpose', 'Swap rows and columns.']],
-    exam: 'Explain reshape, ravel vs flatten, transpose and resize with a small example each.',
-    revise: ['reshape keeps size', 'ravel = view, flatten = copy'],
-  },
-  'fds.u3.stacking-splitting': {
-    oneLine: 'Stacking joins arrays (hstack side by side, vstack on top, dstack in depth, concatenate along an axis); partitioning splits them (hsplit, vsplit, split).',
-    blocks: [
-      { def: "Stacking and splitting", text: "**Stacking** joins arrays along an axis (hstack, vstack, dstack, column_stack, concatenate); **splitting** divides an array into sub-arrays (hsplit, vsplit, dsplit, split)." },
-      { code: "a = np.array([[1, 2], [3, 4]]); b = np.array([[5, 6], [7, 8]])\nnp.hstack((a, b))     # [[1 2 5 6] [3 4 7 8]]\nnp.vstack((a, b))     # [[1 2] [3 4] [5 6] [7 8]]\nnp.dstack((a, b)).shape   # (2, 2, 2)\nnp.concatenate((a, b), axis=0)  # same as vstack\n\nc = np.arange(12).reshape(3, 4)\nnp.hsplit(c, 2)       # two arrays of shape (3, 2)\nnp.vsplit(c, 3)       # three arrays of shape (1, 4)\nnp.split(c, [1], axis=1)  # split after column 1" },
-    ],
-    terms: [['hstack / vstack', 'Join arrays horizontally / vertically.'], ['hsplit / vsplit', 'Split arrays into column / row blocks.']],
-    exam: 'Show each stacking and splitting function with input and output arrays.',
-    revise: ['hstack, vstack, dstack, concatenate', 'hsplit, vsplit, split'],
-  },
-  'fds.u3.dtype-views': {
-    oneLine: 'astype() converts an array to a new data type (a new copy); a view shares the same data as the original, while copy() makes an independent array.',
-    blocks: [
-      { def: "View and copy", text: "A **view** is a new array object that **shares the same data** with the original (slicing, reshape), so changes are reflected in both; a **copy** (arr.copy()) **duplicates the data**, so changes are independent." },
-      { code: "a = np.array([1.7, 2.2, 3.9])\na.astype(int)          # [1 2 3] new array, values truncated\n\nb = np.arange(5)\nv = b.view()           # or slicing: v = b[1:4]\nv[0] = 99              # b changes too (shared data)\nc = b.copy()\nc[0] = -1              # b does NOT change\nv.base is b            # True: v is a view" },
+      { def: "Manipulating array shapes", text: "Changing the **arrangement or dimensions** of the elements of an array without changing the data. All methods keep the number of elements, except **resize()**, which can change it." },
+      { table: { head: ['Method', 'What it does'], rows: [
+        ['**reshape(r, c)**', 'Returns a new shape; r × c must equal the original size'],
+        ['**flatten()**', 'n-D → 1-D, always a **copy** (changes do not affect the original)'],
+        ['**ravel()**', 'n-D → 1-D, returns a **view** when possible (faster, less memory)'],
+        ['**transpose() / .T**', 'Swaps axes: rows become columns'],
+        ['**resize(r, c)**', 'Changes the original array’s size **in place**; fills new cells with 0 or truncates'],
+      ] } },
+      { code: `import numpy as np
+a = np.arange(12)
+print(a.reshape(4, 3))      # [[0 1 2] [3 4 5] [6 7 8] [9 10 11]]
+print(a.reshape(3, 4))      # [[0 1 2 3] [4 5 6 7] [8 9 10 11]]
+
+b = np.arange(1, 10).reshape(3, 3)
+print(b.flatten())          # [1 2 3 4 5 6 7 8 9]  (copy)
+print(b.ravel())            # [1 2 3 4 5 6 7 8 9]  (view)
+print(b.transpose())        # [[1 4 7] [2 5 8] [3 6 9]]
+
+c = np.array([1, 2, 3, 4]); c.resize(2, 3)
+print(c)                    # [[1 2 3] [4 0 0]]   enlarged with zeros
+d = np.array([1, 2, 3, 4, 5, 6]); d.resize(2, 2)
+print(d)                    # [[1 2] [3 4]]       truncated` },
       { compare: [
-        { title: 'View', items: ['Shares memory with the original', 'Changing it changes the original', 'Fast; made by slicing, view(), reshape'] },
-        { title: 'Copy', items: ['Its own memory', 'Changes stay separate', 'Made by copy(), fancy indexing, astype()'] },
+        { title: 'flatten()', items: ['Always returns a copy', 'Changing it does not change the original', 'Uses extra memory'] },
+        { title: 'ravel()', items: ['Returns a view when possible', 'Changing it can change the original', 'Faster, no extra memory'] },
       ] },
+      { compare: [
+        { title: 'reshape()', items: ['Rearranges; total elements must stay the same', 'Returns a new array (often a view)', 'reshape(3, 5) on 12 elements → error'] },
+        { title: 'resize()', items: ['Changes the number of elements', 'Modifies the original array in place', 'Pads with zeros or truncates'] },
+      ] },
+      { tip: 'reshape(-1, 3) lets NumPy compute the missing dimension: 12 elements → (4, 3).' },
+      { exam: 'Explain the five methods in a table, write code with output for each, and compare flatten vs ravel and reshape vs resize.' },
+      { h: 'Class-test-style practice' },
+      { example: '**Q. Given a = np.arange(1, 7), write statements to get [[1 2 3] [4 5 6]], its transpose, and a 1-D copy of the transpose. (2M)** `m = a.reshape(2, 3)`, `t = m.T` → [[1 4] [2 5] [3 6]], `t.flatten()` → [1 4 2 5 3 6].' },
     ],
-    terms: [['View', 'A new array object looking at the same data.'], ['Copy', 'An independent array with its own data.'], ['astype', 'Converts the array to another dtype.']],
-    exam: 'Explain astype with an example, then views vs copies with code showing that changing a view changes the original.',
-    revise: ['Slices are views', 'copy() and fancy indexing make copies'],
+    terms: [['reshape', 'New shape, same elements.'], ['ravel', 'Flatten returning a view.'], ['resize', 'Change size in place.']],
+    exam: 'reshape, flatten, ravel, transpose and resize with code and output; flatten vs ravel.',
+    revise: ['reshape keeps size; resize changes it', 'flatten = copy; ravel = view', '.T swaps rows and columns'],
   },
+
+  'fds.u3.stacking-splitting': {
+    oneLine: 'Stacking joins arrays: hstack (side by side, columns), vstack (one below another, rows), dstack (depth), column_stack, row_stack. Partitioning splits them: hsplit, vsplit, dsplit, split.',
+    blocks: [
+      { def: "Stacking", text: "**Joining two or more NumPy arrays to create a new array**, to combine data from different sources for processing together. Arrays can be stacked horizontally, vertically, depth-wise, as columns or as rows." },
+      { table: { head: ['Function', 'Direction', 'Condition', 'Two (2, 3) arrays →'], rows: [
+        ['**np.hstack((a, b))** / concatenate(axis=1)', 'Side by side; adds columns', 'Same number of rows', '(2, 6)'],
+        ['**np.vstack((a, b))** / concatenate(axis=0)', 'One below another; adds rows', 'Same number of columns', '(4, 3)'],
+        ['**np.dstack((a, b))**', 'Along a third (depth) axis', 'Same shape', '(2, 3, 2)'],
+        ['**np.column_stack((x, y))**', '1-D arrays become columns', 'Same length', '—'],
+        ['**np.row_stack((x, y))**', '1-D arrays become rows (alias of vstack)', 'Same length', '—'],
+      ] } },
+      { code: `import numpy as np
+a = np.arange(1, 10).reshape(3, 3)
+b = 2 * a
+np.hstack((a, b))   # [[ 1  2  3  2  4  6] [ 4  5  6  8 10 12] [ 7  8  9 14 16 18]]
+np.vstack((a, b))   # [[1 2 3] [4 5 6] [7 8 9] [2 4 6] [8 10 12] [14 16 18]]
+np.concatenate((a, b), axis=1)   # same as hstack
+
+p = np.array([[1, 2], [3, 4]]); q = np.array([[5, 6], [7, 8]])
+np.dstack((p, q))   # [[[1 5] [2 6]] [[3 7] [4 8]]]  shape (2, 2, 2)
+
+x = np.array([1, 2, 3]); y = np.array([4, 5, 6])
+np.column_stack((x, y))   # [[1 4] [2 5] [3 6]]
+np.vstack((x, y))         # [[1 2 3] [4 5 6]]` },
+      { def: "Partitioning (splitting)", text: "**Dividing one array into several smaller sub-arrays** — the opposite of stacking." },
+      { table: { head: ['Function', 'Splits by', 'Same as'], rows: [['**np.hsplit(a, N)**', 'Columns into N equal parts', 'split(a, N, axis=1)'], ['**np.vsplit(a, N)**', 'Rows into N equal parts', 'split(a, N, axis=0)'], ['**np.dsplit(a, N)**', 'Depth (3-D arrays)', 'split(a, N, axis=2)'], ['**np.split(a, N, axis=k)**', 'Any axis', '—']] } },
+      { code: `a = np.arange(1, 10).reshape(3, 3)
+np.hsplit(a, 3)     # [array([[1],[4],[7]]), array([[2],[5],[8]]), array([[3],[6],[9]])]
+np.vsplit(a, 3)     # [array([[1,2,3]]), array([[4,5,6]]), array([[7,8,9]])]
+np.split(a, 3, axis=1)   # same as hsplit` },
+      { warn: 'Equal splitting fails if the dimension is not divisible by N (a 3×3 array cannot be hsplit into 2). Use np.array_split for unequal parts.' },
+      { exam: 'Define stacking and splitting, list the five stacking functions and four splitting functions with direction and condition, and show code with output for hstack, vstack, dstack, hsplit, vsplit.' },
+      { h: 'Class-test-style practice' },
+      { example: '**Q. Marks of Section A (shape 30×5) and Section B (shape 25×5) are in two arrays. Combine them into one array and then split the combined array into a theory part (first 3 columns) and a lab part (last 2 columns). (3M)** `allm = np.vstack((A, B))` → shape (55, 5) (same number of columns). `theory, lab = np.hsplit(allm, [3])` → shapes (55, 3) and (55, 2).' },
+    ],
+    terms: [['hstack', 'Join side by side.'], ['vstack', 'Join one below another.'], ['dstack', 'Join along depth.']],
+    exam: 'Stacking (h, v, d, column, row) and splitting (h, v, d, split) with conditions and code.',
+    revise: ['hstack: same rows → more columns', 'vstack: same columns → more rows', 'hsplit by columns, vsplit by rows'],
+  },
+
+  'fds.u3.dtype-views': {
+    oneLine: 'astype() converts an array to another dtype and tolist() to a Python list. A view (view(), slicing) shares data with the original; a copy (copy()) has its own data; plain assignment just creates another name.',
+    blocks: [
+      { h: 'Changing the data type' },
+      { def: "astype()", text: "**new_array = old_array.astype(new_dtype)** converts every element to another data type. The original is unchanged unless reassigned. Float → int **truncates** (3.9 → 3)." },
+      { code: `import numpy as np
+a = np.arange(1, 10, dtype=np.int64).reshape(3, 3)
+print(a.dtype)              # int64
+a = a.astype(float)
+print(a.dtype)              # float64
+print(a)                    # [[1. 2. 3.] [4. 5. 6.] [7. 8. 9.]]
+np.array([3.9, -2.7]).astype(int)   # [ 3 -2]
+b = np.arange(1, 10)
+print(b.tolist())           # [1, 2, 3, 4, 5, 6, 7, 8, 9]  (a Python list)` },
+      { h: 'Views and copies' },
+      { def: "View", text: "A **new array object that shares the same data** (memory) as the original. Created by **a.view()** or basic slicing. Changing the view **changes the original**." },
+      { def: "Copy", text: "A **new array with its own separate copy of the data**, created by **a.copy()**. Changes do **not** affect the original." },
+      { table: { head: ['Feature', 'View', 'Copy'], rows: [['Memory', 'Shares the original data', 'Separate memory'], ['Effect of changes', 'Reflected in the original', 'Original unaffected'], ['Speed / space', 'Faster, no extra space', 'Slower, extra space'], ['Created by', 'view(), slicing, ravel()', 'copy(), flatten(), fancy/Boolean indexing']] } },
+      { code: `a = np.array([10, 20, 30, 40, 50])
+v = a.view(); v[0] = 100
+print(a)            # [100  20  30  40  50]   original changed
+
+a = np.array([10, 20, 30])
+c = a.copy(); c[0] = 100
+print(a, c)         # [10 20 30] [100 20 30] original unchanged
+
+a = np.arange(1, 5).reshape(2, 2)
+ref = a             # assignment: same object (no new array)
+print(id(a) == id(ref))          # True
+v = a.view(); print(np.shares_memory(a, v))   # True` },
+      { warn: 'Assignment (b = a) does not create a view or a copy — both names refer to the same object.' },
+      { exam: 'Explain astype() and tolist() with code; define view and copy, give the comparison table and the code showing that changing a view changes the original but changing a copy does not.' },
+      { h: 'Class-test-style practice' },
+      { example: '**Q. What is printed? a = np.array([1, 2, 3]); b = a[0:2]; b[0] = 9; c = a.copy(); c[1] = 7; print(a) (2M)** b is a slice (view), so a becomes [9 2 3]; c is a copy, so a stays [9 2 3]. Output: **[9 2 3]**.' },
+    ],
+    terms: [['astype', 'Convert array dtype.'], ['View', 'Shares data with the original.'], ['Copy', 'Independent data.']],
+    exam: 'astype and tolist; views vs copies with code and table.',
+    revise: ['astype(float); float → int truncates', 'View shares memory, copy does not', 'Slicing = view; copy() = copy'],
+  },
+
   'fds.u3.slicing-indexing': {
-    oneLine: 'NumPy arrays are sliced like lists (start:stop:step, per axis), filtered with boolean masks (a[a > 5]) and picked with lists of indices (fancy indexing).',
+    oneLine: 'Slicing a[start:stop:step] selects ranges (stop excluded, negatives count from the end) and returns a view; Boolean indexing a[a > 30] filters by a condition; fancy indexing a[[1, 3]] selects by a list of indices.',
     blocks: [
-      { def: "Indexing and slicing", text: "Selecting elements of an array: **basic indexing** (A[i, j]), **slicing** (A[start:stop:step], returns a view), **Boolean indexing** (A[A > 50], selects where a condition is True) and **fancy indexing** (A[[0, 2]], selects with integer arrays; returns a copy)." },
-      { code: "a = np.arange(12).reshape(3, 4)\n# [[ 0  1  2  3]\n#  [ 4  5  6  7]\n#  [ 8  9 10 11]]\na[1, 2]        # 6\na[0:2, 1:3]    # [[1 2] [5 6]]\na[:, 0]        # first column [0 4 8]\na[::-1]        # rows reversed\n\na[a > 5]       # boolean indexing: [ 6  7  8  9 10 11]\na[a % 2 == 0] = 0   # set all even values to 0\n\na[[0, 2]]      # fancy indexing: rows 0 and 2\na[[0, 2], [1, 3]]   # elements (0,1) and (2,3): [1 11]" },
-      { tip: 'Slicing returns a **view**; boolean and fancy indexing return **copies**.' },
-      { h: 'Class Test I, question 7(b)' },
+      { def: "Slicing", text: "Selecting a **portion of an array using a range of indices**: **a[start:stop:step]**. Start is included, **stop is excluded**, step is the increment. Negative indices count from the end (−1 = last). Basic slicing returns a **view**." },
       { img: 'fds-indexing' },
-      { code: 'import numpy as np\nA = np.array([[10, 20, 30],\n              [40, 50, 60],\n              [70, 80, 90]])\nprint(A[1])        # second row      -> [40 50 60]\nprint(A[:, 2])     # third column    -> [30 60 90]\nprint(A[1:, 1:])   # sub-array       -> [[50 60] [80 90]]\nprint(A[A > 50])   # Boolean mask    -> [60 70 80 90]' },
+      { code: `import numpy as np
+a = np.arange(10)          # [0 1 2 3 4 5 6 7 8 9]
+a[3:6]                     # [3 4 5]
+a[3:]                      # [3 4 5 6 7 8 9]
+a[-3:]                     # [7 8 9]
+a[2:7:2]                   # [2 4 6]
+a[::-1]                    # [9 8 ... 0]  reversed` },
+      { h: '2-D slicing' },
+      'Syntax **a[row_start:row_stop, col_start:col_stop]**; the two ranges apply independently.',
+      { code: `a = np.array([[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]])
+a[0:2, 1:3]     # [[2 3] [6 7]]
+a[1]            # second row  [5 6 7 8]
+a[:, 2]         # third column [3 7 11]` },
+      { h: 'Boolean indexing' },
+      { def: "Boolean indexing", text: "Selecting elements that **satisfy a condition**. The condition creates a **mask** of True/False; only elements where the mask is True are returned (as a copy)." },
+      { code: `a = np.arange(21, 41, 2)    # [21 23 25 27 29 31 33 35 37 39]
+mask = a > 30               # [False ... True True True True True]
+a[a > 30]                   # [31 33 35 37 39]
+a[(a > 25) & (a < 35)]      # [27 29 31 33]   use & and |, not and/or` },
+      { h: 'Fancy indexing' },
+      { def: "Fancy indexing", text: "Selecting elements or rows by passing **an array/list of integer indices**. Supports non-contiguous, reordered or repeated positions; returns a copy." },
+      { code: `a = np.arange(1, 21).reshape(5, 4)
+a[[1, 2]]       # rows 1 and 2: [[5 6 7 8] [9 10 11 12]]
+a[[2, 3]]       # [[9 10 11 12] [13 14 15 16]]
+a[[0, 2], [1, 3]]   # elements (0,1) and (2,3): [2 12]` },
+      { table: { head: ['', 'Basic slicing', 'Boolean indexing', 'Fancy indexing'], rows: [['Uses', 'Range of positions', 'True/False mask', 'List of integer indices'], ['Returns', 'View', 'Copy', 'Copy'], ['Example', 'a[2:5]', 'a[a > 30]', 'a[[1, 3]]']] } },
+      { h: 'Class Test I, question 7(b)' },
+      'Question: Given A = np.array([[10, 20, 30], [40, 50, 60], [70, 80, 90]]), write NumPy statements to obtain the second row, the third column, the sub-array [[50, 60], [80, 90]], and all elements greater than 50. (3M)',
+      { code: `import numpy as np
+A = np.array([[10, 20, 30],
+              [40, 50, 60],
+              [70, 80, 90]])
+print(A[1])          # second row          -> [40 50 60]
+print(A[:, 2])       # third column        -> [30 60 90]
+print(A[1:, 1:])     # sub-array           -> [[50 60] [80 90]]
+print(A[A > 50])     # elements > 50       -> [60 70 80 90]` },
+      'Explanation: indices start at 0, so the second row is index 1 and the third column is index 2; `A[1:, 1:]` takes rows 1–2 and columns 1–2; `A > 50` creates a Boolean mask and `A[mask]` returns the matching elements as a 1-D array.',
+      { exam: 'Give the slicing syntax with start/stop/step rules, 1-D and 2-D examples, then Boolean and fancy indexing with code, and the comparison table.' },
     ],
-    terms: [['Boolean indexing', 'Selecting elements with a True/False mask.'], ['Fancy indexing', 'Selecting elements with arrays or lists of indices.']],
-    exam: 'Show 2-D slicing, boolean indexing and fancy indexing on a small array with outputs, and note view vs copy.',
-    revise: ['a[r, c], a[r1:r2, c1:c2]', 'a[a > 5]', 'a[[0, 2]]'],
+    terms: [['Slice', 'a[start:stop:step]; stop excluded.'], ['Mask', 'Boolean array used to filter.'], ['Fancy indexing', 'Selecting by a list of indices.']],
+    exam: 'Explain slicing, Boolean and fancy indexing with code; solve the 3×3 array question.',
+    revise: ['a[1] row, a[:, 2] column, a[1:, 1:] sub-array', 'a[a > 50] Boolean', 'a[[1, 3]] fancy', 'Slicing = view, others = copy'],
   },
+
   'fds.u3.broadcasting': {
-    oneLine: 'Broadcasting lets NumPy do maths on arrays of different shapes by stretching the smaller one along dimensions of size 1, without copying data.',
+    oneLine: 'Broadcasting lets NumPy do element-wise arithmetic on arrays of different but compatible shapes (a scalar or smaller array is stretched), so code is vectorised without loops.',
     blocks: [
-      { def: "Broadcasting", text: "The set of rules by which NumPy **performs arithmetic on arrays of different shapes**: the smaller array is (virtually) \"stretched\" across the larger one without copying data. Shapes are compared from the trailing dimension; two dimensions are compatible if they are **equal or one of them is 1**." },
+      { def: "Broadcasting", text: "The ability of NumPy to perform **element-wise arithmetic on arrays of different shapes**, provided the shapes are **compatible**. The smaller array (or scalar) is conceptually **stretched** to match the larger one, without copying data. It enables **vectorisation** — arithmetic without explicit Python loops." },
       { img: 'fds-broadcast' },
-      { h: 'Rules (compare shapes from the right)' },
-      { steps: ['If the arrays have different numbers of dimensions, pad the smaller shape with 1s on the left.', 'Two dimensions are compatible if they are equal or one of them is 1.', 'Size-1 dimensions are stretched to match. Otherwise: error.'] },
-      { code: "a = np.arange(12).reshape(3, 4)\na + 10                    # scalar broadcast to every element\na + np.array([1, 2, 3, 4])        # (3,4) + (4,) → each row\na + np.array([[10], [20], [30]])  # (3,4) + (3,1) → each column\nnp.ones((3, 1)) + np.arange(4)    # (3,1) + (4,) → (3,4)\n# np.ones((3, 4)) + np.ones(3)    # error: 4 vs 3" },
-      { table: { head: ['Shape A', 'Shape B', 'Result'], rows: [['(3, 4)', '(4,)', '(3, 4)'], ['(3, 4)', '(3, 1)', '(3, 4)'], ['(3, 1)', '(1, 4)', '(3, 4)'], ['(3, 4)', '(3,)', 'Error']] } },
+      { h: 'Broadcasting rules' },
+      { steps: ['Compare shapes from the **rightmost** dimension; missing leading dimensions are treated as 1.', 'Two dimensions are compatible if they are **equal** or **one of them is 1**.', 'The result takes the larger size in each dimension; otherwise NumPy raises a **ValueError**.'] },
+      { table: { head: ['Shapes', 'Result'], rows: [['(2, 3) and scalar', '(2, 3) — scalar applied to every element'], ['(2, 3) and (3,)', '(2, 3) — vector added to each row'], ['(2, 1) and (1, 3)', '(2, 3) — both expand'], ['(3,) and (3,)', '(3,) — equal shapes, element-wise'], ['(2, 3) and (2,)', '**Error** — last dimensions 3 and 2']] } },
+      { code: `import numpy as np
+a = np.arange(1, 5).reshape(2, 2)   # [[1 2] [3 4]]
+b = np.arange(5, 9).reshape(2, 2)   # [[5 6] [7 8]]
+a + b                 # [[ 6  8] [10 12]]
+a * b                 # [[ 5 12] [21 32]]   element-wise, not matrix product
+a + 5                 # [[6 7] [8 9]]       scalar broadcast
+a * 5                 # [[ 5 10] [15 20]]
+a + np.array([10, 20])   # [[11 22] [13 24]]  row vector added to each row
+a @ b                 # matrix multiplication [[19 22] [43 50]]` },
       { h: 'Class Test I, question 3' },
-      { code: 'A = np.array([10, 20, 30])\nB = np.array([1, 2, 3])\nprint(A + B)       # [11 22 33]' },
-      'Output **[11 22 33]**. Concept: **vectorised element-wise operation** (a universal function, ufunc): arrays of the same shape are added element by element without a Python loop. (With different but compatible shapes, the same works through **broadcasting**.)',
+      'Question: For A = np.array([10, 20, 30]) and B = np.array([1, 2, 3]), determine the output of A + B and state the NumPy concept involved. (2M)',
+      { code: `A = np.array([10, 20, 30])
+B = np.array([1, 2, 3])
+print(A + B)     # [11 22 33]` },
+      '**Output: [11 22 33]**. Concept: **vectorised element-wise arithmetic (broadcasting)** — NumPy adds corresponding elements (10 + 1, 20 + 2, 30 + 3) in one operation without a loop; here both shapes are (3,), so they are compatible directly. If B were a scalar (A + 1), it would be broadcast to every element.',
+      { exam: 'Define broadcasting, state the three rules, give the compatibility table and code for scalar, equal-shape and vector broadcasting; mention that a * b is element-wise and a @ b is matrix multiplication.' },
+      { h: 'Class-test-style practice' },
+      { example: '**Q. marks is a (4, 3) array (4 students × 3 subjects) and max_marks = np.array([100, 50, 25]). Write one statement to convert all marks to percentages and explain the concept. (2M)** `pct = marks / max_marks * 100`. The (3,) array is broadcast across all 4 rows, so each column is divided by its maximum without a loop.' },
     ],
-    terms: [['Broadcasting', 'Automatic stretching of arrays with compatible shapes in arithmetic.']],
-    exam: 'State the broadcasting rules, show three valid examples with result shapes and one that fails.',
-    revise: ['Compare from the right', 'Equal or 1 is compatible'],
+    terms: [['Broadcasting', 'Element-wise operations on compatible different shapes.'], ['Vectorisation', 'Whole-array operations without loops.']],
+    exam: 'Define broadcasting, its rules and examples; answer A + B = [11 22 33].',
+    revise: ['Compare from the right: equal or 1', 'Scalar, row vector, column vector broadcast', 'a * b element-wise; a @ b matrix'],
   },
+
   'fds.u3.dataframes': {
-    oneLine: 'A DataFrame is pandas\' table: rows with an index, named columns, and each column can hold a different type — like a spreadsheet you can program.',
+    oneLine: 'pandas is Python’s data-analysis library; a DataFrame is a 2-D labelled table (row index + named columns, columns of different types) created from a dict of lists, a list of dicts, a list of tuples or a CSV file.',
     blocks: [
-      { def: "pandas DataFrame", text: "A **two-dimensional, size-mutable, labelled tabular data structure** with rows (index) and columns, where each column can have a different data type; like a spreadsheet or SQL table. Created from dictionaries, lists, NumPy arrays, CSV/Excel files." },
+      { def: "pandas", text: "A Python library for **data analysis and manipulation**. It works with spreadsheet, CSV and database data; supports numbers, strings, dates and time series; and provides two main structures: **Series** (1-D) and **DataFrame** (2-D). It handles missing values, grouping, merging and statistics (mean, max, min)." },
+      { def: "DataFrame", text: "A **two-dimensional, labelled, tabular data structure** with a **row index** and **named columns**, where different columns can have **different data types** (like a spreadsheet or SQL table)." },
       { h: 'Ways to create a DataFrame' },
       { code: `import pandas as pd
-import numpy as np
+empty = pd.DataFrame()                        # 1. empty DataFrame
 
-# 1. from a dictionary of lists (keys become columns)
-df = pd.DataFrame({"name": ["Megha", "Anil", "Sneha"], "marks": [88, 56, 81]})
+data = {"Name": ["Vijay", "Sundar", "Satyam", "Indira"],     # 2. dict of lists
+        "Age":  [23, 45, 46, 52]}
+df = pd.DataFrame(data)
+print(df.head())                              # first 5 rows
 
-# 2. from a list of dictionaries (one per row)
-df = pd.DataFrame([{"name": "Megha", "marks": 88}, {"name": "Anil", "marks": 56}])
+rows = [{"Name": "Vijay", "Age": 23},          # 3. list of dicts (each dict = row)
+        {"Name": "Sundar", "Age": 25}]
+df2 = pd.DataFrame(rows, columns=["Name", "Age"])
 
-# 3. from a list of lists with column names
-df = pd.DataFrame([["Megha", 88], ["Anil", 56]], columns=["name", "marks"])
+tup = [("Vijay", 23), ("Sundar", 35)]          # 4. list of tuples
+df3 = pd.DataFrame(tup, columns=["Name", "Age"])
 
-# 4. from a NumPy array
-df = pd.DataFrame(np.random.randint(0, 100, (3, 2)), columns=["maths", "physics"])
-
-# 5. from a file
-df = pd.read_csv("students.csv")      # also read_excel, read_json, read_sql` },
-      { h: 'Working with it' },
-      { code: `df["grade"] = np.where(df["marks"] >= 40, "PASS", "FAIL")   # new column
-df.loc[0, "marks"]          # by label
-df.iloc[0, 1]               # by position
-df[df["marks"] > 80]        # boolean filter
-df.sort_values("marks", ascending=False)` },
-      { h: 'Creating a Series and a DataFrame (Class Test II, question 1)' },
-      { code: 'import pandas as pd\n# Series: one-dimensional labelled array\ns = pd.Series([85, 92, 78], index=["Asha", "Ravi", "Kiran"], name="Marks")\n\n# DataFrame: two-dimensional labelled table\ndf = pd.DataFrame({"Name": ["Asha", "Ravi", "Kiran"],\n                   "Dept": ["CSE", "IT", "CSE"],\n                   "Marks": [85, 92, 78]})\nprint(s)\nprint(df)' },
+df4 = pd.read_csv("WHO_first9cols.csv")        # 5. from a CSV file` },
+      { table: { head: ['Index', 'Name', 'Age'], rows: [['0', 'Vijay', '23'], ['1', 'Sundar', '45'], ['2', 'Satyam', '46'], ['3', 'Indira', '52']] } },
+      { h: 'Inspecting a DataFrame' },
+      { table: { head: ['Command', 'Gives'], rows: [['df.head(n) / df.tail(n)', 'First / last n rows'], ['df.shape', '(rows, columns), e.g. (202, 9)'], ['df.columns', 'Column names'], ['df.dtypes', 'Data type of each column'], ['df.info()', 'Non-null counts and types'], ['df["Age"]', 'One column as a Series'], ['df[["Name", "Age"]]', 'Several columns as a DataFrame'], ['df.loc[0] / df.iloc[0]', 'Row by label / by position']] } },
+      { exam: 'Define pandas and DataFrame, list its features, write code for at least three creation methods with the output table, and the inspection commands.' },
+      { h: 'Class-test-style practice' },
+      { example: '**Q. Write pandas code to create a DataFrame of three products with price and stock, and display products costing more than 500. (3M)** `df = pd.DataFrame({"Product": ["Pen", "Bag", "Shoe"], "Price": [20, 800, 1500], "Stock": [100, 15, 8]})` then `print(df[df["Price"] > 500])` → Bag and Shoe rows.' },
     ],
-    terms: [['Index', 'Row labels of a DataFrame.'], ['loc / iloc', 'Select by label / by integer position.']],
-    exam: 'Show 4–5 creation methods with code, then loc/iloc and filtering.',
-    revise: ['pd.DataFrame(dict | list of dicts | list of lists | ndarray)', 'loc = labels, iloc = positions'],
+    terms: [['DataFrame', '2-D labelled table.'], ['Index', 'Row labels of a Series/DataFrame.']],
+    exam: 'Define DataFrame and create it from a dict, list of dicts, list of tuples and CSV.',
+    revise: ['Series 1-D, DataFrame 2-D', 'pd.DataFrame(dict) / list of dicts / tuples', 'head, shape, columns, dtypes, info'],
   },
+
   'fds.u3.series': {
-    oneLine: 'A Series is a single labelled column of data — a one-dimensional array with an index; a DataFrame is a collection of Series sharing the same index.',
+    oneLine: 'A pandas Series is a one-dimensional labelled array (index + values), created from a dict, a NumPy array, a list or a scalar; each DataFrame column is a Series.',
     blocks: [
-      { def: "pandas Series", text: "A **one-dimensional labelled array** capable of holding any data type, with an associated **index** of labels; each column of a DataFrame is a Series." },
-      { code: `s = pd.Series([88, 56, 81], index=["Megha", "Anil", "Sneha"], name="marks")
-s["Anil"]            # 56   (label access)
-s[s > 60]            # boolean filtering
-s.mean(), s.max()    # vectorised statistics
-s + 5                # applies to every element
-pd.Series({"a": 1, "b": 2})   # from a dict` },
-      { table: { head: ['', 'NumPy array', 'Series', 'DataFrame'], rows: [['Dimensions', 'n-D', '1-D', '2-D'], ['Labels', 'Positions only', 'Index labels', 'Index + column names'], ['Types', 'One dtype', 'One dtype', 'One dtype per column'], ['Missing data', 'Only NaN for floats', 'NaN aware', 'NaN aware']] } },
-      'Selecting one column of a DataFrame (`df["marks"]`) gives a Series; operations between Series align automatically by index label.',
+      { def: "Series", text: "A **one-dimensional labelled array** — like a single spreadsheet column — consisting of **index labels and values**. It can hold numbers, strings, dates or objects. Every column of a DataFrame is a Series." },
+      { code: `import pandas as pd, numpy as np
+s1 = pd.Series({0: "Ajay", 1: "Jay", 2: "Vijay"})    # from dict: keys -> index
+s2 = pd.Series(np.array([51, 65, 48, 59, 68]))      # from array: index 0..4
+s3 = pd.Series(10, index=[0, 1, 2, 3, 4, 5])        # scalar repeated
+s4 = pd.Series([1, 2, 3], index=["a", "b", "c"])    # list with custom labels
+print(s4["b"], s4.values, s4.index)` },
+      { table: { head: ['Input', 'Index', 'Values'], rows: [['dict', 'Dictionary keys', 'Dictionary values'], ['array / list', '0, 1, 2 … (unless index given)', 'The elements'], ['scalar + index', 'Given index', 'Same value repeated']] } },
+      { h: 'Reading a CSV and getting a Series' },
+      { code: `df = pd.read_csv("WHO_first9cols.csv")
+print(df.shape)                # (202, 9)
+country = df["Country"]
+print(type(country))           # <class 'pandas.core.series.Series'>` },
+      { table: { head: ['Feature', 'Series', 'DataFrame'], rows: [['Dimension', '1-D', '2-D'], ['Labels', 'Index only', 'Row index and column names'], ['Data', 'One labelled sequence', 'Several columns, possibly different dtypes'], ['Selection', 'df["Country"]', 'df[["Country"]]']] } },
+      { h: 'Creating a Series and a DataFrame (Class Test II, question 1)' },
+      'Question: Write Python code to create a pandas Series object and a DataFrame. (2M)',
+      { code: `import pandas as pd
+
+# Series: marks of 4 students with names as index
+marks = pd.Series([85, 92, 78, 88], index=["Ravi", "Priya", "Rahul", "Anu"])
+print(marks)
+# Ravi     85
+# Priya    92
+# Rahul    78
+# Anu      88
+# dtype: int64
+
+# DataFrame: student details from a dictionary of lists
+df = pd.DataFrame({"Name": ["Ravi", "Priya", "Rahul"],
+                   "Branch": ["CSE", "IT", "CSE"],
+                   "Marks": [85, 92, 78]})
+print(df)
+#     Name Branch  Marks
+# 0   Ravi    CSE     85
+# 1  Priya     IT     92
+# 2  Rahul    CSE     78` },
+      { exam: 'Define Series, show creation from dict, array, scalar and list with the resulting index, then compare Series with DataFrame. For a 2-mark "write code" question, give one Series and one DataFrame example with the printed output.' },
     ],
-    terms: [['Series', 'Labelled 1-D array.'], ['Index alignment', 'Operations match values by label, not position.']],
-    exam: 'Define Series, create one from a list and a dict, show label access and vector operations, then compare with NumPy arrays and DataFrames.',
-    revise: ['Series = 1-D labelled; DataFrame = dict of Series'],
+    terms: [['Series', '1-D labelled array.'], ['Index', 'Labels of the values.']],
+    exam: 'Define Series, create it in different ways, and compare with DataFrame.',
+    revise: ['pd.Series(data, index=…)', 'dict keys → index; scalar repeats', 'df["col"] is a Series'],
   },
+
   'fds.u3.quandl': {
-    oneLine: 'Quandl (now Nasdaq Data Link) is an online source of financial and economic datasets that you can pull straight into a pandas DataFrame with an API call, then query like any other DataFrame.',
+    oneLine: 'Quandl is a platform of financial, economic and alternative datasets; the data is loaded into pandas (read_csv) and queried by selecting columns and filtering rows with conditions.',
     blocks: [
-      { def: "Quandl", text: "A platform (now Nasdaq Data Link) providing **financial, economic and alternative datasets through an API**; the quandl Python package reads a dataset directly into a pandas DataFrame (quandl.get(\"code\")), which can then be queried and filtered." },
-      { code: `# pip install quandl   (newer package: nasdaqdatalink)
-import quandl
-quandl.ApiConfig.api_key = "YOUR_KEY"
+      { def: "Quandl", text: "A **data platform that provides financial, economic and commercial (alternative) datasets** — stock prices, interest rates, commodities, sunspot counts — for analysis. Data can be downloaded as CSV or accessed through its API and loaded into pandas." },
+      { h: 'Steps to read and query Quandl data' },
+      { steps: ['Obtain the dataset (download the CSV, or call the API with the dataset code and an API key).', 'Load it into a DataFrame with **pd.read_csv()**.', 'Inspect the first records with **head()**, check **shape** and **dtypes**.', '**Query**: select columns, or filter rows with Boolean conditions.'] },
+      { code: `import pandas as pd
+sunspots = pd.read_csv("daily_sunspots_time_series_1850-01_2026-04.csv")
+print(sunspots.head())                         # date, year, month, day, counts, std, ...
 
-df = quandl.get("WIKI/AAPL", start_date="2016-01-01", end_date="2016-12-31")
-df.head()                     # Open, High, Low, Close, Volume …, indexed by Date
-df.shape, df.columns
-df["Close"].describe()
+cols = sunspots[["date", "year", "counts"]]    # select columns
+print(cols.head())
 
-# querying
-df[df["Close"] > 115]                         # boolean condition
-df.query("Volume > 50_000_000 and Close < 100")
-df.loc["2016-06"]                             # all rows in June 2016 (date index)
-df["Close"].resample("M").mean()              # monthly average` },
-      'The returned DataFrame has a **DatetimeIndex**, so date slicing and resampling work directly.',
-      { note: 'Quandl\'s free WIKI dataset is no longer updated; in practice, save a CSV and use `pd.read_csv(..., parse_dates=["Date"], index_col="Date")` the same way.' },
+y1850 = sunspots[sunspots["year"] == 1850]     # rows for one year
+print(y1850.head())
+
+high = sunspots[sunspots["counts"] > 200]      # rows where counts > 200
+print(high.head())                             # counts 253, 217, 203, 270, 247
+
+both = sunspots[(sunspots.year == 1850) & (sunspots.counts > 200)]   # combine with &` },
+      { table: { head: ['date', 'year', 'counts'], rows: [['1850-01-01', '1850', '253'], ['1850-01-02', '1850', '162'], ['1850-01-03', '1850', '217'], ['1850-01-04', '1850', '99'], ['1850-01-05', '1850', '108']] } },
+      { note: 'With the quandl package: `import quandl; df = quandl.get("DATASET/CODE", api_key="...")` returns a DataFrame directly (supporting point; the lecture uses a downloaded CSV).' },
+      { tip: 'Selecting columns keeps all rows; a row condition keeps only matching rows with their original index.' },
+      { exam: 'Define Quandl, give the four steps, and write code to load the CSV, select columns, and filter rows by one and by two conditions.' },
+      { h: 'Class-test-style practice' },
+      { example: '**Q. A stock-price CSV has columns Date, Open, Close, Volume. Write pandas code to show only Date and Close, and the days when Volume exceeded 1 million. (3M)** `df = pd.read_csv("stock.csv")`; `df[["Date", "Close"]]`; `df[df["Volume"] > 1_000_000]`.' },
     ],
-    terms: [['API key', 'Personal token that authorises data downloads.'], ['query()', 'Filter rows using a string expression.']],
-    exam: 'Show the import, quandl.get with a dataset code and dates, then 3–4 query examples.',
-    revise: ['quandl.get("DB/CODE", start_date, end_date) → DataFrame with date index', 'Query with boolean masks, query(), loc[date]'],
+    terms: [['Quandl', 'Platform for financial and economic datasets.'], ['Query', 'Selecting columns or filtering rows.']],
+    exam: 'Explain Quandl and write pandas code to read and query its data.',
+    revise: ['read_csv → head → select columns → filter rows', 'df[df.col > value]', 'Combine conditions with &, |'],
   },
+
   'fds.u3.describe': {
-    oneLine: 'Describing a DataFrame means quickly summarising it — its size, column types, missing values and basic statistics — before any analysis.',
+    oneLine: 'describe() gives count, mean, std, min, quartiles and max of numeric columns; count, sum, mean, median, mode, min, max, std, var, quantile, skew and kurt summarise a DataFrame column-wise, skipping missing values.',
     blocks: [
-      { def: "Describing a DataFrame", text: "Summarising a DataFrame's structure and statistics: **df.describe()** (count, mean, std, min, quartiles, max for numeric columns), **df.info()** (columns, dtypes, non-null counts, memory), df.shape, df.head()/tail(), value_counts()." },
-      { table: { head: ['Method', 'Tells you'], rows: [
-        ['`df.shape`', '(rows, columns)'], ['`df.head(n)` / `df.tail(n)`', 'First / last n rows'], ['`df.info()`', 'Column names, dtypes, non-null counts, memory'],
-        ['`df.describe()`', 'count, mean, std, min, 25%, 50%, 75%, max for numeric columns'], ['`df.describe(include="object")`', 'count, unique, top, freq for text columns'],
-        ['`df.dtypes`, `df.columns`', 'Types and names'], ['`df["col"].value_counts()`', 'Frequency of each value'], ['`df.isnull().sum()`', 'Missing values per column'], ['`df.nunique()`', 'Distinct values per column'],
-      ] } },
-      { code: `df.describe()
-#          marks      gpa  attendance
-# count  10.000   10.000      10.000
-# mean   75.700    7.570      84.600
-# std    15.847    1.585      12.851
-# min    45.000    4.500      60.000
-# 50%    79.500    7.950      89.500
-# max    94.000    9.400      98.000` },
+      { def: "Describing a DataFrame", text: "Using pandas’ **built-in descriptive-statistics methods** to summarise central tendency, spread, shape and number of valid values of each column. They work **column-wise** and **skip missing values (NaN)**." },
+      { table: { head: ['Method', 'Meaning'], rows: [['**describe()**', 'count, mean, std, min, 25 %, 50 %, 75 %, max of numeric columns'], ['count()', 'Non-null values per column'], ['sum()', 'Total'], ['mean() / median()', 'Average / middle value'], ['mode()', 'Most frequent value(s)'], ['min() / max()', 'Smallest / largest'], ['std() / var()', 'Sample standard deviation / variance (n − 1)'], ['quantile(q)', 'Value at quantile q, e.g. 0.25'], ['skew() / kurt()', 'Skewness / excess kurtosis']] } },
+      { code: `import pandas as pd
+df = pd.read_csv("WHO_first9cols.csv")
+print(df.describe())
+print(df.count())                       # compare with 202 to find missing values
+print(df.median(numeric_only=True))     # CountryID 101.5, literacy 86.5, ...
+print(df.std(numeric_only=True))` },
+      { h: 'Small worked example' },
+      { code: `import numpy as np
+s = pd.Series([2, 4, 4, 6, np.nan])
+s.count(), s.sum(), s.mean(), s.median()   # 4  16.0  4.0  4.0
+s.mode().tolist(), s.min(), s.max()        # [4.0]  2.0  6.0
+s.var(), s.std()                           # 2.667  1.633` },
+      'Variance = Σ(x − x̄)²/(n − 1) = (4 + 0 + 0 + 4)/3 = 8/3 = 2.667; the NaN is excluded (count = 4).',
+      { table: { head: ['Statistic', 'Communication score', 'Quantitative score'], rows: [['count', '5', '5'], ['mean', '37.2', '40.2'], ['std', '8.32', '5.85'], ['min', '23', '32'], ['25 %', '39', '38'], ['50 %', '39', '41'], ['75 %', '40', '42'], ['max', '45', '48']] } },
+      { exam: 'Define describing a DataFrame, give the methods table, show describe() output for a small dataset, and explain each row (count, mean, std, min, quartiles, max).' },
+      { h: 'Class-test-style practice' },
+      { example: '**Q. df.describe() on salary shows count 95 while the file has 100 rows, mean 52,000 and 50 % = 45,000. What do you conclude? (2M)** Five salaries are missing (count excludes NaN). Mean > median → salary is right-skewed (a few high salaries).' },
     ],
-    terms: [['describe()', 'Summary statistics of each column.'], ['info()', 'Structure: types and non-null counts.']],
-    exam: 'List the methods in a table and show sample describe() output with what each row means.',
-    revise: ['shape, head, info, describe, dtypes, value_counts, isnull().sum()'],
+    terms: [['describe()', 'Summary statistics of numeric columns.'], ['numeric_only', 'Ignore text columns in statistics.']],
+    exam: 'List pandas descriptive methods and interpret describe() output.',
+    revise: ['describe: count, mean, std, min, 25/50/75 %, max', 'NaN skipped', 'std/var use n − 1'],
   },
+
   'fds.u3.group-join': {
-    oneLine: 'groupby splits rows into groups, applies a calculation to each and combines the results; merge/join combines two DataFrames on matching keys like SQL joins.',
+    oneLine: 'groupby() follows split–apply–combine to summarise each group (mean salary per department); pd.merge() joins DataFrames on a common key with inner, outer, left or right joins.',
     blocks: [
-      { def: "Grouping (group by)", text: "The **split–apply–combine** operation: split the rows into groups by one or more keys, apply a function (sum, mean, count) to each group independently, and combine the results into a new DataFrame." },
-      { def: "Joining (merge)", text: "Combining two DataFrames on **common key columns** (pd.merge) or on the index (df.join) using **inner, left, right or outer** joins, like SQL joins." },
+      { def: "Grouping", text: "An aggregation operation that **organises rows with the same key value into groups and computes a summary for each group**. It follows **split–apply–combine**." },
       { img: 'fds-groupby' },
-      { h: 'Grouping: split → apply → combine' },
-      { code: `df.groupby("department")["marks"].mean()
-df.groupby("department").agg(students=("name", "count"),
-                             avg_marks=("marks", "mean"),
-                             top=("marks", "max"))
-df.groupby(["department", "gender"])["marks"].mean()` },
-      { h: 'Joining' },
-      { code: `pd.merge(left, right, on="EmpNr", how="inner")   # only matching keys
-pd.merge(left, right, on="EmpNr", how="outer")   # all keys, NaN where missing
-pd.merge(left, right, on="EmpNr", how="left")    # all rows of left
-pd.merge(left, right, on="EmpNr", how="right")   # all rows of right
-left.join(right, how="left")                     # join on index
-pd.concat([df1, df2])                            # stack rows (axis=1 for columns)` },
+      { steps: ['**Split** the rows into groups by a key (e.g. Continent, Department).', '**Apply** an aggregation to each group: mean(), sum(), count(), min(), max().', '**Combine** the results into a Series/DataFrame indexed by the group key.'] },
+      { code: `import pandas as pd
+df = pd.read_csv("WHO_first9cols.csv")
+means = df.groupby("Continent").mean(numeric_only=True)
+print(means["Adult literacy rate (%)"])   # 1: 76.90, 2: 97.91, 3: 61.69, ...
+df.groupby("Continent")["Population (in thousands) total"].sum()
+df.groupby("Dept").agg({"Salary": ["mean", "max"], "Emp id": "count"})` },
+      { def: "Joining (merging)", text: "**Combining records from two DataFrames based on a common key**, like SQL joins: **pd.merge(left, right, on=key, how=type)**." },
+      { table: { head: ['how', 'Keeps', 'Keys in example'], rows: [['**inner**', 'Only keys present in both (intersection)', '5, 9'], ['**outer**', 'All keys from both (union); NaN where missing', '3, 5, 7, 9'], ['**left**', 'All keys of the left table', '5, 3, 9'], ['**right**', 'All keys of the right table', '5, 9, 7']] } },
+      { code: `dest = pd.DataFrame({"EmpNr": [5, 3, 9], "Dest": ["The Hague", "Amsterdam", "Rotterdam"]})
+tips = pd.DataFrame({"EmpNr": [5, 9, 7], "Amount": [10, 5, 2.5]})
+pd.merge(dest, tips, on="EmpNr", how="inner")   # EmpNr 5, 9
+pd.merge(dest, tips, on="EmpNr", how="outer")   # 3 (Amount NaN), 5, 7 (Dest NaN), 9` },
       { img: 'fds-inner' },
       { img: 'fds-outer' },
-      { table: { head: ['how=', 'Keeps'], rows: [['inner', 'Keys in both'], ['left', 'All keys of the left table'], ['right', 'All keys of the right table'], ['outer', 'All keys of both']] } },
       { h: 'Class Test II, question 4(a): DataFrames A (Dept, Emp id, Salary) and B (Emp id, Name, Experience)' },
-      { code: 'import pandas as pd\nA = pd.DataFrame({"Dept": ["Accounts", "Sales", "Accounts", "Sales", "HR"],\n                  "Emp id": [1, 2, 3, 4, 5],\n                  "Salary": [30000, 40000, 35000, 45000, 46000]})\nB = pd.DataFrame({"Emp id": [1, 2, 3, 4, 5],\n                  "Name": ["Surya", "Arha", "Syam", "Radha", "John"],\n                  "Experience": [2, 3, None, 3, 4]})\n\n# (i) group by Department and average salary\nprint(A.groupby("Dept")["Salary"].mean())\n# Accounts 32500.0, HR 46000.0, Sales 42500.0\n\n# (ii) join on the common column Emp id\nmerged = pd.merge(A, B, on="Emp id", how="inner")\n\n# (iii) find missing values and replace with the column mean\nprint(merged.isnull().sum())          # Experience: 1 (Syam)\nmerged["Experience"] = merged["Experience"].fillna(merged["Experience"].mean())\nprint(merged)                         # Syam gets (2+3+3+4)/4 = 3.0' },
+      'Question: Write pandas code (i) to group the data by Department and calculate the average salary, (ii) to join the two DataFrames using the common column Emp id, (iii) to identify the missing values and replace them with the mean of the same column. (3M)',
+      { table: { head: ['Dept', 'Emp id', 'Salary', '', 'Emp id', 'Name', 'Experience'], rows: [['Accounts', '1', '30000', '', '1', 'Surya', '2'], ['Sales', '2', '40000', '', '2', 'Arha', '3'], ['Accounts', '3', '35000', '', '3', 'Syam', 'NaN'], ['Sales', '4', '45000', '', '4', 'Radha', '3'], ['HR', '5', '46000', '', '5', 'John', '4']] } },
+      { code: `import pandas as pd
+import numpy as np
+A = pd.DataFrame({"Dept": ["Accounts", "Sales", "Accounts", "Sales", "HR"],
+                  "Emp id": [1, 2, 3, 4, 5],
+                  "Salary": [30000, 40000, 35000, 45000, 46000]})
+B = pd.DataFrame({"Emp id": [1, 2, 3, 4, 5],
+                  "Name": ["Surya", "Arha", "Syam", "Radha", "John"],
+                  "Experience": [2, 3, np.nan, 3, 4]})
+
+# (i) average salary per department
+print(A.groupby("Dept")["Salary"].mean())
+# Accounts    32500.0
+# HR          46000.0
+# Sales       42500.0
+
+# (ii) join on the common column
+merged = pd.merge(A, B, on="Emp id", how="inner")
+print(merged)
+
+# (iii) find and fill missing values with the column mean
+print(merged.isnull().sum())                 # Experience: 1
+merged["Experience"] = merged["Experience"].fillna(merged["Experience"].mean())
+print(merged)                                # Syam's Experience = (2+3+3+4)/4 = 3.0` },
+      'Results: (i) Accounts = (30000 + 35000)/2 = **32,500**, HR = **46,000**, Sales = (40000 + 45000)/2 = **42,500**. (ii) The merged table has Dept, Emp id, Salary, Name, Experience for all 5 employees. (iii) The only missing value is Syam’s Experience; the mean of the other values is 12/4 = **3**, so it is filled with 3.0.',
+      { exam: 'Explain split–apply–combine with groupby code and output, then pd.merge with the four join types (table of kept keys) and code; for a scenario, write the code and show the computed output.' },
     ],
-    terms: [['groupby', 'Split-apply-combine operation.'], ['merge', 'SQL-style join on columns.']],
-    exam: 'Explain split-apply-combine with a groupby example, then the 4 join types with a small two-table example and outputs.',
-    revise: ['groupby(col).agg(...)', 'merge how = inner / left / right / outer', 'concat stacks'],
+    terms: [['Split–apply–combine', 'Group, aggregate each group, combine results.'], ['Inner join', 'Keys in both tables.'], ['Outer join', 'Keys in either table.']],
+    exam: 'groupby (split–apply–combine) and merge (inner, outer, left, right) with code; solve the DataFrame A/B question.',
+    revise: ['df.groupby("Dept")["Salary"].mean()', 'pd.merge(A, B, on="Emp id", how="inner")', 'fillna(col.mean())'],
   },
+
   'fds.u3.missing-pandas': {
-    oneLine: 'pandas marks missing data as NaN (or None/NaT); you find it with isnull(), remove it with dropna(), or fill it with fillna().',
+    oneLine: 'Missing values appear as NaN; detect them with isnull().sum() or info(), remove them with dropna(), or replace them with fillna() using a constant, the mean or the median.',
     blocks: [
-      { def: "Missing values in pandas", text: "Missing data is represented by **NaN** (or None/NaT). pandas detects it with **isnull()/isna(), notnull()**, removes it with **dropna()** and replaces it with **fillna()** (a constant, mean/median/mode, forward fill ffill, backward fill bfill) or **interpolate()**." },
-      { code: `df.isnull()              # True where missing
-df.isnull().sum()        # count per column
-df.notnull()
-
-df.dropna()                      # drop rows with any NaN
-df.dropna(how="all")             # only rows where everything is NaN
-df.dropna(subset=["marks"])      # only check some columns
-df.dropna(axis=1)                # drop columns instead
-df.dropna(thresh=3)              # keep rows with at least 3 non-NaN values
-
-df.fillna(0)                                  # constant
-df["marks"].fillna(df["marks"].mean())        # mean / median
-df["dept"].fillna(df["dept"].mode()[0])       # most frequent
-df.fillna(method="ffill")                     # copy previous value (ffill/bfill)
-df.interpolate()                              # estimate between neighbours` },
+      { def: "Missing values", text: "Absent or unavailable observations, shown as **NaN (Not a Number)** in pandas. Real-world data is incomplete or noisy, so missing values must be **detected and then removed or replaced** before analysis." },
+      { h: '1. Detecting missing values' },
+      { code: `import pandas as pd
+df = pd.read_csv("WHO_first9cols.csv")
+print(df.isnull().sum())        # missing count per column
+print(pd.isnull(df).sum())      # same
+df.info()                       # non-null count per column` },
+      { table: { head: ['Column', 'Non-null', 'Missing'], rows: [['Country / CountryID / Continent', '202', '0'], ['Adolescent fertility rate', '177', '25'], ['Adult literacy rate', '131', '71'], ['GNI per capita', '178', '24'], ['Population', '189', '13']] } },
+      { h: '2. Dropping missing values' },
+      { code: `df.dropna(inplace=True)       # remove rows with any NaN
+print(df.shape)               # (118, 9)
+df.dropna(subset=["Adult literacy rate (%)"])   # only check one column
+df.dropna(axis=1)             # drop columns instead of rows` },
+      'Use when only a few rows are missing; otherwise many records are lost (202 → 118 here) and results can become biased.',
+      { h: '3. Filling missing values' },
+      { code: `df = pd.read_csv("WHO_first9cols.csv")
+df.fillna(0, inplace=True)                 # constant (202 non-null everywhere)
+c = "Adult literacy rate (%)"
+df[c] = df[c].fillna(df[c].mean())         # mean
+df[c] = df[c].fillna(df[c].median())       # median (better with outliers)
+df["Continent"] = df["Continent"].fillna(df["Continent"].mode()[0])   # mode for categories` },
+      { compare: [
+        { title: 'dropna()', items: ['Removes rows/columns', 'Reduces data size', 'Good when few values missing', 'May introduce bias'] },
+        { title: 'fillna()', items: ['Keeps all rows', 'Replaces NaN with a value', 'Mean/median for numbers, mode for categories', 'Estimated values may hide variation'] },
+      ] },
+      { exam: 'Define missing values, show detection (isnull().sum(), info()), dropping (dropna with inplace, subset, axis) and filling (fillna with 0, mean, median, mode) with code, then compare dropna and fillna.' },
+      { h: 'Class-test-style practice' },
+      { example: '**Q. A marks DataFrame has NaN in Maths for 3 of 60 students and NaN in Gender for 2 students. Write code to handle both and justify. (3M)** `df["Maths"] = df["Maths"].fillna(df["Maths"].median())` (numeric; median is robust to outliers); `df["Gender"] = df["Gender"].fillna(df["Gender"].mode()[0])` (categorical → mode). Rows are kept because only a few values are missing.' },
     ],
-    terms: [['NaN', 'Not a Number: pandas\' missing-value marker.'], ['ffill', 'Forward fill: use the previous valid value.']],
-    exam: 'Detect → drop → fill, with code for each.',
-    revise: ['isnull().sum() → dropna() / fillna()', 'Fill with mean, median, mode, ffill, interpolate'],
+    terms: [['NaN', 'Not a Number — missing value marker.'], ['dropna', 'Remove missing values.'], ['fillna', 'Replace missing values.']],
+    exam: 'Detect, drop and fill missing values in pandas with code.',
+    revise: ['isnull().sum(), info()', 'dropna(inplace=True)', 'fillna(0 / mean / median / mode)'],
   },
+
   'fds.u3.pivot': {
-    oneLine: 'A pivot table reshapes data into a grid: one column\'s values become rows, another\'s become columns, and the cells hold an aggregate such as the mean.',
+    oneLine: 'A pivot table summarises data by grouping on row and column categories and aggregating a value: pd.pivot_table(data, values, index, columns, aggfunc).',
     blocks: [
-      { def: "Pivot table", text: "A table that **summarises data by grouping rows into categories and aggregating values**, reorganising a long table into a cross-tabulation: pd.pivot_table(df, values=…, index=…, columns=…, aggfunc=…)." },
-      { code: `pd.pivot_table(df, values="marks", index="department",
-               columns="gender", aggfunc="mean", fill_value=0, margins=True)` },
+      { def: "Pivot table", text: "A **summary table that groups data by one or more categories and aggregates a numeric value** into a new arrangement of rows and columns (like an Excel pivot table)." },
+      { table: { head: ['Parameter', 'Purpose'], rows: [['data', 'Source DataFrame'], ['values', 'Column to aggregate'], ['index', 'Column(s) forming the rows'], ['columns', 'Column(s) forming the columns'], ['aggfunc', '"mean" (default), "sum", "count", "max", …'], ['fill_value', 'Value to show instead of NaN']] } },
+      { h: 'Example: average marks by department and gender' },
+      { code: `import pandas as pd
+df = pd.DataFrame({"Student": ["A", "B", "C", "D", "E", "F"],
+                   "Department": ["CSE", "CSE", "ECE", "ECE", "CSE", "ECE"],
+                   "Gender": ["Male", "Female", "Male", "Female", "Female", "Male"],
+                   "Marks": [80, 90, 75, 85, 95, 70]})
+pivot = pd.pivot_table(df, values="Marks", index="Department",
+                       columns="Gender", aggfunc="mean")
+print(pivot)` },
       { img: 'fds-pivot' },
-      { ul: ['`values`: what to aggregate.', '`index`: rows.', '`columns`: column headers.', '`aggfunc`: mean (default), sum, count, max, or a list.', '`margins=True`: adds an "All" total row and column.'] },
-      'Related: `df.pivot()` reshapes without aggregation (needs unique index/column pairs); `pd.crosstab()` counts frequencies; `melt()` does the reverse (wide → long).',
+      { steps: ['Group by each (Department, Gender) pair.', 'Aggregate: CSE female = (90 + 95)/2 = 92.5; CSE male = 80; ECE female = 85; ECE male = (75 + 70)/2 = 72.5.', 'Show Department as rows and Gender as columns.'] },
+      { h: 'Example: purchase.csv' },
+      { code: `purchase = pd.read_csv("purchase.csv")     # Weather, Food, Price, Number
+pd.pivot_table(purchase, values="Number", index=["Weather"],
+               columns=["Food"], aggfunc="sum")
+# Food     chocolate  icecream  soup
+# cold          NaN      16.0   16.0
+# hot           8.0       8.0    8.0` },
+      'NaN appears because cold-chocolate has no records; `fill_value=0` displays 0 instead.',
       { h: 'Class Test II, question 4(b): average salary per department (DataFrame A)' },
-      { code: 'pivot = pd.pivot_table(A, values="Salary", index="Dept", aggfunc="mean")\nprint(pivot)\n#             Salary\n# Dept\n# Accounts   32500.0\n# HR         46000.0\n# Sales      42500.0' },
-      'values = the column to aggregate, index = the rows (one per department), aggfunc = the aggregation (mean). margins=True would add an overall average row (39200).',
-    ],
-    terms: [['Pivot table', 'Aggregated summary grid of one variable by two others.'], ['melt', 'Unpivot: wide → long format.']],
-    exam: 'Write the pivot_table call with each argument explained and show the output grid.',
-    revise: ['pivot_table(values, index, columns, aggfunc)', 'pivot (no aggregation), crosstab (counts), melt (reverse)'],
-  },
-  'fds.u3.dates': {
-    oneLine: 'pandas turns text dates into real datetime values so you can extract parts (year, month, weekday), filter by date ranges, and resample time series.',
-    blocks: [
-      { def: "Dates and times in pandas", text: "pandas represents dates with **Timestamp/datetime64**, ranges with **date_range()**, and converts strings with **pd.to_datetime()**; the **.dt accessor** extracts parts (year, month, day, weekday), and a DatetimeIndex enables resampling and time-based slicing." },
-      { code: `df["date"] = pd.to_datetime(df["date"], format="%d-%m-%Y")
-df["year"] = df["date"].dt.year
-df["month"] = df["date"].dt.month_name()
-df["weekday"] = df["date"].dt.day_name()
+      'Question: Write pandas code to create a pivot table that displays the average salary of employees in each department (use DataFrame A). (4M)',
+      { code: `import pandas as pd
+A = pd.DataFrame({"Dept": ["Accounts", "Sales", "Accounts", "Sales", "HR"],
+                  "Emp id": [1, 2, 3, 4, 5],
+                  "Salary": [30000, 40000, 35000, 45000, 46000]})
 
-pd.date_range("2026-01-01", periods=7, freq="D")   # generate dates
-df.set_index("date", inplace=True)
-df.loc["2026-03"]                                   # all of March
-df.loc["2026-01-01":"2026-01-31"]                   # a range
-df["sales"].resample("M").sum()                     # monthly totals
-df["sales"].rolling(7).mean()                       # 7-day moving average
-(df.index[1] - df.index[0]).days                    # Timedelta arithmetic` },
-      'Key types: **Timestamp** (one moment), **DatetimeIndex** (index of dates), **Timedelta** (a duration), **Period** (a span like a month).',
+pivot = pd.pivot_table(A, values="Salary", index="Dept", aggfunc="mean")
+print(pivot)
+#            Salary
+# Dept
+# Accounts  32500.0
+# HR        46000.0
+# Sales     42500.0` },
+      'Working: values = Salary (what to average), index = Dept (one row per department), aggfunc = "mean". Accounts = (30000 + 35000)/2 = 32,500; HR = 46,000; Sales = (40000 + 45000)/2 = 42,500. Adding `aggfunc=["mean", "count"]` would also show how many employees are in each department.',
+      { compare: [
+        { title: 'groupby()', items: ['Groups by keys and aggregates', 'Result is a long Series/DataFrame', 'df.groupby("Dept")["Salary"].mean()'] },
+        { title: 'pivot_table()', items: ['Groups by row and column keys', 'Result is a 2-D cross table', 'Handles two categories at once (Dept × Gender)'] },
+      ] },
+      { exam: 'Define a pivot table, list the parameters, write the department × gender code and show the computed table, then answer any scenario with values/index/columns/aggfunc clearly labelled.' },
     ],
-    terms: [['to_datetime', 'Parse strings into datetime values.'], ['resample', 'Group a time series by time periods.']],
-    exam: 'Parse with to_datetime, extract parts with .dt, generate with date_range, filter by date index and resample.',
-    revise: ['to_datetime, .dt.year/.month/.day_name()', 'date_range, resample("M"), rolling'],
+    terms: [['Pivot table', 'Cross-tab summary of a value by categories.'], ['aggfunc', 'Aggregation function used.']],
+    exam: 'pd.pivot_table with parameters and worked output; compare with groupby.',
+    revise: ['pivot_table(df, values, index, columns, aggfunc)', 'Dept × Gender example: 92.5, 80, 85, 72.5', 'Average salary: 32,500 / 46,000 / 42,500'],
+  },
+
+  'fds.u3.dates': {
+    oneLine: 'pandas handles dates with datetime objects: date_range() generates sequences, to_datetime() converts strings, and the .dt accessor extracts parts and supports date arithmetic and filtering.',
+    blocks: [
+      { def: "Dealing with dates", text: "pandas represents dates and times as **datetime64** values and **DatetimeIndex**, which allows creating date sequences, converting text to dates, extracting year/month/day, computing differences and filtering by date — the basis of **time-series analysis**." },
+      { h: '1. Generating dates with date_range()' },
+      { code: `import pandas as pd
+dates = pd.date_range("2000-01-01", periods=45, freq="D")   # daily
+print(dates[0], dates[-1])    # 2000-01-01  2000-02-14  (31 + 14 = 45 dates)
+pd.date_range("2026-01-01", periods=12, freq="MS")           # month starts` },
+      { table: { head: ['freq', 'Meaning'], rows: [['D', 'Daily'], ['W', 'Weekly'], ['M / ME', 'Month end'], ['MS', 'Month start'], ['H', 'Hourly'], ['Y', 'Yearly']] } },
+      { h: '2. Converting strings with to_datetime()' },
+      { code: `df = pd.DataFrame({"Name": ["A", "B", "C"],
+                   "Date": ["2026-01-10", "2026-02-15", "2026-03-20"]})
+df["Date"] = pd.to_datetime(df["Date"])          # object -> datetime64[ns]
+pd.to_datetime(["20260101", "20260102"], format="%Y%m%d")
+pd.to_datetime("10/03/2026", dayfirst=True)      # 10 March 2026` },
+      'Format codes: %Y four-digit year, %m month, %d day, %H hour, %M minute.',
+      { h: '3. Using dates' },
+      { code: `df["Year"] = df["Date"].dt.year
+df["Month"] = df["Date"].dt.month
+df["Weekday"] = df["Date"].dt.day_name()
+df["Days_since"] = (pd.Timestamp("2026-04-01") - df["Date"]).dt.days
+df[df["Date"] >= "2026-02-01"]                    # filter by date
+df.set_index("Date").resample("M").sum()          # monthly totals (time series)` },
+      { exam: 'Explain why date handling matters, then date_range (start, periods, freq), to_datetime (with format), the .dt accessor and date filtering, each with code and output.' },
+      { h: 'Class-test-style practice' },
+      { example: '**Q. A sales CSV stores Date as text "DD-MM-YYYY". Write code to convert it, add a Month column and find total sales per month. (3M)** `df["Date"] = pd.to_datetime(df["Date"], format="%d-%m-%Y")`; `df["Month"] = df["Date"].dt.month`; `df.groupby("Month")["Sales"].sum()`.' },
+    ],
+    terms: [['DatetimeIndex', 'Index of datetime values.'], ['to_datetime', 'Convert text to datetime.'], ['.dt accessor', 'Extract parts of datetime columns.']],
+    exam: 'date_range, to_datetime, the .dt accessor and filtering by dates with code.',
+    revise: ['date_range(start, periods, freq)', 'to_datetime(col, format="%Y-%m-%d")', '.dt.year / .dt.month / .dt.day_name()'],
   },
 }

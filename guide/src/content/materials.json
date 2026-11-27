@@ -74,8 +74,64 @@
  {
   "subject": "fds",
   "group": "material",
+  "path": "Material/FDS/FDS_Mid-2_Complete_Revision_Notes_and_Cheat_Sheet.pdf",
+  "name": "FDS_Mid-2_Complete_Revision_Notes_and_Cheat_Sheet.pdf",
+  "ext": "pdf",
+  "size": 671021
+ },
+ {
+  "subject": "fds",
+  "group": "material",
+  "path": "Material/FDS/FDS_Unit-1.pdf",
+  "name": "FDS_Unit-1.pdf",
+  "ext": "pdf",
+  "size": 268411
+ },
+ {
+  "subject": "fds",
+  "group": "material",
+  "path": "Material/FDS/FDS_Unit-2.pdf",
+  "name": "FDS_Unit-2.pdf",
+  "ext": "pdf",
+  "size": 849164
+ },
+ {
+  "subject": "fds",
+  "group": "material",
+  "path": "Material/FDS/Unit-1-Notes_FDS.pdf",
+  "name": "Unit-1-Notes_FDS.pdf",
+  "ext": "pdf",
+  "size": 7254267
+ },
+ {
+  "subject": "fds",
+  "group": "material",
+  "path": "Material/FDS/Unit-1_FDS.pdf",
+  "name": "Unit-1_FDS.pdf",
+  "ext": "pdf",
+  "size": 9729249
+ },
+ {
+  "subject": "fds",
+  "group": "material",
+  "path": "Material/FDS/Unit-2-Notes_FDS.pdf",
+  "name": "Unit-2-Notes_FDS.pdf",
+  "ext": "pdf",
+  "size": 9617592
+ },
+ {
+  "subject": "fds",
+  "group": "material",
   "path": "Material/FDS/Unit-2.1(FDS).pdf",
   "name": "Unit-2.1(FDS).pdf",
+  "ext": "pdf",
+  "size": 4168051
+ },
+ {
+  "subject": "fds",
+  "group": "material",
+  "path": "Material/FDS/Unit-2.1_FDS.pdf",
+  "name": "Unit-2.1_FDS.pdf",
   "ext": "pdf",
   "size": 4168051
  },
@@ -90,10 +146,34 @@
  {
   "subject": "fds",
   "group": "material",
+  "path": "Material/FDS/Unit-2.2_FDS.pdf",
+  "name": "Unit-2.2_FDS.pdf",
+  "ext": "pdf",
+  "size": 1780919
+ },
+ {
+  "subject": "fds",
+  "group": "material",
+  "path": "Material/FDS/Unit-3-Notes_FDS.pdf",
+  "name": "Unit-3-Notes_FDS.pdf",
+  "ext": "pdf",
+  "size": 1593479
+ },
+ {
+  "subject": "fds",
+  "group": "material",
   "path": "Material/FDS/Unit-3.1-Numpy(FDS)-student copy.pptx",
   "name": "Unit-3.1-Numpy(FDS)-student copy.pptx",
   "ext": "pptx",
   "size": 4355116
+ },
+ {
+  "subject": "fds",
+  "group": "material",
+  "path": "Material/FDS/Unit-3.1_FDS.pdf",
+  "name": "Unit-3.1_FDS.pdf",
+  "ext": "pdf",
+  "size": 4033073
  },
  {
   "subject": "fds",
@@ -106,10 +186,50 @@
  {
   "subject": "fds",
   "group": "material",
+  "path": "Material/FDS/Unit-3.2_FDS.pdf",
+  "name": "Unit-3.2_FDS.pdf",
+  "ext": "pdf",
+  "size": 1119869
+ },
+ {
+  "subject": "fds",
+  "group": "material",
+  "path": "Material/FDS/Unit-4-Notes_FDS.pdf",
+  "name": "Unit-4-Notes_FDS.pdf",
+  "ext": "pdf",
+  "size": 4547103
+ },
+ {
+  "subject": "fds",
+  "group": "material",
+  "path": "Material/FDS/Unit-4_FDS.pdf",
+  "name": "Unit-4_FDS.pdf",
+  "ext": "pdf",
+  "size": 8161184
+ },
+ {
+  "subject": "fds",
+  "group": "material",
+  "path": "Material/FDS/Unit-5-Notes_FDS.pdf",
+  "name": "Unit-5-Notes_FDS.pdf",
+  "ext": "pdf",
+  "size": 13035180
+ },
+ {
+  "subject": "fds",
+  "group": "material",
   "path": "Material/FDS/Unit-5.1(FDS).pptx",
   "name": "Unit-5.1(FDS).pptx",
   "ext": "pptx",
   "size": 5063395
+ },
+ {
+  "subject": "fds",
+  "group": "material",
+  "path": "Material/FDS/Unit-5.1_FDS.pdf",
+  "name": "Unit-5.1_FDS.pdf",
+  "ext": "pdf",
+  "size": 2026640
  },
  {
   "subject": "fds",
@@ -122,10 +242,26 @@
  {
   "subject": "fds",
   "group": "material",
+  "path": "Material/FDS/Unit-5.2_FDS.pdf",
+  "name": "Unit-5.2_FDS.pdf",
+  "ext": "pdf",
+  "size": 1186589
+ },
+ {
+  "subject": "fds",
+  "group": "material",
   "path": "Material/FDS/Unit-5.3-clustering algorithms(FDS).pptx",
   "name": "Unit-5.3-clustering algorithms(FDS).pptx",
   "ext": "pptx",
   "size": 5141898
+ },
+ {
+  "subject": "fds",
+  "group": "material",
+  "path": "Material/FDS/Unit-5.3_FDS.pdf",
+  "name": "Unit-5.3_FDS.pdf",
+  "ext": "pdf",
+  "size": 2190032
  },
  {
   "subject": "fds",

@@ -14,7 +14,7 @@ function walk(dir) {
 }
 
 // Subjects that have been taken off the site (exam over). Their files stay in the repo but are not listed.
-const REMOVED = new Set(['cn', 'os', 'se'])
+const REMOVED = new Set(['cn', 'os', 'se', 'fds'])
 
 // Which subject a past paper or bank belongs to, by filename.
 const PAPER_RULES = [

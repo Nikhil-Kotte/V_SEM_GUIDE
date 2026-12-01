@@ -1,10 +1,8 @@
-import { lazy } from 'react'
-
 // Interactive tools. `subject` decides which Numericals tab lists them; `syllabusId` ties them to a topic.
 // Keys are matched by scripts/check-content.mjs — keep one per line in the form  'id': {
+// Add a tool as:  'id': { subject: 'bda', syllabusId: 'bda.u1.x', Component: lazy(() => import('./XSim.jsx')) },
+// (and `import { lazy } from 'react'`). No current subject has a tool.
 export const sims = {
-  'fds-metrics': { subject: 'fds', syllabusId: 'fds.u5.metrics', Component: lazy(() => import('./MetricsSim.jsx')) },
-  'fds-kmeans': { subject: 'fds', syllabusId: 'fds.u5.kmeans', Component: lazy(() => import('./KMeansSim.jsx')) },
 }
 
 export const simsFor = (subject) =>

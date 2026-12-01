@@ -2,7 +2,7 @@
 //
 //   node scripts/prune-videos.mjs <subject> <topic id>[=<index to keep>,...] ...
 //
-// "fds.u2.attributes" drops every video for that topic; "fds.u4.cleaning=0" keeps only the first.
+// "bda.u2.hdfs-design" drops every video for that topic; "bda.u3.mapreduce=0" keeps only the first.
 // find-videos.mjs will not re-add a topic that already has videos, so a pruned single pick stays.
 // A topic pruned to nothing can be retried later with: node scripts/find-videos.mjs <subject> --only <id>
 import { writeFileSync } from 'node:fs'

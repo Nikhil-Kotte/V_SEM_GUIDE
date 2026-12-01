@@ -188,607 +188,175 @@
   "w": 1214,
   "h": 772
  },
- "fds-linreg": {
-  "file": "diagrams/fds/fds-linreg.webp",
-  "caption": "Linear regression fits the straight line that best follows the scatter of points.",
-  "credit": "FDS Unit-5.1 slides, slide 20",
-  "syllabusId": "fds.u5.linear",
-  "verified": true,
-  "w": 1130,
-  "h": 871
- },
- "fds-logcurve": {
-  "file": "diagrams/fds/fds-logcurve.webp",
-  "caption": "The sigmoid function σ(x) = 1 / (1 + e^(−x)) squashes any number into the range 0 to 1.",
-  "credit": "FDS Unit-5.1 slides, slide 57",
-  "syllabusId": "fds.u5.logistic",
+ "bda-vs": {
+  "file": "diagrams/bda/bda-vs.webp",
+  "caption": "The five Vs of big data: volume (size), velocity (speed at which data appears and disappears), veracity (reliability), value (relevance) and variety (types of data).",
+  "credit": "BDA Unit-1 slides, slide 18",
+  "syllabusId": "bda.u1.characteristics",
   "verified": true,
   "w": 1300,
-  "h": 884
+  "h": 650
  },
- "fds-sigmoid": {
-  "file": "diagrams/fds/fds-sigmoid.webp",
-  "caption": "Logistic regression: the S-curve gives the probability of class 1; points above 0.5 are predicted 1, below are predicted 0.",
-  "credit": "FDS Unit-5.1 slides, slide 58",
-  "syllabusId": "fds.u5.logistic",
+ "bda-hadoop-stack": {
+  "file": "diagrams/bda/bda-hadoop-stack.webp",
+  "caption": "Hadoop ecosystem in layers: data storage (HDFS, HBase), data processing (MapReduce, YARN), data access (Hive, Pig, Mahout, Avro, Sqoop) and data management (Oozie, Chukwa, Flume, ZooKeeper).",
+  "credit": "BDA Unit-2 slides, slide 41",
+  "syllabusId": "bda.u2.architecture",
   "verified": true,
-  "w": 1031,
-  "h": 865
+  "w": 1050,
+  "h": 520
  },
- "fds-clustering": {
-  "file": "diagrams/fds/fds-clustering.webp",
-  "caption": "Clustering: an algorithm groups unlabelled raw data into clusters of similar items.",
-  "credit": "FDS Unit-5.2 slides, slide 15",
-  "syllabusId": "fds.u5.kmeans",
+ "bda-mapreduce": {
+  "file": "diagrams/bda/bda-mapreduce.webp",
+  "caption": "MapReduce data flow: big-data input is split among several Map() tasks; their outputs are shuffled to Reduce() tasks, which write the final output.",
+  "credit": "BDA Unit-2 slides, slide 11",
+  "syllabusId": "bda.u3.mapreduce-intro",
   "verified": true,
-  "w": 1734,
-  "h": 907
+  "w": 1300,
+  "h": 736
  },
- "fds-ctypes": {
-  "file": "diagrams/fds/fds-ctypes.webp",
-  "caption": "Types of clustering: partitioning (k-means), hierarchical (agglomerative, divisive), density-based (DBSCAN) and spectral.",
-  "credit": "FDS Unit-5.2 slides, slide 21",
-  "syllabusId": "fds.u5.kmeans",
+ "bda-secondary-sort": {
+  "file": "diagrams/bda/bda-secondary-sort.webp",
+  "caption": "Secondary sort settings: the partitioner uses only the natural key, the sort comparator sorts on the whole composite key, and the grouping comparator groups on the natural key only.",
+  "credit": "BDA Unit-3 slides, slide 34",
+  "syllabusId": "bda.u3.secondary-sort",
   "verified": true,
-  "w": 1536,
-  "h": 1024
+  "w": 1020,
+  "h": 486
  },
- "fds-silhouette": {
-  "file": "diagrams/fds/fds-silhouette.webp",
-  "caption": "Silhouette: a(i) is the average distance to points in its own cluster, b(i) to points in the nearest other cluster.",
-  "credit": "FDS Unit-5.2 slides, slide 26",
-  "syllabusId": "fds.u5.num-clusters",
+ "bda-data-types": {
+  "file": "diagrams/bda/bda-data-types.webp",
+  "caption": "Types of data: quantitative, qualitative, structured, unstructured and semi-structured.",
+  "credit": "BDA Unit-1 slides, slide 7",
+  "syllabusId": "bda.u1.data-types",
   "verified": true,
-  "w": 1071,
-  "h": 612
+  "w": 1300,
+  "h": 650
  },
- "fds-kmeans": {
-  "file": "diagrams/fds/fds-kmeans.webp",
-  "caption": "K-means steps: unlabelled data → choose k and initial centroids → assign each point to the nearest centroid → recompute centroids → repeat.",
-  "credit": "FDS Unit-5.3 slides, slide 6",
-  "syllabusId": "fds.u5.kmeans",
+ "bda-evolution": {
+  "file": "diagrams/bda/bda-evolution.webp",
+  "caption": "Evolution of big data: manual records (before 1960) → electronic data processing → DBMS → internet and web → big data (Hadoop) → cloud computing → AI and intelligent analytics.",
+  "credit": "BDA Unit-1 slides, slide 13",
+  "syllabusId": "bda.u1.evolution",
   "verified": true,
-  "w": 1117,
-  "h": 303
+  "w": 1600,
+  "h": 951
  },
- "fds-agglo": {
-  "file": "diagrams/fds/fds-agglo.webp",
-  "caption": "Dendrogram: agglomerative clustering merges bottom-up; divisive clustering splits top-down.",
-  "credit": "FDS Unit-5.3 slides, slide 17",
-  "syllabusId": "fds.u5.hierarchical",
+ "bda-evolution-25": {
+  "file": "diagrams/bda/bda-evolution-25.webp",
+  "caption": "The last 25 years: static Excel reports (1990s) → data warehousing and BI (2000s) → big data and cloud (2010s–2020s) → AI and real-time analytics; a modern data team of data engineer, data analyst, data scientist and BI manager.",
+  "credit": "BDA Unit-1 slides, slide 14",
+  "syllabusId": "bda.u1.evolution",
   "verified": true,
-  "w": 1039,
-  "h": 577
- },
- "fds-spectral": {
-  "file": "diagrams/fds/fds-spectral.webp",
-  "caption": "Spectral clustering pipeline: data → similarity matrix → graph → Laplacian → eigenvector features → k-means clusters.",
-  "credit": "FDS Unit-5.3 slides, slide 30",
-  "syllabusId": "fds.u5.spectral",
-  "verified": true,
-  "w": 812,
-  "h": 920
- },
- "fds-inner": {
-  "file": "diagrams/fds/fds-inner.webp",
-  "caption": "Inner join keeps only the EmpNr values present in both tables.",
-  "credit": "FDS Unit-3.2 pandas slides, slide 29",
-  "syllabusId": "fds.u3.group-join",
-  "verified": true,
-  "w": 407,
-  "h": 169
- },
- "fds-outer": {
-  "file": "diagrams/fds/fds-outer.webp",
-  "caption": "Full outer join keeps every EmpNr from both tables and fills gaps with NaN.",
-  "credit": "FDS Unit-3.2 pandas slides, slide 30",
-  "syllabusId": "fds.u3.group-join",
-  "verified": true,
-  "w": 378,
-  "h": 270
- },
- "fds-pivot": {
-  "file": "diagrams/fds/fds-pivot.webp",
-  "caption": "A pivot table: average marks by department (rows) and gender (columns).",
-  "credit": "FDS Unit-3.2 pandas slides, slide 40",
-  "syllabusId": "fds.u3.pivot",
-  "verified": true,
-  "w": 455,
-  "h": 194
- },
- "fds-iv4": {
-  "file": "diagrams/fds/fds-iv4.webp",
-  "caption": "The data cleaning process: raw data → missing values → duplicates → outliers → formats → encoding → irrelevant features → clean data.",
-  "credit": "FDS Unit-IV slides, slide 4",
-  "syllabusId": "fds.u4.cleaning",
-  "verified": true,
-  "w": 960,
+  "w": 1280,
   "h": 720
  },
- "fds-iv26": {
-  "file": "diagrams/fds/fds-iv26.webp",
-  "caption": "Box plot: the box spans Q1–Q3 (the IQR); points beyond the whiskers are outliers.",
-  "credit": "FDS Unit-IV slides, slide 26",
-  "syllabusId": "fds.u4.outliers",
+ "bda-what-is": {
+  "file": "diagrams/bda/bda-what-is.webp",
+  "caption": "What is big data: data so massive that traditional tools cannot store, process and analyse it.",
+  "credit": "BDA Unit-1 slides, slide 15",
+  "syllabusId": "bda.u1.characteristics",
   "verified": true,
-  "w": 960,
-  "h": 720
+  "w": 1222,
+  "h": 587
  },
- "fds-iv52": {
-  "file": "diagrams/fds/fds-iv52.webp",
-  "caption": "Scatter plots for perfect, high, low and no correlation, positive and negative.",
-  "credit": "FDS Unit-IV slides, slide 52",
-  "syllabusId": "fds.u4.correlation",
-  "verified": true,
-  "w": 960,
-  "h": 720
- },
- "fds-iv64": {
-  "file": "diagrams/fds/fds-iv64.webp",
-  "caption": "A correlation heatmap: each cell is the correlation between two columns; the diagonal is always 1.",
-  "credit": "FDS Unit-IV slides, slide 64",
-  "syllabusId": "fds.u4.titanic",
-  "verified": true,
-  "w": 960,
-  "h": 720
- },
- "fds-what-is": {
-  "file": "diagrams/fds/fds-what-is.webp",
-  "caption": "What is data science? It brings together maths, statistics, domain knowledge, programming, predictive modelling, data visualisation, machine learning and data engineering.",
-  "credit": "FDS Unit-I slides, slide 10",
-  "syllabusId": "fds.u1.what",
-  "verified": true,
-  "w": 724,
-  "h": 562
- },
- "fds-3v": {
-  "file": "diagrams/fds/fds-3v.webp",
-  "caption": "The 3V model: volume, velocity and variety together make big data, which traditional models cannot handle — data science provides the tools.",
-  "credit": "FDS Unit-I slides, slide 14",
-  "syllabusId": "fds.u1.what",
-  "verified": true,
-  "w": 562,
-  "h": 670
- },
- "fds-related-fields": {
-  "file": "diagrams/fds/fds-related-fields.webp",
-  "caption": "How data science relates to other fields: statistics, mathematics, computer science, AI and machine learning, business and management, and domain knowledge.",
-  "credit": "FDS Unit-I slides, slide 21",
-  "syllabusId": "fds.u1.related-fields",
-  "verified": true,
-  "w": 1220,
-  "h": 1036
- },
- "fds-stats-concepts": {
-  "file": "diagrams/fds/fds-stats-concepts.webp",
-  "caption": "Key mathematical and statistical concepts for data science: descriptive statistics, probability, inferential statistics, linear algebra, calculus, correlation and regression, distributions and machine learning metrics.",
-  "credit": "FDS Unit-I slides, slide 24",
-  "syllabusId": "fds.u1.related-fields",
-  "verified": true,
-  "w": 1199,
-  "h": 961
- },
- "fds-css": {
-  "file": "diagrams/fds/fds-css.webp",
-  "caption": "Computational social science combines social science, data science and computer science.",
-  "credit": "FDS Unit-I slides, slide 30",
-  "syllabusId": "fds.u1.related-fields",
+ "bda-working": {
+  "file": "diagrams/bda/bda-working.webp",
+  "caption": "Working of big data analytics: data collection → storage → processing → cleaning → analysis → visualisation → decision and action.",
+  "credit": "BDA Unit-1 slides, slide 22",
+  "syllabusId": "bda.u1.architecture",
   "verified": true,
   "w": 1300,
-  "h": 713
+  "h": 647
  },
- "fds-info-science": {
-  "file": "diagrams/fds/fds-info-science.webp",
-  "caption": "Data science and information science: information science manages the life cycle of information; data science extracts knowledge from it; both aim to turn data into decisions.",
-  "credit": "FDS Unit-I slides, slide 32",
-  "syllabusId": "fds.u1.info-science",
+ "bda-analytics-types": {
+  "file": "diagrams/bda/bda-analytics-types.webp",
+  "caption": "Types of big data analytics: descriptive (what has happened?), diagnostic (why did it happen?), predictive (what will happen?) and prescriptive (what is the solution?).",
+  "credit": "BDA Unit-1 slides, slide 29",
+  "syllabusId": "bda.u1.analytics-types",
   "verified": true,
-  "w": 842,
-  "h": 842
+  "w": 1217,
+  "h": 552
  },
- "fds-comp-thinking": {
-  "file": "diagrams/fds/fds-comp-thinking.webp",
-  "caption": "Computational thinking as a cycle: (1) abstraction — problem formulation, (2) automation — solution expression, (3) analysis — solution execution and evaluation.",
-  "credit": "FDS Unit-I slides, slide 38",
-  "syllabusId": "fds.u1.computational-thinking",
+ "bda-descriptive": {
+  "file": "diagrams/bda/bda-descriptive.webp",
+  "caption": "Descriptive analytics summarises past data into a readable form, e.g. a company’s profit graph and reports of social-media metrics.",
+  "credit": "BDA Unit-1 slides, slide 31",
+  "syllabusId": "bda.u1.analytics-types",
   "verified": true,
-  "w": 950,
-  "h": 777
+  "w": 1142,
+  "h": 524
  },
- "fds-ct-action": {
-  "file": "diagrams/fds/fds-ct-action.webp",
-  "caption": "Computational thinking in action: finding the shortest path on a map (Dijkstra) and sorting numbers, using decomposition, abstraction, pattern recognition and algorithm design.",
-  "credit": "FDS Unit-I slides, slide 42",
-  "syllabusId": "fds.u1.computational-thinking",
+ "bda-predictive": {
+  "file": "diagrams/bda/bda-predictive.webp",
+  "caption": "Predictive analytics uses historical and present data to predict the future, e.g. PayPal predicting fraudulent transactions.",
+  "credit": "BDA Unit-1 slides, slide 33",
+  "syllabusId": "bda.u1.analytics-types",
   "verified": true,
-  "w": 960,
-  "h": 618
+  "w": 1215,
+  "h": 568
  },
- "fds-data-types": {
-  "file": "diagrams/fds/fds-data-types.webp",
-  "caption": "Two types of data: structured and unstructured.",
-  "credit": "FDS Unit-I slides, slide 49",
-  "syllabusId": "fds.u1.data-types",
+ "bda-prescriptive": {
+  "file": "diagrams/bda/bda-prescriptive.webp",
+  "caption": "Prescriptive analytics prescribes a solution, e.g. an airline algorithm that adjusts fares automatically using demand, weather, destination and oil prices.",
+  "credit": "BDA Unit-1 slides, slide 35",
+  "syllabusId": "bda.u1.analytics-types",
   "verified": true,
-  "w": 1080,
-  "h": 407
+  "w": 1187,
+  "h": 568
  },
- "fds-social-api": {
-  "file": "diagrams/fds/fds-social-api.webp",
-  "caption": "API data flow in social media: the application sends an API request, the platform processes it and returns JSON/XML, and the application uses the data.",
-  "credit": "FDS Unit-I slides, slide 58",
-  "syllabusId": "fds.u1.collections",
+ "bda-core-components": {
+  "file": "diagrams/bda/bda-core-components.webp",
+  "caption": "Core components of Hadoop: MapReduce (distributed processing), HDFS (distributed storage), YARN (job scheduling and resource management) and Hadoop Common (Java libraries and utilities).",
+  "credit": "BDA Unit-2 slides, slide 9",
+  "syllabusId": "bda.u2.core-components",
   "verified": true,
-  "w": 691,
-  "h": 756
+  "w": 985,
+  "h": 495
  },
- "fds-rss": {
-  "file": "diagrams/fds/fds-rss.webp",
-  "caption": "How RSS works: the website publishes content → the RSS feed is updated → the RSS reader checks the feed → new content is found → the user is notified and reads it.",
-  "credit": "FDS Unit-I slides, slide 63",
-  "syllabusId": "fds.u1.collections",
-  "verified": true,
-  "w": 1300,
-  "h": 475
- },
- "fds-preprocess": {
-  "file": "diagrams/fds/fds-preprocess.webp",
-  "caption": "Data pre-processing steps: raw (dirty) data → cleaning → integration → transformation → reduction → discretization → clean data ready for analysis.",
-  "credit": "FDS Unit-I slides, slide 72",
-  "syllabusId": "fds.u1.cleaning",
-  "verified": true,
-  "w": 918,
-  "h": 1040
- },
- "fds-integration": {
-  "file": "diagrams/fds/fds-integration.webp",
-  "caption": "Data integration: data from several sources (CRM, sales database, web analytics, CSV files) is merged, cleaned and standardised into one unified dataset for analysis.",
-  "credit": "FDS Unit-I slides, slide 78",
-  "syllabusId": "fds.u1.integration",
-  "verified": true,
-  "w": 713,
-  "h": 810
- },
- "fds-lifecycle": {
-  "file": "diagrams/fds/fds-lifecycle.webp",
-  "caption": "The six stages of the data science life cycle: business understanding → data collection → data processing → data analysis → data modelling → model deployment.",
-  "credit": "FDS Unit-I slides, slide 83",
-  "syllabusId": "fds.u1.what",
-  "verified": true,
-  "w": 1300,
-  "h": 920
- },
- "fds-analytics": {
-  "file": "diagrams/fds/fds-analytics.webp",
-  "caption": "The four types of analytics with a doctor–patient example: descriptive (what happened?), diagnostic (why did it happen?), predictive (what will happen?) and prescriptive (what should we do?).",
-  "credit": "FDS Unit-2.1 notes, page 38",
-  "syllabusId": "fds.u2.analysis-analytics",
-  "verified": true,
-  "w": 1800,
-  "h": 1197
- },
- "fds-diagnostic": {
-  "file": "diagrams/fds/fds-diagnostic.webp",
-  "caption": "Diagnostic analytics asks why it happened — e.g. umbrella sales rose because it rained a lot.",
-  "credit": "FDS Unit-2.1 notes, page 39",
-  "syllabusId": "fds.u2.diagnostic",
-  "verified": true,
-  "w": 1800,
-  "h": 912
- },
- "fds-predictive": {
-  "file": "diagrams/fds/fds-predictive.webp",
-  "caption": "Process of predictive analytics: collect data → clean data → identify patterns (insight) → make predictions (foresight).",
-  "credit": "FDS Unit-2.1 notes, page 47",
-  "syllabusId": "fds.u2.predictive-prescriptive",
-  "verified": true,
-  "w": 1800,
-  "h": 513
- },
- "fds-categorical": {
-  "file": "diagrams/fds/fds-categorical.webp",
-  "caption": "Categorical variables are either nominal or ordinal.",
-  "credit": "FDS Unit-2.1 notes, page 9",
-  "syllabusId": "fds.u2.attributes",
-  "verified": true,
-  "w": 1800,
-  "h": 749
- },
- "fds-nominal-ordinal": {
-  "file": "diagrams/fds/fds-nominal-ordinal.webp",
-  "caption": "Nominal attributes are labels with no order (gender, colour, vehicle type); ordinal attributes have a natural order (ratings, education level, size).",
-  "credit": "FDS Unit-2.1 notes, page 67",
-  "syllabusId": "fds.u2.attributes",
-  "verified": true,
-  "w": 1800,
-  "h": 1075
- },
- "fds-attr-classes": {
-  "file": "diagrams/fds/fds-attr-classes.webp",
-  "caption": "Classification of attributes: categorical (nominal, ordinal), numeric (interval-scaled, ratio-scaled) and discrete or continuous.",
-  "credit": "FDS Unit-2.1 notes, page 71",
-  "syllabusId": "fds.u2.attributes",
-  "verified": true,
-  "w": 1800,
-  "h": 1148
- },
- "fds-descriptive": {
-  "file": "diagrams/fds/fds-descriptive.webp",
-  "caption": "Descriptive statistics: distribution, measures of central tendency (mean, median, mode) and measures of variability (range, standard deviation, variance, interquartile range).",
-  "credit": "FDS Unit-2.2 slides, slide 2",
-  "syllabusId": "fds.u2.descriptive",
-  "verified": true,
-  "w": 1134,
-  "h": 450
- },
- "fds-histogram": {
-  "file": "diagrams/fds/fds-histogram.webp",
-  "caption": "Histogram of student marks: bars show how many values fall in each range (bin).",
-  "credit": "FDS Unit-2.1 notes, page 15",
-  "syllabusId": "fds.u2.descriptive",
-  "verified": true,
-  "w": 1202,
-  "h": 991
- },
- "fds-pie": {
-  "file": "diagrams/fds/fds-pie.webp",
-  "caption": "Pie chart for categorical data: the share of students preferring each programming language.",
-  "credit": "FDS Unit-2.1 notes, page 16",
-  "syllabusId": "fds.u2.descriptive",
-  "verified": true,
-  "w": 1134,
-  "h": 932
- },
- "fds-central": {
-  "file": "diagrams/fds/fds-central.webp",
-  "caption": "Measures of central tendency: mean (sum of values ÷ n), median (middle value after sorting) and mode (most frequent value), with a worked example.",
-  "credit": "FDS Unit-2.1 notes, page 23",
-  "syllabusId": "fds.u2.central-tendency",
-  "verified": true,
-  "w": 1450,
-  "h": 1340
- },
- "fds-dispersion": {
-  "file": "diagrams/fds/fds-dispersion.webp",
-  "caption": "Measures of centrality tell where the centre of the data is; measures of dispersion tell how spread out it is.",
-  "credit": "FDS Unit-2.1 notes, page 28",
-  "syllabusId": "fds.u2.dispersion",
-  "verified": true,
-  "w": 1800,
-  "h": 913
- },
- "fds-skew": {
-  "file": "diagrams/fds/fds-skew.webp",
-  "caption": "Skewness (positively and negatively skewed distributions) and kurtosis (peaked or flat compared with the normal curve).",
-  "credit": "FDS Unit-2.1 notes, page 20",
-  "syllabusId": "fds.u2.skew-kurtosis",
-  "verified": true,
-  "w": 1527,
-  "h": 1124
- },
- "fds-kurtosis": {
-  "file": "diagrams/fds/fds-kurtosis.webp",
-  "caption": "Kurtosis: leptokurtic (tall, heavy tails), normal (mesokurtic) and platykurtic (flat, light tails) distributions.",
-  "credit": "FDS Unit-2.1 notes, page 21",
-  "syllabusId": "fds.u2.skew-kurtosis",
-  "verified": true,
-  "w": 1800,
-  "h": 1111
- },
- "fds-normal": {
-  "file": "diagrams/fds/fds-normal.webp",
-  "caption": "The normal (Gaussian) distribution: bell-shaped and symmetric about the centre; mean, median and mode are equal.",
-  "credit": "FDS Unit-2.1 notes, page 18",
-  "syllabusId": "fds.u2.distributions",
-  "verified": true,
-  "w": 1240,
-  "h": 718
- },
- "fds-uniform": {
-  "file": "diagrams/fds/fds-uniform.webp",
-  "caption": "Uniform distribution: every value in the range [a, b] is equally likely, so the frequency is flat.",
-  "credit": "FDS Unit-2.2 slides, slide 10",
-  "syllabusId": "fds.u2.distributions",
-  "verified": true,
-  "w": 713,
-  "h": 702
- },
- "fds-exponential": {
-  "file": "diagrams/fds/fds-exponential.webp",
-  "caption": "Exponential distribution: models the waiting time until an event; short waits are most likely and the curve falls off quickly.",
-  "credit": "FDS Unit-2.2 slides, slide 13",
-  "syllabusId": "fds.u2.distributions",
-  "verified": true,
-  "w": 1177,
-  "h": 756
- },
- "fds-sampling": {
-  "file": "diagrams/fds/fds-sampling.webp",
-  "caption": "Sampling techniques are either probability sampling or non-probability sampling.",
-  "credit": "FDS Unit-2.1 notes, page 87",
-  "syllabusId": "fds.u2.sampling-tests",
-  "verified": true,
-  "w": 1800,
-  "h": 523
- },
- "fds-correlation": {
-  "file": "diagrams/fds/fds-correlation.webp",
-  "caption": "Scatter plots for perfect, high, low and no correlation, positive and negative: r runs from +1 (perfect positive) through 0 to −1 (perfect negative).",
-  "credit": "FDS Unit-IV slides, slide 52",
-  "syllabusId": "fds.u2.covariance-correlation",
-  "verified": true,
-  "w": 1300,
-  "h": 351
- },
- "fds-onehot": {
-  "file": "diagrams/fds/fds-onehot.webp",
-  "caption": "One-hot encoding: the Branch column becomes Branch_CSE, Branch_IT, Branch_AIML and Branch_IOT, with 1 for the row's branch and 0 elsewhere.",
-  "credit": "FDS Unit-IV slides, slide 38",
-  "syllabusId": "fds.u4.encoding",
-  "verified": true,
-  "w": 1300,
-  "h": 723
- },
- "fds-univariate": {
-  "file": "diagrams/fds/fds-univariate.webp",
-  "caption": "Univariate analysis: a distribution plot of one variable (car price) — most cars cost between 5,000 and 10,000.",
-  "credit": "FDS Unit-IV slides, slide 57",
-  "syllabusId": "fds.u4.correlation",
-  "verified": true,
-  "w": 853,
-  "h": 885
- },
- "fds-bivariate": {
-  "file": "diagrams/fds/fds-bivariate.webp",
-  "caption": "Bivariate analysis: a scatter plot of horsepower against price — price rises with horsepower.",
-  "credit": "FDS Unit-IV slides, slide 58",
-  "syllabusId": "fds.u4.correlation",
-  "verified": true,
-  "w": 778,
-  "h": 605
- },
- "fds-multivariate": {
-  "file": "diagrams/fds/fds-multivariate.webp",
-  "caption": "Multivariate analysis: a pair plot of normalised-losses, price and horsepower — histograms on the diagonal, scatter plots with regression lines elsewhere.",
-  "credit": "FDS Unit-IV slides, slide 61",
-  "syllabusId": "fds.u4.correlation",
-  "verified": true,
-  "w": 1048,
-  "h": 843
- },
- "fds-titanic-sex": {
-  "file": "diagrams/fds/fds-titanic-sex.webp",
-  "caption": "Titanic: number of passengers by sex, and survived versus dead by sex — most men died, most women survived.",
-  "credit": "FDS Unit-IV slides, slide 69",
-  "syllabusId": "fds.u4.titanic",
-  "verified": true,
-  "w": 1300,
-  "h": 818
- },
- "fds-supervised": {
-  "file": "diagrams/fds/fds-supervised.webp",
-  "caption": "Supervised learning: regression predicts a continuous value (e.g. marks from hours studied); classification predicts a category (e.g. pass/fail).",
-  "credit": "FDS Unit-5.1 slides, slide 12",
-  "syllabusId": "fds.u5.linear",
-  "verified": true,
-  "w": 1536,
-  "h": 1024
- },
- "fds-corr-heatmap": {
-  "file": "diagrams/fds/fds-corr-heatmap.webp",
-  "caption": "Correlation heatmap of the blood-pressure dataset: Weight and BSA (0.88) and BP and Weight (0.95) are highly correlated — a sign of multicollinearity.",
-  "credit": "FDS Unit-5.1 slides, slide 29",
-  "syllabusId": "fds.u5.multicollinearity",
-  "verified": true,
-  "w": 968,
-  "h": 729
- },
- "fds-train-test": {
-  "file": "diagrams/fds/fds-train-test.webp",
-  "caption": "Training and testing data: the overall dataset is split into a training set (to fit the model) and a testing set (to evaluate it).",
-  "credit": "FDS Unit-5.1 slides, slide 37",
-  "syllabusId": "fds.u5.model-dev",
+ "bda-hadoop-arch": {
+  "file": "diagrams/bda/bda-hadoop-arch.webp",
+  "caption": "Hadoop architecture: the master runs the NameNode and ResourceManager; each slave runs a DataNode and a NodeManager that execute Map and Reduce tasks.",
+  "credit": "BDA Unit-2 slides, slide 16",
+  "syllabusId": "bda.u2.architecture",
   "verified": true,
   "w": 1179,
-  "h": 841
+  "h": 810
  },
- "fds-poly": {
-  "file": "diagrams/fds/fds-poly.webp",
-  "caption": "Polynomial regression fits a curve through data that a straight line cannot follow.",
-  "credit": "FDS Unit-5.1 slides, slide 52",
-  "syllabusId": "fds.u5.polynomial",
+ "bda-mr-phases": {
+  "file": "diagrams/bda/bda-mr-phases.webp",
+  "caption": "Phases of a MapReduce job: input data → InputFormat and RecordReader → mapper → combiner → partitioner (map phase) → shuffle and sort → reducer → RecordWriter → output format.",
+  "credit": "BDA Unit-3 slides, slide 19",
+  "syllabusId": "bda.u3.mapreduce-processing",
   "verified": true,
-  "w": 1300,
-  "h": 1008
+  "w": 1129,
+  "h": 234
  },
- "fds-logistic-types": {
-  "file": "diagrams/fds/fds-logistic-types.webp",
-  "caption": "Types of logistic regression: binary (two classes, e.g. pass/fail), multinomial (three or more unordered classes) and ordinal (ordered classes).",
-  "credit": "FDS Unit-5.1 slides, slide 62",
-  "syllabusId": "fds.u5.logistic",
+ "bda-mr-dataflow": {
+  "file": "diagrams/bda/bda-mr-dataflow.webp",
+  "caption": "MapReduce data flow in detail: InputFormat creates splits, RecordReader reads key/value pairs into map, the partitioner sends each map output to a reducer, and RecordWriter writes the reduce output.",
+  "credit": "BDA Unit-3 slides, slide 35",
+  "syllabusId": "bda.u3.mapreduce-processing",
   "verified": true,
-  "w": 1536,
-  "h": 1024
+  "w": 991,
+  "h": 501
  },
- "fds-unsupervised": {
-  "file": "diagrams/fds/fds-unsupervised.webp",
-  "caption": "Types of unsupervised learning algorithms: dimensionality reduction, clustering and association rules.",
-  "credit": "FDS Unit-5.2 slides, slide 4",
-  "syllabusId": "fds.u5.pca",
+ "bda-composite-key": {
+  "file": "diagrams/bda/bda-composite-key.webp",
+  "caption": "The composite key used for secondary sort: natural key (last name) plus secondary key (first name); the natural key is used for partitioning and grouping, the whole key for sorting.",
+  "credit": "BDA Unit-3 slides, slide 33",
+  "syllabusId": "bda.u3.secondary-sort",
   "verified": true,
-  "w": 1134,
-  "h": 163
+  "w": 1020,
+  "h": 444
  },
- "elbow": {
-  "file": "diagrams/fds/elbow.webp",
-  "caption": "Elbow method: plot WCSS against the number of clusters k; the elbow point, where the curve stops falling sharply, is the best k.",
-  "credit": "FDS Unit-5.2 slides, slide 24",
-  "syllabusId": "fds.u5.num-clusters",
+ "bda-hive-flow": {
+  "file": "diagrams/bda/bda-hive-flow.webp",
+  "caption": "How Hive runs a query: UI → driver → compiler (getMetaData from the metastore) → plan → execution engine → job tracker runs MapReduce on Hadoop → results back through the driver to the UI.",
+  "credit": "BDA Unit-4 slides, slide 9",
+  "syllabusId": "bda.u4.hive-arch",
   "verified": true,
-  "w": 1210,
-  "h": 893
- },
- "fds-wcss": {
-  "file": "diagrams/fds/fds-wcss.webp",
-  "caption": "WCSS (within-cluster sum of squares) adds up the squared distances from each point to its cluster centroid (K1, K2, K3).",
-  "credit": "FDS Unit-5.2 slides, slide 23",
-  "syllabusId": "fds.u5.num-clusters",
-  "verified": true,
-  "w": 1136,
-  "h": 947
- },
- "fds-silhouette-plot": {
-  "file": "diagrams/fds/fds-silhouette-plot.webp",
-  "caption": "Silhouette analysis for optimal k: the highest average silhouette score (here at k = 3) gives the best number of clusters.",
-  "credit": "FDS Unit-5.2 slides, slide 27",
-  "syllabusId": "fds.u5.num-clusters",
-  "verified": true,
-  "w": 1066,
-  "h": 612
- },
- "fds-kmeans-converged": {
-  "file": "diagrams/fds/fds-kmeans-converged.webp",
-  "caption": "K-means steps 5 and 6: repeat assignment and centroid update until the clusters stop changing (converged).",
-  "credit": "FDS Unit-5.3 clustering slides, slide 6",
-  "syllabusId": "fds.u5.kmeans",
-  "verified": true,
-  "w": 1076,
-  "h": 515
- },
- "fds-dendrogram-steps": {
-  "file": "diagrams/fds/fds-dendrogram-steps.webp",
-  "caption": "Dendrogram from the worked agglomerative example: (42, 43) merge first, then 25 and 27, then 22, then 18, and finally the two groups.",
-  "credit": "FDS Unit-5.3 clustering slides, slide 21",
-  "syllabusId": "fds.u5.hierarchical",
-  "verified": true,
-  "w": 1300,
-  "h": 626
- },
- "fds-dendrogram-plot": {
-  "file": "diagrams/fds/fds-dendrogram-plot.webp",
-  "caption": "Hierarchical clustering dendrogram drawn by scipy (Ward linkage): the height of each join is the distance at which clusters merge.",
-  "credit": "FDS Unit-5.3 clustering slides, slide 22",
-  "syllabusId": "fds.u5.hierarchical",
-  "verified": true,
-  "w": 1012,
-  "h": 827
- },
- "fds-dbscan": {
-  "file": "diagrams/fds/fds-dbscan.webp",
-  "caption": "DBSCAN on the two-moons data: density-based clustering finds the two curved clusters that k-means cannot.",
-  "credit": "FDS Unit-5.3 clustering slides, slide 26",
-  "syllabusId": "fds.u5.dbscan",
-  "verified": true,
-  "w": 1057,
-  "h": 819
- },
- "fds-spectral-result": {
-  "file": "diagrams/fds/fds-spectral-result.webp",
-  "caption": "Spectral clustering on the two-moons data separates the two interleaved shapes.",
-  "credit": "FDS Unit-5.3 clustering slides, slide 31",
-  "syllabusId": "fds.u5.spectral",
-  "verified": true,
-  "w": 1057,
-  "h": 819
+  "w": 937,
+  "h": 399
  }
 }

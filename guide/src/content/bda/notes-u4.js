@@ -39,6 +39,7 @@ export default {
         ['**HDFS**', 'Holds the actual table data'],
       ] } },
       { h: 'How a query is executed' },
+      { img: 'bda-hive-flow' },
       { steps: ['**executeQuery**: UI sends the query to the driver.', '**getPlan**: driver asks the compiler for a plan.', '**getMetaData / sendMetaData**: compiler fetches table info from the metastore.', '**sendPlan**: compiler returns the plan to the driver.', '**executePlan**: driver hands it to the execution engine.', '**executeJob**: engine submits jobs to YARN; tasks read HDFS.', '**fetchResults / sendResults**: results come back to the driver and the UI.'] },
     ],
     terms: [['Metastore', 'Catalog of Hive tables, partitions and their HDFS locations.'], ['HiveServer2', 'Service for remote, concurrent Hive clients.']],

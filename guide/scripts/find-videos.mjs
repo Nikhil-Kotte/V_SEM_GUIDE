@@ -29,20 +29,12 @@ if (!syllabus[subject]) {
 }
 
 const SUBJECT_WORDS = {
-  fds: 'data science',
   bda: 'big data hadoop',
   pdt: 'design thinking',
 }
 
 // Better search words where the syllabus title alone is vague. Keyed by topic id or "sim:<id>".
 const QUERY = {
-  'fds.u1.what': 'what is data science',
-  'fds.u1.where': 'applications of data science real world',
-  'fds.u1.related-fields': 'data science vs statistics vs computer science',
-  'fds.u1.collections': 'open data social media data collection',
-  'fds.u3.dtype-views': 'numpy view vs copy astype',
-  'fds.u3.quandl': 'quandl python pandas',
-  'fds.u5.polynomial': 'polynomial regression python',
   'bda.u2.h1-vs-h2': 'hadoop 1 vs hadoop 2 difference',
   'bda.u3.joins': 'map side join reduce side join',
   'bda.u4.pig-udf': 'pig udf user defined function piggybank',
@@ -56,14 +48,7 @@ const QUERY = {
   'bda.u5.spark-pros-cons': 'apache spark advantages disadvantages',
   'bda.u4.hive-udf': 'hive udf user defined function',
   'bda.u2.design-principles': 'hadoop design principles data locality',
-  'fds.u2.attributes': 'types of attributes data mining nominal ordinal',
-  'fds.u3.dates': 'pandas datetime tutorial',
-  'fds.u3.pivot': 'pandas pivot table python',
-  'fds.u3.stacking-splitting': 'numpy stack split arrays hstack vstack',
-  'fds.u1.integration': 'data integration data preprocessing',
   'pdt.u2.empathize': 'empathize stage design thinking',
-  'sim:fds-metrics': 'regression metrics MAE MSE RMSE R squared explained',
-  'sim:fds-kmeans': 'k means clustering numerical example',
 }
 
 // Channels known for clear exam-style lectures. A video from one of these wins a close call.
@@ -144,7 +129,6 @@ function pick(results, query) {
 // The preferred channel teaches many courses, so its videos must clearly be about this topic:
 // the title names the subject, and most of the topic's own words are in it (whole words, plural or not).
 const SUBJECT_MARK = {
-  fds: /data science|python|pandas|numpy|machine learning/i,
   bda: /big data|hadoop|spark|hive|pig|map ?reduce|hdfs|yarn/i,
   pdt: /design thinking/i,
 }

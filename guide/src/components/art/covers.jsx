@@ -8,32 +8,6 @@ const Art = ({ children, className = '' }) => (
   </svg>
 )
 
-// Data Science: a scatter plot, the line through it and a small table.
-function FDS() {
-  return (
-    <Art>
-      <path d="M26 12v104h152" />
-      <path d="M22 18l4-7 4 7M172 112l7 4-7 4" />
-      <path className="soft" d="M26 90h150M26 64h150M26 38h150" strokeDasharray="2 6" />
-      <path className="hot" d="M32 104 172 26" />
-      <g className="f-tint">
-        <circle cx="44" cy="96" r="5" /><circle cx="58" cy="82" r="5" /><circle cx="70" cy="90" r="5" />
-        <circle cx="84" cy="70" r="5" /><circle cx="94" cy="80" r="5" />
-      </g>
-      <g className="f-ink">
-        <circle cx="112" cy="54" r="5" /><circle cx="124" cy="62" r="5" /><circle cx="134" cy="42" r="5" />
-        <circle cx="150" cy="46" r="5" /><circle cx="160" cy="28" r="5" />
-      </g>
-      <circle className="soft" cx="70" cy="86" r="34" strokeDasharray="4 5" />
-      <circle className="soft" cx="138" cy="46" r="34" strokeDasharray="4 5" />
-      <rect className="hl" x="118" y="94" width="18" height="10" />
-      <path className="f-paper" d="M100 84h56v40h-56z" />
-      <rect className="hl" x="119" y="95" width="18" height="9" />
-      <path d="M100 84h56v40h-56zM100 94h56M100 104h56M100 114h56M118 84v40M137 84v40" />
-    </Art>
-  )
-}
-
 // Big Data: many small blocks mapped, shuffled and reduced on a cluster.
 function BDA() {
   const Cyl = ({ x, y, tint }) => (
@@ -87,7 +61,7 @@ function PDT() {
   )
 }
 
-const COVERS = { fds: FDS, bda: BDA, pdt: PDT }
+const COVERS = { bda: BDA, pdt: PDT }
 
 export default function CoverArt({ id }) {
   const C = COVERS[id]

@@ -60,6 +60,7 @@ export default {
       { def: "Hadoop core components", text: "**HDFS** (Hadoop Distributed File System: distributed, fault-tolerant storage), **YARN** (Yet Another Resource Negotiator: cluster resource management and job scheduling), **MapReduce** (programming model for parallel processing) and **Hadoop Common** (shared libraries and utilities)." },
       { def: "HDFS", text: "A **distributed file system** designed to store very large files across many commodity machines with high throughput and fault tolerance: files are split into large **blocks (128 MB)** that are **replicated (default 3)** across DataNodes; a **NameNode** keeps the metadata." },
       { tree: { root: 'Hadoop core', kids: ['HDFS: distributed storage', 'YARN: resource management and scheduling', 'MapReduce: distributed processing', 'Hadoop Common: shared utilities'] } },
+      { img: 'bda-core-components' },
       { h: 'HDFS components' },
       { table: { head: ['Component', 'Role'], rows: [
         ['NameNode (master)', 'Keeps the namespace and metadata: which blocks make up each file and where they are'],
@@ -80,6 +81,7 @@ export default {
       {"img": "bda-hadoop-stack"},
       {"img": "bda-hdfs-arch"},
       { stack: ['Master: NameNode (HDFS) + ResourceManager (YARN)', 'Worker 1: DataNode + NodeManager', 'Worker 2: DataNode + NodeManager', 'Worker n: DataNode + NodeManager'], label: 'Hadoop cluster' },
+      { img: 'bda-hadoop-arch' },
       { h: 'HDFS architecture' },
       { ul: ['Files are split into **128 MB blocks**.', 'Each block is **replicated** (default 3) on different DataNodes, ideally on different racks (**rack awareness**).', 'Clients ask the NameNode **where** blocks are, then read and write data **directly** with DataNodes.', 'DataNodes send heartbeats every 3 seconds; if one goes silent, its blocks are re-replicated.'] },
       { h: 'Block replication (fault tolerance)' },

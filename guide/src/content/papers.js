@@ -17,15 +17,6 @@ const P = (id, subject, date, label, source, course, relation = 'same', note) =>
 
 export const papers = [
 
-
-
-  // ---------- Fundamentals of Data Science ----------
-  // 22CSC59 is a new course with no past papers yet. The closest is 22ADC09 (R-based).
-  P('fds-ct2', 'fds', '2026-11', "Class Test II, Nov '26", 'PYQs/FDS MIDS.pdf', '22CSC59', 'mid'),
-  P('fds-ct1', 'fds', '2026-09', "Class Test I, Sep '26", 'PYQs/FDS MIDS.pdf', '22CSC59', 'mid'),
-  P('fds-ids-dec24', 'fds', '2024-12', "Dec '24 (22ADC09 Intro to DS)", 'PYQs/2024-25/22ADC09 Introduction to Data Science.pdf', '22ADC09', 'related',
-    'Different course (R-based). Questions are adapted to Python.'),
-
   // ---------- Big Data Analytics ----------
   // Past papers are 22ADE12/20ADC14, whose units differ from 22CSE19. Only in-syllabus questions are kept.
   P('bda-ct2', 'bda', '2026-11', "Class Test II, Nov '26", 'PYQs/BDA MIDS.pdf', '22CSE19', 'mid'),

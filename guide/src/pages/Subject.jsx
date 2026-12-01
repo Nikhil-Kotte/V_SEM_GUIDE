@@ -67,7 +67,7 @@ export default function Subject() {
                 <span className="code">{subject.code}</span>
                 <span className={`page-head__exam${examOver(subject.exam) ? ' is-over' : ''}`}>Exam <b>{examDay(subject.exam)}</b>, {examCountdown(subject.exam)}</span>
                 <span><b>{topicIds.length ? <CountUp value={topicIds.length} /> : '...'}</b> topics</span>
-                <span><b>{data ? <CountUp value={pyqCount} /> : '...'}</b> {subj === 'fds' ? 'related past questions' : 'past questions'}</span>
+                <span><b>{data ? <CountUp value={pyqCount} /> : '...'}</b> past questions</span>
                 <span><b className="num">{done}</b> done</span>
               </p>
             </div>

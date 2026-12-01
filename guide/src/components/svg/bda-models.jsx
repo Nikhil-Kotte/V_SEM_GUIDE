@@ -6,26 +6,6 @@ const TINT = ['var(--violet-tint)', 'var(--blue-tint)', 'var(--mint)', 'var(--ye
 
 // ============================ UNIT I ============================
 
-export function BdaVs() {
-  const V = [['Volume', 'huge size: TB → PB → ZB'], ['Velocity', 'speed of generation and processing'], ['Variety', 'structured, semi-, unstructured'], ['Veracity', 'uncertainty, noise, trustworthiness'], ['Value', 'useful insight for decisions']]
-  const cx = 300, cy = 150
-  return (
-    <Svg w={600} h={300} id="bda-vs" label="The five Vs of big data: volume, velocity, variety, veracity and value">
-      <circle cx={cx} cy={cy} r={52} fill="var(--surface-2)" stroke="currentColor" strokeWidth="1.6" />
-      <T x={cx} y={cy - 2} weight={700} size={14}>Big</T><T x={cx} y={cy + 16} weight={700} size={14}>Data</T>
-      {V.map(([t, s], i) => {
-        const a = (i / 5) * 2 * Math.PI - Math.PI / 2, x = cx + Math.cos(a) * 190, y = cy + Math.sin(a) * 110
-        return (
-          <g key={t}>
-            <line x1={cx + Math.cos(a) * 54} y1={cy + Math.sin(a) * 54} x2={x - Math.cos(a) * 40} y2={y - Math.sin(a) * 22} stroke={C.line} strokeWidth="1.6" />
-            <Box x={x - 90} y={y - 22} w={180} h={44} fill={TINT[i]} label={t} sub={s} size={13} />
-          </g>
-        )
-      })}
-    </Svg>
-  )
-}
-
 export function BdaAnalyticArch() {
   const id = 'bda-aa'
   const L = [['Data sources', 'RDBMS, logs, sensors,', 'social media, files'], ['Ingestion', 'Sqoop, Flume, Kafka;', 'batch and streaming'], ['Storage', 'HDFS, HBase,', 'NoSQL, data lake'], ['Processing', 'MapReduce, Spark,', 'Hive, Pig (via YARN)'], ['Analysis', 'BI, statistics, machine', 'learning, ad hoc queries'], ['Consumption', 'dashboards, reports,', 'applications, alerts']]
@@ -59,25 +39,6 @@ export function BdaBiDs() {
 }
 
 // ============================ UNIT II ============================
-
-export function BdaHadoopStack() {
-  const L = [['Data access and processing', ['Hive (SQL)', 'Pig (scripts)', 'Spark', 'Mahout (ML)', 'HBase (NoSQL)']], ['Data processing', ['MapReduce']], ['Resource management', ['YARN']], ['Storage', ['HDFS (distributed file system)']]]
-  return (
-    <Svg w={640} h={290} id="bda-stack" label="Hadoop stack: HDFS storage, YARN resource management, MapReduce processing, and ecosystem tools on top; ingestion and coordination tools alongside">
-      {L.map(([t, items], i) => (
-        <g key={t}>
-          <rect x={10} y={10 + i * 62} width={480} height={54} rx={8} fill={TINT[i]} stroke={C.line} />
-          <T x={20} y={28 + i * 62} anchor="start" size={10.5} weight={700}>{t}</T>
-          {items.map((s, k) => <Box key={s} x={20 + k * (460 / items.length)} y={34 + i * 62} w={460 / items.length - 8} h={24} fill="var(--surface)" label={s} size={11} />)}
-        </g>
-      ))}
-      <rect x={500} y={10} width={130} height={240} rx={8} fill={TINT[4]} stroke={C.line} />
-      <T x={565} y={30} weight={700} size={11.5}>Around the core</T>
-      {['Sqoop (RDBMS)', 'Flume (logs)', 'Kafka (streams)', 'ZooKeeper', 'Oozie (workflow)', 'Ambari (admin)'].map((s, k) => <Box key={s} x={508} y={42 + k * 34} w={114} h={28} fill="var(--surface)" label={s} size={10.5} weight={400} />)}
-      <T x={320} y={278} size={10.5}>Hadoop core = HDFS + YARN + MapReduce (+ Hadoop Common); the ecosystem adds tools on top.</T>
-    </Svg>
-  )
-}
 
 export function BdaHdfsArch() {
   const id = 'bda-hdfs'
@@ -175,38 +136,6 @@ export function BdaIngestion() {
 
 // ============================ UNIT III ============================
 
-export function BdaMapReduce() {
-  const id = 'bda-mr'
-  const inp = ['Deer Bear River', 'Car Car River', 'Deer Car Bear']
-  const maps = [['Deer,1', 'Bear,1', 'River,1'], ['Car,1', 'Car,1', 'River,1'], ['Deer,1', 'Car,1', 'Bear,1']]
-  const sh = [['Bear', '[1,1]'], ['Car', '[1,1,1]'], ['Deer', '[1,1]'], ['River', '[1,1]']]
-  const red = ['Bear, 2', 'Car, 3', 'Deer, 2', 'River, 2']
-  const col = (x, title) => <T x={x} y={16} weight={700} size={11.5}>{title}</T>
-  return (
-    <Svg w={660} h={290} id={id} label="MapReduce word count: input splits, map emits word-1 pairs, shuffle and sort groups by key, reduce sums the counts, output">
-      {col(60, 'Input splits')}{col(195, 'Map')}{col(345, 'Shuffle & sort')}{col(480, 'Reduce')}{col(600, 'Output')}
-      {inp.map((s, i) => <Box key={s} x={6} y={34 + i * 78} w={108} h={56} fill={TINT[1]} label={s} size={10.5} weight={400} />)}
-      {maps.map((m, i) => (
-        <g key={i}>
-          <rect x={138} y={30 + i * 78} width={114} height={64} rx={6} fill={TINT[2]} stroke={C.line} />
-          {m.map((p, k) => <T key={k} x={195} y={48 + i * 78 + k * 17} size={10.5} mono>{p}</T>)}
-          <Arr id={id} x1={114} y1={62 + i * 78} x2={136} y2={62 + i * 78} />
-        </g>
-      ))}
-      {sh.map(([k, v], i) => (
-        <g key={k}>
-          <Box x={282} y={30 + i * 58} w={126} h={42} fill={TINT[3]} label={`${k} → ${v}`} size={10.5} />
-          <Arr id={id} x1={408} y1={51 + i * 58} x2={428} y2={51 + i * 58} />
-          <Box x={430} y={30 + i * 58} w={100} h={42} fill={TINT[4]} label="sum()" size={10.5} weight={400} />
-          <Arr id={id} x1={530} y1={51 + i * 58} x2={548} y2={51 + i * 58} />
-          <Box x={550} y={30 + i * 58} w={102} h={42} fill={TINT[0]} label={red[i]} size={11} />
-        </g>
-      ))}
-      <T x={330} y={274} size={10.5}>map(k, v) → list(k′, v′) · shuffle groups all values of a key on one reducer · reduce(k′, list(v′)) → (k′, v″)</T>
-    </Svg>
-  )
-}
-
 export function BdaJoins() {
   const id = 'bda-jn'
   return (
@@ -228,25 +157,6 @@ export function BdaJoins() {
       <Box x={400} y={182} w={160} h={34} fill={TINT[2]} label="Reducer joins A × B" size={11} />
       <T x={160} y={240} size={10}>fast, no shuffle; needs one small table</T>
       <T x={480} y={240} size={10}>works for any sizes; costly shuffle</T>
-    </Svg>
-  )
-}
-
-export function BdaSecondarySort() {
-  const id = 'bda-ss'
-  return (
-    <Svg w={640} h={250} id={id} label="Secondary sort: a composite key of natural key and value, a partitioner and grouping comparator on the natural key, and a sort comparator on both so reducer values arrive sorted">
-      <Box x={10} y={20} w={170} h={64} fill={TINT[1]} label="Map output" sub="(year, temp) as composite key" size={12} />
-      <Arr id={id} x1={180} y1={52} x2={214} y2={52} />
-      <Box x={216} y={20} w={190} h={64} fill={TINT[3]} label="Partitioner" sub="hash of year only" size={12} />
-      <Arr id={id} x1={406} y1={52} x2={440} y2={52} />
-      <Box x={442} y={20} w={188} h={64} fill={TINT[2]} label="Sort comparator" sub="year asc, temp desc" size={12} />
-      <Arr id={id} x1={536} y1={84} x2={536} y2={112} />
-      <Box x={442} y={114} w={188} h={58} fill={TINT[4]} label="Grouping comparator" sub="groups by year only" size={12} />
-      <Arr id={id} x1={442} y1={143} x2={300} y2={143} />
-      <Box x={60} y={114} w={238} h={58} fill={TINT[0]} label="reduce(1950, [42, 35, 22, 0])" sub="values arrive already sorted" size={12} />
-      <T x={320} y={204} size={10.5}>Goal: sort the values for each key (not just the keys) without sorting in the reducer's memory.</T>
-      <T x={320} y={222} size={10.5}>Example: maximum temperature per year = the first value of each group.</T>
     </Svg>
   )
 }

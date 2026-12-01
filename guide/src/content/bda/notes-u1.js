@@ -5,6 +5,7 @@ export default {
     oneLine: 'Data comes in three shapes: structured (fixed tables), semi-structured (tagged, like JSON and XML) and unstructured (text, images, video), and big data is mostly the last two.',
     blocks: [
       { def: "Types of digital data", text: "Digital data is classified by its organisation into **structured** (fixed schema in rows and columns: RDBMS tables, spreadsheets), **semi-structured** (self-describing tags or keys without a rigid schema: XML, JSON, e-mail, logs) and **unstructured** (no predefined model: text documents, images, audio, video, social-media posts), which forms about 80% of enterprise data." },
+      { img: 'bda-data-types' },
       { table: { head: ['Type', 'Structure', 'Examples', 'Stored in'], rows: [
         ['Structured', 'Fixed schema of rows and columns', 'Bank transactions, student records', 'RDBMS (MySQL, Oracle)'],
         ['Semi-structured', 'Self-describing tags or keys, no fixed table', 'JSON, XML, CSV logs, e-mail', 'NoSQL (MongoDB), HDFS files'],
@@ -43,6 +44,8 @@ export default {
     blocks: [
       { def: "Evolution of big data", text: "The progression from **small, structured data managed in files and relational databases** (1970s–90s), through **data warehouses and BI** (1990s–2000s), to **massive, fast, varied web, social and sensor data** (2005 onwards) that needed new, distributed technologies such as Hadoop, NoSQL and Spark." },
       { flow: ['File systems (1960s)', 'Relational databases (1970s–80s)', 'Data warehouses and BI (1990s)', 'Web scale data, Google GFS and MapReduce (2003–04)', 'Hadoop, NoSQL, Spark (2006 onward)', 'Cloud and real-time big data'] },
+      { img: 'bda-evolution' },
+      { img: 'bda-evolution-25' },
       { h: 'Definition' },
       'Gartner: "Big data is **high-volume, high-velocity and/or high-variety** information assets that demand cost-effective, innovative forms of information processing for enhanced insight and decision making."',
       { h: 'How big data differs from traditional data processing' },
@@ -64,6 +67,7 @@ export default {
     blocks: [
       { def: "Big data", text: "Data sets whose **volume, velocity and variety** exceed the capacity of conventional database tools to capture, store, manage and analyse them within a tolerable time; they need new forms of processing to enable enhanced insight and decision making (Gartner: \"high-volume, high-velocity and high-variety information assets\")." },
       {"img": "bda-vs"},
+      { img: 'bda-what-is' },
       { table: { head: ['V', 'Meaning', 'Example'], rows: [
         ['Volume', 'Huge amounts of data', 'Facebook stores petabytes of photos'],
         ['Velocity', 'Speed of creation and processing', 'Stock ticks every millisecond, live tweets'],
@@ -162,6 +166,7 @@ export default {
       { flow: ['Data sources', 'Data staging (ETL)', 'Enterprise data warehouse', 'Data marts / analytic sandbox', 'Reports, dashboards, analysts'] },
       { h: 'Problems with the traditional architecture' },
       { ul: ['High-value data is locked in the warehouse; analysts wait for IT.', 'Data is moved to a separate place for analysis, which is slow.', 'Only structured data fits.', 'Projects that need new data become slow and costly.'] },
+      { img: 'bda-working' },
       { h: 'Big data architecture layers' },
       { stack: ['Visualisation and applications', 'Analytics layer (MapReduce, Spark, ML)', 'Storage layer (HDFS, NoSQL, data lake)', 'Ingestion layer (Sqoop, Flume, Kafka)', 'Data sources'], label: 'Big data stack, top to bottom' },
       {"tip": "Class Test I question 4(a) (4 marks): draw the layered architecture and explain each layer in one or two lines with a tool example."},
@@ -175,6 +180,10 @@ export default {
     blocks: [
       { def: "Types of analytics", text: "Classification of analytics by the question answered: **descriptive** (what happened?), **diagnostic** (why did it happen?), **predictive** (what will happen?) and **prescriptive** (what should we do?); value and complexity increase in that order." },
       { flow: ['Descriptive: what happened?', 'Diagnostic: why?', 'Predictive: what will happen?', 'Prescriptive: what should we do?'] },
+      { img: 'bda-analytics-types' },
+      { img: 'bda-descriptive' },
+      { img: 'bda-predictive' },
+      { img: 'bda-prescriptive' },
       { table: { head: ['Type', 'Techniques', 'Example'], rows: [
         ['Descriptive', 'Reports, dashboards, aggregation', 'Monthly sales report'],
         ['Predictive', 'Regression, classification, forecasting', 'Forecast next month\'s demand'],

@@ -1,196 +1,201 @@
 // Big Data Analytics, Unit V: Apache Spark.
-// Follows the BDA unit slides.
+// Follows the BDA Unit-5 slides (J Shiva Sai) point by point, plus the course notebook for the case study.
+// Material asked in older papers but not on the slides is kept in `gap` callouts ("Not in your notes").
 export default {
   'bda.u5.spark-intro': {
-    oneLine: 'Apache Spark is a fast, general-purpose cluster computing engine that keeps data in memory between steps, making it far quicker than disk-based MapReduce for iterative and interactive work.',
+    oneLine: 'Apache Spark is an open-source, distributed computing framework from UC Berkeley that processes big data much faster than MapReduce by keeping intermediate data in memory.',
     blocks: [
-      { def: "Apache Spark", text: "A **fast, general-purpose, in-memory cluster computing engine for large-scale data processing**, with APIs in Scala, Java, Python and R and libraries for SQL (Spark SQL), streaming, machine learning (MLlib) and graphs (GraphX). It keeps intermediate data in memory, making it up to 100× faster than MapReduce for iterative work." },
-      'Started at UC Berkeley\'s AMPLab (2009), open-sourced and donated to Apache. Programs are written in Scala, Java, Python (PySpark) or R.',
-      { h: 'Design principles' },
+      { def: 'Apache Spark', text: 'An **open-source, distributed computing framework used for processing and analysing large-scale datasets**. It was developed at the **University of California, Berkeley** and is now maintained by the **Apache Software Foundation**. Spark processes big data **much faster than Hadoop MapReduce** by **storing intermediate data in memory (RAM)** instead of writing it to disk after every operation.' },
+      'Spark is a **fast, general-purpose cluster computing framework** for large-scale data processing that supports **batch processing, streaming, machine learning, graph processing and SQL analytics**.',
+      { h: 'Features of Apache Spark' },
       { ul: [
-        '**In-memory computing**: intermediate results stay in RAM instead of being written to HDFS after every step.',
-        '**Lazy evaluation**: transformations only build a plan; work starts when an action needs a result, so Spark can optimise the whole plan.',
-        '**Fault tolerance through lineage**: each RDD remembers how it was built; lost partitions are recomputed, not replicated.',
-        '**Unified engine**: the same core runs batch jobs, SQL-style queries, streaming, machine learning and graph processing libraries.',
-        '**Immutability and parallelism**: data is split into partitions processed in parallel; datasets are never modified in place.',
-        '**Runs anywhere**: standalone, on YARN, Mesos or Kubernetes; reads HDFS, S3, Cassandra, HBase…',
+        'High-speed data processing.',
+        '**In-memory computation** (Spark’s “secret sauce”).',
+        'Fault tolerance.',
+        'Distributed processing.',
+        'Supports multiple programming languages (**polyglot programming**).',
+        'Easy integration with Hadoop.',
+        'Supports machine learning and graph processing.',
       ] },
-      { h: 'Present and future' },
-      'Spark is now the most widely used big-data processing engine, the default engine behind many cloud platforms (e.g. Databricks, EMR, Dataproc). It is moving towards higher-level DataFrame APIs, better streaming, and integration with AI/ML workloads.',
+      { h: 'Built-in libraries' },
+      { ul: ['**Spark SQL**', '**Spark MLlib**', '**Spark GraphX**', '**Spark Structured Streaming** (and the legacy Spark Streaming)'] },
+      'These libraries are tightly integrated into the Spark ecosystem, which guarantees seamless interoperability and high performance.',
+      { h: 'Applications of Spark' },
+      { ul: ['Big data analytics', 'Machine learning', 'Real-time data processing', 'Financial analysis', 'Healthcare analytics', 'Interactive data analysis', 'Social media analytics'] },
+      { h: 'Design principles of Apache Spark' },
+      { table: { head: ['Principle', 'Meaning (slides)'], rows: [
+        ['**1. Speed**', 'Processes data **in memory**, making it **10–100 times faster** than Hadoop MapReduce'],
+        ['**2. Ease of use**', 'Provides APIs in **Java, Scala, Python (PySpark) and R**'],
+        ['**3. General-purpose computing**', 'Supports batch processing, streaming, SQL, machine learning and graph processing'],
+        ['**4. Fault tolerance**', 'Uses **RDD lineage** to recover lost data automatically'],
+        ['**5. Scalability**', 'Can process data across **hundreds or thousands of computers**'],
+      ] } },
+      { gap: '**Lazy evaluation** is also listed as a design principle in textbooks: transformations only build a plan and work starts when an action needs a result (the slides mention it under RDDs). On the **present and future of Spark** (asked in an older paper): Spark is now the most widely used big-data engine, the default engine on cloud platforms such as Databricks, EMR and Dataproc, and is moving towards DataFrame APIs, better streaming and AI/ML workloads.' },
     ],
-    terms: [['In-memory computing', 'Keeping working data in RAM across steps.'], ['Lineage', 'The recorded chain of operations that produced an RDD.']],
-    exam: 'Definition + history line + the design principles as a list.',
-    revise: ['In-memory, lazy, lineage-based fault tolerance, unified, runs anywhere'],
+    terms: [['In-memory computation', 'Keeping intermediate data in RAM instead of writing it to disk.'], ['Polyglot programming', 'Writing Spark code in several languages (Java, Scala, Python, R).'], ['Lineage', 'The recorded chain of transformations that produced an RDD.']],
+    exam: 'Definition (open-source, distributed, UC Berkeley, in-memory), features, built-in libraries, then the five design principles.',
+    revise: ['Spark = open-source distributed framework, UC Berkeley → Apache, in-memory', 'Libraries: Spark SQL, MLlib, GraphX, Structured Streaming', 'Principles: speed (10–100×), ease of use, general-purpose, fault tolerance (lineage), scalability'],
   },
   'bda.u5.spark-pros-cons': {
-    oneLine: 'Spark is fast, easy and general, but it needs lots of memory, has no storage of its own, and needs tuning.',
+    oneLine: 'Spark is fast, in-memory, easy to program, multi-language and fault tolerant, but it needs more RAM, costs more hardware, and is overkill for very small datasets.',
     blocks: [
-      { def: "Spark vs MapReduce", text: "Spark processes data **in memory** with a DAG execution engine and rich APIs (batch, streaming, interactive, ML), while MapReduce writes intermediate results to **disk** between a fixed map and reduce stage; Spark is faster and easier, MapReduce is cheaper on memory and very mature for huge batch jobs." },
       { compare: [
-        { title: 'Advantages', items: ['**Speed**: up to 100× faster than MapReduce in memory, ~10× on disk', '**Ease of use**: high-level APIs in Python, Scala, Java, R; 80+ operators', '**Generality**: batch, interactive, streaming, ML, graphs in one engine', '**Fault tolerant** via lineage', '**Runs everywhere** and reads many data sources', 'Interactive shell for exploration'] },
-        { title: 'Disadvantages / challenges', items: ['**Memory hungry**: RAM is expensive; spills to disk slow it down', '**No file system** of its own (depends on HDFS/S3)', 'Problems with many **small files**', 'Needs **manual tuning** (partitions, memory, caching)', 'Streaming is micro-batch → not truly real-time', 'Fewer built-in algorithms than specialist tools'] },
+        { title: 'Advantages', items: ['High processing speed', 'In-memory computing', 'Easy programming', 'Supports multiple languages', 'Fault tolerant', 'Supports iterative algorithms', 'Suitable for machine learning', 'Supports real-time streaming'] },
+        { title: 'Disadvantages', items: ['Requires more RAM', 'Higher hardware cost', 'Not suitable for very small datasets', 'Complex cluster management', 'Consumes more memory than Hadoop MapReduce'] },
       ] },
-      { h: 'Spark vs MapReduce' },
-      { table: { head: ['', 'MapReduce', 'Spark'], rows: [
-        ['Processing', 'Disk-based: writes to HDFS after every map/reduce', 'In-memory between stages'],
-        ['Speed', 'Slower', 'Up to 100× faster'],
-        ['Iterative jobs (ML)', 'Very slow (re-reads data each pass)', 'Fast (data cached)'],
-        ['Programming', 'Verbose Java map/reduce', 'Concise high-level APIs'],
-        ['Workloads', 'Batch only', 'Batch, interactive, streaming'],
-        ['Fault tolerance', 'Replication on disk', 'Lineage recomputation'],
-        ['Execution model', 'Fixed map → reduce', 'General DAG of stages'],
+      { h: 'Spark vs Hadoop MapReduce (from the slides)' },
+      { table: { head: ['Basis', 'MapReduce', 'Spark'], rows: [
+        ['Intermediate data', 'Written to **disk** after every operation', 'Kept **in memory (RAM)**'],
+        ['Speed', 'Slower', '**10–100 times faster**'],
+        ['Workloads', 'Batch processing', 'Batch, streaming, SQL, machine learning, graph'],
+        ['Iterative algorithms', 'Slow', 'Supported well'],
+        ['Fault tolerance', 'Re-runs failed tasks', '**RDD lineage** recomputes lost data'],
+        ['Memory use', 'Lower', 'Higher (needs more RAM)'],
+        ['Programming', 'Java map and reduce code', 'APIs in Java, Scala, Python, R'],
       ] } },
+      { gap: 'Other challenges named in textbooks: Spark has **no file system of its own** (depends on HDFS/S3), has problems with many **small files**, needs **manual tuning** of partitions and memory, and its classic streaming is **micro-batch**.' },
     ],
     terms: [['Iterative algorithm', 'An algorithm that passes over the same data many times (e.g. k-means).']],
-    exam: 'Two lists (advantages, disadvantages) and the Spark vs MapReduce table — "three aspects" questions want speed, iterative processing and ease of programming.',
-    revise: ['Fast, easy, general, fault tolerant', 'Memory-hungry, no storage, tuning, micro-batch', 'Spark beats MR on iterative jobs'],
+    exam: 'Two numbered lists (8 advantages, 5 disadvantages). For “compare with MapReduce” give the table: in-memory vs disk, speed, workloads, fault tolerance.',
+    revise: ['Advantages: speed, in-memory, easy, multi-language, fault tolerant, iterative, ML, streaming', 'Disadvantages: more RAM, hardware cost, not for small data, complex cluster management, more memory than MR'],
   },
   'bda.u5.spark-arch': {
-    oneLine: 'A Spark application has a driver (with SparkContext) that plans the work, a cluster manager that allots machines, and executors on worker nodes that run tasks and cache data.',
+    oneLine: 'Spark uses a master–worker architecture built on two abstractions, RDDs and DAGs: a driver program (with SparkContext) plans the work, a cluster manager allocates resources, and executors on worker nodes run the tasks.',
     blocks: [
-      { def: "Spark architecture", text: "A **master–worker** architecture: the **driver program** (SparkContext/SparkSession) converts the application into a DAG of stages and tasks; a **cluster manager** (Standalone, YARN, Mesos, Kubernetes) allocates resources; **executors** on worker nodes run the tasks and cache data." },
-      { def: "Layered architecture of Spark", text: "Spark is organised in layers: **storage** (HDFS, S3, HBase, Cassandra, local files) → **cluster manager** (Standalone, YARN, Mesos, Kubernetes) → **Spark Core** (RDDs, DAG scheduler, task scheduler, memory management, fault tolerance) → **libraries** (Spark SQL/DataFrames, Spark Streaming, MLlib, GraphX) → **APIs** (Scala, Java, Python, R)." },
+      { def: 'Layered architecture of Apache Spark', text: 'Apache Spark operates on a **master–worker architecture**: a **driver program** manages the execution of tasks across a cluster of **worker nodes**. The architecture relies on two main abstractions: **Resilient Distributed Datasets (RDDs)** and **Directed Acyclic Graphs (DAGs)**.' },
       { img: 'bda-spark-arch' },
-      { table: { head: ['Component', 'Role'], rows: [
-        ['**Driver program**', 'Runs main(), creates the **SparkContext/SparkSession**, builds the DAG, splits it into stages and tasks, schedules them and collects results'],
-        ['**Cluster manager**', 'Allocates resources: Spark standalone, YARN, Mesos or Kubernetes'],
-        ['**Worker node**', 'Machine that hosts executors'],
-        ['**Executor**', 'JVM process per application on a worker: runs tasks, keeps cached partitions in memory, reports to the driver'],
-        ['**Task**', 'Unit of work on one partition'],
+      { h: 'The two abstractions' },
+      { ul: [
+        '**RDDs**: the fundamental data structure; **immutable collections of objects distributed across the cluster**. Created from data in storage (HDFS or S3) or from existing RDDs through transformations. They are **fault tolerant by tracking lineage**, so Spark can recompute lost partitions.',
+        '**DAG**: represents the **sequence of transformations applied to RDDs**. When an application is submitted, Spark constructs a **DAG of stages and tasks**; the **DAG scheduler** divides it into **stages**, each of multiple **tasks executed in parallel**. This lets Spark optimise the execution plan.',
+      ] },
+      { h: 'Components of Apache Spark' },
+      { table: { head: ['Component', 'Role (slides)'], rows: [
+        ['**Driver program**', 'Central coordinator; contains the **SparkContext** (entry point). Translates the logical plan into a **physical execution plan** divided into **stages and tasks**; coordinates with the cluster manager to schedule tasks on executors; monitors and manages the job'],
+        ['**Cluster manager**', 'Allocates resources (CPU, memory) and decides which worker nodes the application uses: **Standalone** (Spark’s built-in), **YARN** (Hadoop), **Apache Mesos** (general purpose), **Kubernetes** (containers)'],
+        ['**Executors**', 'Worker processes on worker nodes; **execute the tasks** assigned by the driver and **report results** back; **store cached data** in memory or on disk; handle **shuffle** operations'],
+        ['**Worker nodes**', 'Machines where executors run; each can host **multiple executors**, and tasks are distributed among them for parallel processing'],
       ] } },
-      { h: 'Layered architecture' },
-      { steps: ['**Storage layer**: HDFS, S3, HBase, Cassandra, local files.', '**Resource management layer**: standalone / YARN / Mesos / Kubernetes.', '**Spark Core**: RDDs, scheduling, memory management, fault recovery, I/O.', '**Libraries layer**: modules for SQL-style queries, streaming, machine learning and graphs on top of the core.', '**API layer**: Scala, Java, Python, R.'] },
+      { h: 'Spark layers (top to bottom)' },
+      { stack: ['**APIs**: Java, Scala, Python (PySpark), R', '**Built-in libraries**: Spark SQL · MLlib · GraphX · Structured Streaming', '**Spark Core**: RDDs, DAG and DAG scheduler, driver and executors', '**Cluster manager**: Standalone · YARN · Mesos · Kubernetes', '**Storage**: HDFS · S3'], label: 'Spark layered architecture, top to bottom' },
+      { tip: 'Class Test II question 6(a) (3 marks): draw the layer stack above and the driver–cluster manager–executor diagram, and give one line per layer.' },
       { h: 'How a job runs' },
-      'The driver connects to the cluster manager → executors start on workers → the driver sends application code and tasks → executors run tasks and return results → when the app ends, executors are released.',
-      {"stack": ["**APIs**: Scala, Java, Python (PySpark), R", "**Libraries**: Spark SQL & DataFrames · Spark Streaming · MLlib · GraphX", "**Spark Core**: RDDs, DAG scheduler, task scheduler, memory and fault management", "**Cluster manager**: Standalone · YARN · Mesos · Kubernetes", "**Storage**: HDFS · S3 · HBase · Cassandra · local files"], "label": "Spark layered architecture, top to bottom"},
-      {"tip": "Class Test II question 6(a) (3 marks): draw the layer stack above and the driver–cluster manager–executor diagram, and give one line per layer."},
+      { steps: ['The driver creates the SparkContext and builds the DAG from the program.', 'The driver asks the cluster manager for resources; executors start on worker nodes.', 'The DAG scheduler splits the DAG into stages and tasks; the driver sends tasks to executors.', 'Executors run the tasks in parallel, cache data and report results to the driver.'] },
     ],
-    terms: [['SparkContext', 'Entry point that connects the driver to the cluster.'], ['Executor', 'Worker process that runs tasks and caches data.']],
-    exam: 'Draw driver ↔ cluster manager ↔ executors, explain each, then the layered stack. The "role of the driver" is a common 5-marker.',
-    revise: ['Driver (SparkContext) → cluster manager → executors → tasks', 'Layers: storage, resource mgmt, core, libraries, APIs'],
+    terms: [['SparkContext', 'Entry point to Spark’s execution environment, inside the driver.'], ['Executor', 'Worker process that runs tasks and caches data.'], ['Cluster manager', 'Allocates CPU and memory across the cluster.']],
+    exam: 'Master–worker + RDD and DAG abstractions, then the diagram with driver, cluster manager (four types), executors and worker nodes, one line each. The role of the driver is a common short question.',
+    revise: ['Master–worker; abstractions RDD + DAG', 'Driver (SparkContext) → cluster manager (Standalone, YARN, Mesos, Kubernetes) → executors on worker nodes'],
   },
   'bda.u5.rdd': {
-    oneLine: 'An RDD (Resilient Distributed Dataset) is Spark\'s core data structure: an immutable collection split into partitions across the cluster, rebuilt from its lineage if a partition is lost.',
+    oneLine: 'An RDD (Resilient Distributed Dataset) is Spark’s fundamental data structure: an immutable, fault-tolerant collection of distributed data processed in parallel and evaluated lazily.',
     blocks: [
-      { def: "Resilient Distributed Dataset (RDD)", text: "Spark's fundamental data abstraction: an **immutable, partitioned collection of records distributed across the cluster that can be operated on in parallel**. \"Resilient\" because lost partitions are **recomputed from the lineage** of transformations; created from storage (textFile) or collections (parallelize), and evaluated lazily." },
-      { h: 'Properties' },
-      { ul: ['**Resilient**: fault tolerant through lineage (no replication needed).', '**Distributed**: partitions spread over many nodes and processed in parallel.', '**Immutable**: transformations create new RDDs.', '**Lazily evaluated**.', '**In-memory** and **persistable** (`cache()`, `persist()` with storage levels).', 'Typed and partitioned; can be any Python/Java/Scala objects.'] },
-      { h: 'Ways to create an RDD' },
-      { code: `from pyspark import SparkContext
-sc = SparkContext("local[*]", "rdd-demo")
-
-nums  = sc.parallelize([1, 2, 3, 4, 5], 2)        # 1. from a collection
-lines = sc.textFile("hdfs:///data/students.csv")  # 2. from a file (HDFS, local, S3)
-words = lines.flatMap(lambda l: l.split(","))     # 3. from another RDD (transformation)
-rdd   = spark_df.rdd                               # 4. from a DataFrame` },
-      { h: 'Why RDDs matter (advantages)' },
-      { ul: ['Speed through in-memory reuse — great for iterative algorithms.', 'Fault tolerance without the cost of copying data.', 'Fine control over partitioning and caching.', 'Works on unstructured data.'] },
-      { h: 'Limitations' },
-      'No built-in optimiser or schema (DataFrames add those), and Python RDDs are slower than JVM ones.',
+      { def: 'Resilient Distributed Dataset (RDD)', text: 'The **fundamental data structure in Apache Spark**: an **immutable, fault-tolerant collection of distributed data processed in parallel**. RDDs follow **lazy evaluation**.' },
+      { table: { head: ['Word', 'Meaning'], rows: [
+        ['**Resilient**', 'Fault tolerant: Spark tracks **lineage** and recomputes lost partitions'],
+        ['**Distributed**', 'Data is spread across the nodes of the cluster and processed in parallel'],
+        ['**Dataset**', 'A collection of objects (records)'],
+      ] } },
+      { ul: ['**Immutable**: a transformation creates a new RDD without modifying the original.', '**Lazy evaluation**: transformations are only recorded; they run when an action is called.', 'Created from storage (HDFS, S3) or from existing RDDs through transformations.'] },
+      { h: 'Creating an RDD' },
+      'RDDs can be created in **two ways**:',
+      { code: '# Method 1: from a collection\nfrom pyspark.sql import SparkSession\nspark = SparkSession.builder.appName("Example").getOrCreate()\nrdd = spark.sparkContext.parallelize([10,20,30,40])\nprint(rdd.collect())        # [10, 20, 30, 40]\n\n# Method 2: from an HDFS file\nrdd = spark.sparkContext.textFile("students.txt")' },
+      { gap: [
+        'Also asked: an RDD can be made **from another RDD** (any transformation, e.g. `words = lines.flatMap(...)`) or **from a DataFrame** (`df.rdd`). RDDs can be kept in memory for reuse with `cache()` / `persist()`.',
+      ] },
     ],
-    terms: [['Partition', 'A chunk of an RDD processed by one task.'], ['persist()', 'Keep an RDD in memory/disk for reuse.']],
-    exam: 'Expand the acronym, list the properties, then the creation methods with code.',
-    revise: ['Resilient, distributed, immutable, lazy, in-memory', 'Create: parallelize, textFile, transform, from DataFrame'],
+    terms: [['Partition', 'A chunk of an RDD processed by one task.'], ['Lazy evaluation', 'Work is delayed until an action needs a result.']],
+    exam: 'Expand RDD and explain each word, list the properties (immutable, fault tolerant, distributed, lazy), then the two creation methods with code and output.',
+    revise: ['RDD = immutable, fault-tolerant, distributed, parallel, lazy', 'Create: parallelize([10,20,30,40]) or textFile("students.txt")'],
   },
   'bda.u5.ops': {
-    oneLine: 'Spark operations are either transformations, which lazily build a new RDD (map, filter, reduceByKey…), or actions, which trigger execution and return a result (collect, count, saveAsTextFile…).',
+    oneLine: 'Spark operations are transformations, which create a new RDD without changing the original (map, filter, flatMap, distinct, union, reduceByKey), and actions, which execute them and return results (collect, count, first, take, reduce, saveAsTextFile).',
     blocks: [
-      { def: "Transformations and actions", text: "**Transformations** (map, filter, flatMap, reduceByKey, groupByKey, join) create a **new RDD** from an existing one and are **lazy**: they only record lineage. **Actions** (collect, count, take, reduce, saveAsTextFile) **trigger execution** of the DAG and return a result to the driver or write output." },
+      'Spark operations are of **two types**: **transformations** and **actions**.',
+      { h: 'A. Transformations' },
+      '**Transformations create a new RDD without modifying the original RDD.**',
+      { table: { head: ['Transformation', 'Example (slides)', 'Result'], rows: [
+        ['map()', 'numbers = rdd.map(lambda x: x*2)', 'Applies a function to every element'],
+        ['filter()', 'even = rdd.filter(lambda x: x%2==0)', 'Keeps elements that satisfy a condition'],
+        ['flatMap()', 'lines.flatMap(lambda x: x.split(" "))', 'One input → many outputs (lines → words)'],
+        ['distinct()', 'rdd.distinct()', 'Removes duplicates'],
+        ['union()', 'rdd1.union(rdd2)', 'Combines two RDDs'],
+        ['reduceByKey()', 'marks.reduceByKey(lambda a,b: a+b)', 'Combines values of the same key'],
+      ] } },
+      { h: 'B. Actions' },
+      '**Actions execute the transformations and return results.**',
+      { table: { head: ['Action', 'Example (slides)', 'Returns'], rows: [
+        ['collect()', 'rdd.collect()', 'All elements to the driver'],
+        ['count()', 'rdd.count()', 'Number of elements'],
+        ['first()', 'rdd.first()', 'First element'],
+        ['take()', 'rdd.take(5)', 'First 5 elements'],
+        ['reduce()', 'rdd.reduce(lambda a,b: a+b)', 'Aggregated value'],
+        ['saveAsTextFile()', 'rdd.saveAsTextFile("output")', 'Writes the RDD to files'],
+      ] } },
       { compare: [
-        { title: 'Transformations', items: ['Return a **new RDD**', '**Lazy**: only recorded in the lineage/DAG', '**Narrow**: each output partition needs one input partition (map, filter, flatMap, union, mapPartitions)', '**Wide**: need a **shuffle** across partitions (groupByKey, reduceByKey, join, distinct, sortByKey, repartition)'] },
-        { title: 'Actions', items: ['Return a **value** to the driver or write to storage', '**Trigger** the whole computation', 'collect, count, first, take(n), reduce, countByKey, foreach, saveAsTextFile'] },
+        { title: 'Transformations', items: ['Create a **new RDD**', 'Original RDD is not modified', '**Lazy**: only recorded in the DAG', 'map, filter, flatMap, distinct, union, reduceByKey'] },
+        { title: 'Actions', items: ['**Execute** the transformations', 'Return a **result** to the driver or save it', 'Trigger the job', 'collect, count, first, take, reduce, saveAsTextFile'] },
       ] },
-      { h: 'Program: word count (transformations + actions)' },
-      { code: `from pyspark import SparkContext
-sc = SparkContext("local[*]", "wordcount")
-
-lines  = sc.textFile("input.txt")                         # RDD
-words  = lines.flatMap(lambda line: line.split())          # transformation (narrow)
-pairs  = words.map(lambda w: (w.lower(), 1))               # transformation (narrow)
-counts = pairs.reduceByKey(lambda a, b: a + b)             # transformation (wide → shuffle)
-top    = counts.sortBy(lambda kv: -kv[1])                  # transformation (wide)
-
-print(top.take(5))                                         # ACTION → job runs now
-print("distinct words:", counts.count())                   # action
-counts.saveAsTextFile("out/wordcount")                     # action` },
-      { h: 'Numbers example' },
-      { code: `nums = sc.parallelize(range(1, 11))
-evens = nums.filter(lambda x: x % 2 == 0)     # [2,4,6,8,10]
-squares = evens.map(lambda x: x * x)          # [4,16,36,64,100]
-print(squares.collect())                       # action → [4, 16, 36, 64, 100]
-print(squares.reduce(lambda a, b: a + b))      # action → 220` },
-      { tip: 'Nothing runs until the first action. Calling two actions on an un-cached RDD recomputes it twice — `cache()` it if you\'ll reuse it.' },
-      {"h": "map() and filter(): students who failed a subject (Class Test II, question 6b)"},
-      {"code": "from pyspark import SparkContext\nsc = SparkContext('local', 'FailedStudents')\n# records: roll,name,subject,marks\nlines = sc.textFile('marks.csv')\nrecords = lines.map(lambda l: l.split(','))\nparsed  = records.map(lambda r: (r[0], r[1], r[2], int(r[3])))\nfailed  = parsed.filter(lambda r: r[2] == 'BDA' and r[3] < 40)   # pass mark 40\nfor roll, name, subj, m in failed.collect():\n    print(roll, name, m)"},
-      {"h": "Average marks in each subject (Class Test II, question 7a)"},
-      {"code": "pairs  = parsed.map(lambda r: (r[2], (r[3], 1)))                 # (subject, (marks, 1))\ntotals = pairs.reduceByKey(lambda a, b: (a[0] + b[0], a[1] + b[1]))\navg    = totals.mapValues(lambda s: s[0] / s[1])\nprint(avg.collect())          # [('BDA', 67.5), ('OS', 72.0), ...]\n\n# DataFrame version\ndf = spark.read.csv('marks.csv', header=True, inferSchema=True)\ndf.groupBy('subject').avg('marks').show()"},
+      { h: 'Example program' },
+      { code: 'rdd = spark.sparkContext.parallelize([10, 20, 30, 40])\nnumbers = rdd.map(lambda x: x*2)            # transformation → [20, 40, 60, 80]\neven = numbers.filter(lambda x: x % 40 == 0)  # transformation → [40, 80]\nprint(even.collect())                         # action → [40, 80]\nprint(numbers.count())                        # action → 4\nprint(numbers.reduce(lambda a, b: a + b))     # action → 200\n\n# word count\nlines  = spark.sparkContext.textFile("students.txt")\nwords  = lines.flatMap(lambda x: x.split(" "))     # transformation\npairs  = words.map(lambda w: (w, 1))               # transformation\ncounts = pairs.reduceByKey(lambda a, b: a + b)     # transformation\nprint(counts.take(5))                              # action\ncounts.saveAsTextFile("output")                    # action' },
+      { h: 'map() and filter(): students who failed a subject (Class Test II, question 6b)' },
+      { code: "from pyspark import SparkContext\nsc = SparkContext('local', 'FailedStudents')\n# records: roll,name,subject,marks\nlines = sc.textFile('marks.csv')\nrecords = lines.map(lambda l: l.split(','))\nparsed  = records.map(lambda r: (r[0], r[1], r[2], int(r[3])))\nfailed  = parsed.filter(lambda r: r[2] == 'BDA' and r[3] < 40)   # pass mark 40\nfor roll, name, subj, m in failed.collect():\n    print(roll, name, m)" },
+      { h: 'Average marks in each subject (Class Test II, question 7a)' },
+      { code: "pairs  = parsed.map(lambda r: (r[2], (r[3], 1)))                 # (subject, (marks, 1))\ntotals = pairs.reduceByKey(lambda a, b: (a[0] + b[0], a[1] + b[1]))\navg    = totals.mapValues(lambda s: s[0] / s[1])\nprint(avg.collect())          # [('BDA', 67.5), ('OS', 72.0), ...]\n\n# DataFrame version (as in the case study slides)\ndf = spark.read.csv('marks.csv', header=True, inferSchema=True)\ndf.groupBy('subject').avg('marks').show()" },
+      { gap: 'Older papers also ask about **narrow** transformations (each output partition needs one input partition: map, filter, flatMap, union) versus **wide** transformations (need a **shuffle** across the cluster: groupByKey, reduceByKey, join, distinct, sortByKey). Calling two actions on an un-cached RDD recomputes it twice, so `cache()` it if it is reused.' },
     ],
-    terms: [['Shuffle', 'Redistributing data across partitions by key (expensive).'], ['Narrow dependency', 'Each child partition depends on one parent partition.']],
-    exam: 'Comparison table (transformation vs action, narrow vs wide) and a short PySpark program with comments marking each as transformation or action.',
-    revise: ['Transformations lazy → new RDD; actions trigger → value', 'Narrow: map, filter, flatMap; wide: groupByKey, reduceByKey, join'],
+    terms: [['Transformation', 'Creates a new RDD; lazy.'], ['Action', 'Executes the transformations and returns a result.']],
+    exam: 'Define both types, list the six slide examples of each with code, and write a short program marking each line as transformation or action.',
+    revise: ['Transformations: map, filter, flatMap, distinct, union, reduceByKey', 'Actions: collect, count, first, take, reduce, saveAsTextFile'],
   },
   'bda.u5.dag': {
-    oneLine: 'Spark turns your chain of transformations into a DAG (directed acyclic graph); when an action runs, the DAG scheduler splits it into stages at shuffle boundaries and each stage into parallel tasks.',
+    oneLine: 'A DAG in Spark is a set of vertices (RDDs) and directed edges (transformations) with no cycles; it is the execution plan Spark builds and the DAG scheduler splits into stages of parallel tasks.',
     blocks: [
-      { def: "DAG in Spark", text: "A **directed acyclic graph** of RDDs and the transformations between them, built lazily from the program. When an action is called, the **DAG scheduler** splits the graph into **stages** at shuffle (wide-dependency) boundaries, each stage into **tasks** (one per partition), and hands them to the task scheduler." },
-      { def: "DAG scheduler", text: "The Spark component in the driver that **converts the logical DAG of an action into a physical plan of stages**: it divides the graph at shuffle boundaries, pipelines narrow transformations within a stage, determines **preferred locations** (data locality), submits stages as **TaskSets** to the task scheduler in dependency order, and **resubmits stages** when shuffle output is lost." },
+      { def: 'DAG (Directed Acyclic Graph) in Spark', text: 'A DAG is a **conceptual representation of a series of activities**. In Spark it is a **set of vertices and edges**, where **vertices represent the RDDs** and **edges represent the transformations** applied to them. There is a **finite number of vertices and edges**, and each edge is **directed from one vertex to another** (no cycles). It is the **execution plan created by Spark to optimise task execution**.' },
       { img: 'bda-spark-dag' },
-      { steps: [
-        'Your code builds the RDD **lineage**: each transformation adds a node and an edge.',
-        'An **action** submits a **job** for that DAG.',
-        'The **DAG scheduler** cuts the graph into **stages** wherever a wide dependency (shuffle) occurs; narrow transformations are **pipelined** together in one stage.',
-        'Each stage becomes a **task set** — one task per partition.',
-        'The **task scheduler** sends tasks to executors through the cluster manager.',
-        'If a task or partition is lost, only the needed part of the DAG is recomputed.',
+      { h: 'Flow of a DAG' },
+      { flow: ['Input data', 'map()', 'filter()', 'reduceByKey()', 'collect()'] },
+      { h: 'How the DAG is executed' },
+      { steps: ['When a user submits a Spark application, Spark **constructs a DAG of stages and tasks** from the transformations.', 'The **DAG scheduler divides the DAG into stages**.', 'Each stage consists of **multiple tasks that can be executed in parallel** on the executors.', 'This DAG-based approach lets Spark **optimise the execution plan** and improve performance.'] },
+      { h: 'Advantages of DAG' },
+      { ul: ['Faster execution.', 'Optimised scheduling.', 'Better fault recovery.', 'Reduces unnecessary computations.'] },
+      { tip: 'Class Test II question 3 (2 marks): “the role of the DAG scheduler”: it divides the DAG into stages, each stage into tasks executed in parallel, and so optimises the execution plan.' },
+      { gap: [
+        'Detail from textbooks used in older answers: the DAG scheduler cuts stages at **shuffle (wide-dependency) boundaries**, **pipelines narrow transformations** in one stage, submits each stage as a **TaskSet** (one task per partition) to the **task scheduler**, uses **data locality**, and **resubmits stages** if shuffle output is lost.',
+        'Example: `textFile → flatMap → map → reduceByKey → saveAsTextFile` is **1 job with 2 stages** (stage 1: textFile, flatMap, map; shuffle; stage 2: reduceByKey, save).',
       ] },
-      { h: 'Why a DAG?' },
-      { ul: ['Global view → optimisations like pipelining map + filter in one pass.', 'Fewer disk writes than MapReduce\'s fixed two-step model.', 'Fault recovery via lineage.', 'Visible in the Spark UI for debugging.'] },
-      'Example: `textFile → flatMap → map → reduceByKey → saveAsTextFile` = **1 job, 2 stages** (stage 1: textFile, flatMap, map; shuffle; stage 2: reduceByKey, save).',
-      {"tip": "Class Test II question 3 (2 marks): \"the role of the DAG scheduler\": stages at shuffle boundaries, TaskSets to the task scheduler, data locality, recovery of failed stages."},
     ],
-    terms: [['Job', 'All work triggered by one action.'], ['Stage', 'Set of tasks with no shuffle between them.'], ['Task', 'Work on one partition in one stage.']],
-    exam: 'Define DAG, draw job → stages → tasks, explain stage boundaries at shuffles and lazy evaluation, and give the word-count example.',
-    revise: ['Action → job → stages (split at shuffles) → tasks', 'Narrow ops pipelined in one stage'],
+    terms: [['Vertex', 'An RDD in the DAG.'], ['Edge', 'A transformation from one RDD to another.'], ['Stage', 'Group of tasks that run in parallel.']],
+    exam: 'Define DAG (vertices = RDDs, edges = transformations, finite, directed, acyclic), draw the flow Input → map → filter → reduceByKey → collect, explain stages and tasks, list the four advantages.',
+    revise: ['Vertices = RDDs, edges = transformations', 'DAG scheduler → stages → parallel tasks', 'Advantages: faster, optimised scheduling, fault recovery, fewer computations'],
   },
   'bda.u5.case-study': {
-    oneLine: 'Case study: load student records into Spark, clean them, then group and sort to find department trends, how hard each department/subject is, and the top performers.',
+    oneLine: 'Case study: load student data into Spark, group by subject to find averages (difficulty), sort by marks for top performers, count and filter to support academic planning.',
     blocks: [
-      { def: "Spark case study: student academic performance", text: "Using Spark to **ingest student marks, attendance and course data, clean and join them, aggregate and model them** (averages by subject and semester, pass rates, correlations, trend lines, clustering of at-risk students) and present the results, at a scale and speed beyond spreadsheets." },
-      'This follows the course notebook `Student_Big_Data_Analytics.ipynb` (10 students: id, name, department, marks, GPA, attendance).',
-      { h: '1. Load' },
-      { code: `from pyspark.sql import SparkSession, functions as F
-spark = SparkSession.builder.appName("StudentBigDataAnalytics").getOrCreate()
-df = spark.read.option("header", True).option("inferSchema", True).csv("students.csv")` },
-      { h: '2. Clean and derive' },
-      { code: `clean = (df.dropDuplicates(["student_id"])
-           .filter(F.col("marks").between(0, 100) & F.col("attendance").between(0, 100))
-           .withColumn("result", F.when(F.col("marks") >= 40, "PASS").otherwise("FAIL")))` },
-      { h: '3. Trends by department (difficulty)' },
-      { code: `dept = (clean.groupBy("department")
-          .agg(F.count("*").alias("students"), F.round(F.avg("marks"), 2).alias("avg_marks"),
-               F.round(F.avg("attendance"), 2).alias("avg_attendance"))
-          .orderBy("avg_marks"))      # lowest average first = hardest` },
+      { h: 'Problem statement (slides)' },
+      'A university wants to **analyse the academic performance of thousands of students using Apache Spark**. The objectives are to:',
+      { ol: ['Find **overall performance trends**.', 'Identify **difficult subjects**.', 'Find **top-performing students**.', 'Support **better academic planning**.'] },
+      { h: 'Steps with PySpark (slides)' },
+      { code: '# Step 1: Load data\nfrom pyspark.sql import SparkSession\nspark = SparkSession.builder.appName("StudentAnalysis").getOrCreate()\ndf = spark.read.csv("students.csv", header=True, inferSchema=True)\n\n# Step 2: Display data\ndf.show()\n\n# Step 3: Find average marks by subject\ndf.groupBy("Subject").avg("Marks").show()\n\n# Step 4: Find top performers\ndf.orderBy(df.Marks.desc()).show()\n\n# Step 5: Count students by subject\ndf.groupBy("Subject").count().show()\n\n# Step 6: Find students scoring above 90\ndf.filter(df.Marks > 90).show()' },
+      { h: 'Sample results (slides)' },
+      { compare: [
+        { title: 'Subject average marks', items: ['Math: 88.5', 'Physics: 77.5', '**Chemistry: 55.0** → the most difficult subject (lowest average)'] },
+        { title: 'Top performers', items: ['Kiran: 95', 'Sita: 92'] },
+      ] },
+      { h: 'Course notebook version (Student_Big_Data_Analytics.ipynb)' },
+      'The course notebook uses 10 students (id, name, department, marks, GPA, attendance) and adds cleaning and at-risk analysis:',
+      { code: 'from pyspark.sql import functions as F\nclean = (df.dropDuplicates(["student_id"])\n           .filter(F.col("marks").between(0, 100) & F.col("attendance").between(0, 100))\n           .withColumn("result", F.when(F.col("marks") >= 40, "PASS").otherwise("FAIL")))\n\ndept = (clean.groupBy("department")\n          .agg(F.count("*").alias("students"), F.round(F.avg("marks"), 2).alias("avg_marks"))\n          .orderBy("avg_marks"))          # lowest average first = hardest\n\ntop5 = clean.orderBy(F.desc("marks"), F.desc("gpa")).limit(5)\nlow  = clean.filter(F.col("attendance") < 75).orderBy("attendance")' },
       { table: { head: ['Department', 'Students', 'Average marks'], rows: [['MECH', '2', '**61.50** (hardest)'], ['CSE', '3', '75.67'], ['ECE', '3', '79.33'], ['IT', '2', '84.50 (easiest)']] } },
-      { h: '4. Top performers' },
-      { code: `top5 = clean.orderBy(F.desc("marks"), F.desc("gpa")).limit(5)` },
-      'Result: Preethi (94), Rohith (91), Megha (88), Ganesh (85), Sneha (81).',
-      { h: '5. At-risk students' },
-      { code: `low = clean.filter(F.col("attendance") < 75).orderBy("attendance")` },
-      'Result: Lokesh (60% attendance, 45 marks) and Anil (68%, 56 marks) — low attendance lines up with low marks, a trend worth reporting.',
-      { h: 'Same idea with plain RDDs' },
-      { code: `rows = sc.textFile("students.csv").filter(lambda l: not l.startswith("student_id"))
-recs = rows.map(lambda l: l.split(","))                 # [id, name, dept, marks, gpa, att]
-dept_avg = (recs.map(lambda r: (r[2], (int(r[3]), 1)))
-               .reduceByKey(lambda a, b: (a[0] + b[0], a[1] + b[1]))
-               .mapValues(lambda s: s[0] / s[1]))
-print(dept_avg.collect())` },
-      'With real university data (millions of rows across subjects and semesters) the same code scales out across the cluster unchanged. That is the point of using Spark rather than a spreadsheet.',
-      {"h": "Identifying trends in student academic performance (Class Test II, question 7b)"},
-      {"steps": ["**Ingest**: load marks, attendance and course data from CSV/HDFS/databases into Spark DataFrames (spark.read.csv, JDBC).", "**Clean and join**: handle missing marks, fix types, join on roll number and subject (Spark SQL).", "**Aggregate**: average and pass percentage per subject, semester and section with groupBy/agg; window functions for each student's semester-to-semester change.", "**Find trends**: compare averages across years and semesters (improving/declining subjects); correlate attendance with marks (df.stat.corr); identify toppers and weak students.", "**Model**: MLlib regression to predict final marks, or k-means clustering to group students (at-risk, average, high performers).", "**Present**: save results to Hive/Parquet and visualise in dashboards; act early on at-risk students."]},
-      {"code": "df.groupBy('semester', 'subject').agg(avg('marks').alias('avg'), \\\n    (sum(when(col('marks') >= 40, 1).otherwise(0)) / count('*')).alias('pass_rate')) \\\n  .orderBy('subject', 'semester').show()\ndf.stat.corr('attendance', 'marks')"},
+      'Top 5: Preethi (94), Rohith (91), Megha (88), Ganesh (85), Sneha (81). At risk: Lokesh (60% attendance, 45 marks) and Anil (68%, 56 marks): low attendance goes with low marks.',
+      { h: 'Identifying trends in student academic performance (Class Test II, question 7b)' },
+      { steps: ['**Load** the student data (CSV/HDFS) into a Spark DataFrame: `spark.read.csv(..., header=True, inferSchema=True)`.', '**Display and clean** it: `df.show()`, remove duplicates and invalid marks.', '**Trends**: average marks by subject (and by semester/department) with `groupBy().avg()`; compare across semesters to see which subjects improve or decline.', '**Difficult subjects**: the lowest averages (Chemistry 55.0 in the slides).', '**Top performers**: `orderBy(df.Marks.desc())`; students above 90 with `filter(df.Marks > 90)`.', '**Counts and planning**: `groupBy("Subject").count()`; flag low-attendance or failing students for support and plan remedial classes.'] },
+      { gap: [
+        'Extra techniques sometimes expected in longer answers:',
+        { code: "from pyspark.sql.functions import avg, sum, when, col, count\ndf.groupBy('semester', 'subject').agg(avg('marks').alias('avg'),\n    (sum(when(col('marks') >= 40, 1).otherwise(0)) / count('*')).alias('pass_rate')) \\\n  .orderBy('subject', 'semester').show()\ndf.stat.corr('attendance', 'marks')     # attendance vs marks correlation" },
+        'MLlib regression can predict final marks, and k-means clustering can group students (at-risk, average, high performers).',
+      ] },
     ],
-    terms: [['groupBy + agg', 'Group rows and compute aggregates per group.']],
-    exam: 'Describe the pipeline (load → clean → aggregate → rank → report) and write the key Spark lines for each step with sample results.',
-    revise: ['Difficulty = lowest average per subject/department', 'Top performers = orderBy(desc).limit(n)', 'Pipeline: load, clean, aggregate, rank, report'],
+    terms: [['groupBy + avg', 'Group rows and compute the average per group.'], ['orderBy(desc)', 'Sort highest first.']],
+    exam: 'State the problem and four objectives, then the six PySpark steps with the sample results (subject averages, top performers).',
+    revise: ['Objectives: trends, difficult subjects, top performers, planning', 'read.csv → show → groupBy.avg → orderBy desc → groupBy.count → filter > 90', 'Chemistry 55.0 hardest; Kiran 95, Sita 92'],
   },
 }

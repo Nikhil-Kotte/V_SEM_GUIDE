@@ -8,19 +8,17 @@ const TINT = ['var(--violet-tint)', 'var(--blue-tint)', 'var(--mint)', 'var(--ye
 
 export function BdaAnalyticArch() {
   const id = 'bda-aa'
-  const L = [['Data sources', 'RDBMS, logs, sensors,', 'social media, files'], ['Ingestion', 'Sqoop, Flume, Kafka;', 'batch and streaming'], ['Storage', 'HDFS, HBase,', 'NoSQL, data lake'], ['Processing', 'MapReduce, Spark,', 'Hive, Pig (via YARN)'], ['Analysis', 'BI, statistics, machine', 'learning, ad hoc queries'], ['Consumption', 'dashboards, reports,', 'applications, alerts']]
+  const L = [['Data sources', 'databases, sensors,', 'social media'], ['Ingestion and storage', 'data lakes,', 'warehouses'], ['Processing and transformation', 'ETL', 'processes'], ['Data analysis', 'statistical models,', 'machine learning'], ['Visualisation and reporting', 'dashboards,', 'reporting tools'], ['Decision-making and action', 'business', 'decisions']]
   return (
-    <Svg w={640} h={250} id={id} label="Typical analytical architecture for big data: sources, ingestion, storage, processing, analysis and consumption, with security and governance across all layers">
+    <Svg w={640} h={150} id={id} label="Typical analytical architecture: data sources, data ingestion and storage, data processing and transformation, data analysis, visualisation and reporting, decision-making and action">
       {L.map(([t, a, b], i) => (
         <g key={t}>
-          <Box x={6 + i * 106} y={30} w={96} h={44} fill={TINT[i]} label={t} size={11.5} />
-          <T x={54 + i * 106} y={94} size={9.5}>{a}</T><T x={54 + i * 106} y={108} size={9.5}>{b}</T>
-          {i < 5 && <Arr id={id} x1={102 + i * 106} y1={52} x2={110 + i * 106} y2={52} />}
+          <Box x={6 + i * 106} y={20} w={96} h={56} fill={TINT[i]} label={t} size={10.5} />
+          <T x={54 + i * 106} y={96} size={9.5}>{a}</T><T x={54 + i * 106} y={110} size={9.5}>{b}</T>
+          {i < 5 && <Arr id={id} x1={102 + i * 106} y1={48} x2={110 + i * 106} y2={48} />}
         </g>
       ))}
-      <Box x={6} y={130} w={626} h={34} fill="var(--surface)" label="Resource management and scheduling (YARN) · cluster of commodity machines" size={11} weight={400} dash="5 3" />
-      <Box x={6} y={176} w={626} h={34} fill="var(--surface)" label="Security · governance · metadata · data quality · workflow (Oozie) · coordination (ZooKeeper)" size={11} weight={400} dash="5 3" />
-      <T x={320} y={236} size={10.5}>Data flows left to right; raw data is turned into insight that people and systems act on.</T>
+      <T x={320} y={138} size={10.5}>Raw data from the sources becomes insight that drives decisions and action.</T>
     </Svg>
   )
 }
@@ -32,8 +30,8 @@ export function BdaBiDs() {
       <Box x={320} y={20} w={260} h={170} fill={TINT[2]} label="" />
       <T x={150} y={44} weight={700} size={14}>Business intelligence</T>
       <T x={450} y={44} weight={700} size={14}>Data science</T>
-      {['What happened? (past / present)', 'Structured data, data warehouse', 'Reports, dashboards, OLAP, KPIs', 'Descriptive analytics', 'Business users'].map((s, i) => <T key={s} x={150} y={74 + i * 24} size={11}>{s}</T>)}
-      {['What will happen? (future)', 'All data, incl. unstructured', 'Statistics, ML, predictive models', 'Predictive and prescriptive', 'Data scientists'].map((s, i) => <T key={s} x={450} y={74 + i * 24} size={11}>{s}</T>)}
+      {['Collect, analyse, present business data', 'Reports and dashboards', 'Monitor KPIs, strategic planning', 'Tools: Power BI, Tableau, QlikView', 'Mostly what has happened'].map((s, i) => <T key={s} x={150} y={74 + i * 24} size={11}>{s}</T>)}
+      {['Statistics, programming, ML, domain', 'Structured and unstructured data', 'Collect, clean, analyse, model, visualise', 'Recommendations, fraud, forecasting', 'Predicts what will happen'].map((s, i) => <T key={s} x={450} y={74 + i * 24} size={11}>{s}</T>)}
     </Svg>
   )
 }

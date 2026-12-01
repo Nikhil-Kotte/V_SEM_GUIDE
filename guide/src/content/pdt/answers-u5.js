@@ -5,14 +5,15 @@ const F = 'DT Unit-5 FINAL.pdf'
 export default {
   'pdt-proto-importance': {
     blocks: [
-      { ol: ['**Makes ideas tangible so they can be tested with users early and cheaply**: problems are found before money is spent on full development ("fail early, fail cheap").', '**Improves communication and learning**: a prototype lets the team, users and stakeholders see and interact with the idea, giving concrete feedback and revealing needs that discussion alone misses.'] },
-      'Other reasons: compare alternatives, reduce risk, refine the problem statement, build stakeholder buy-in.',
+      { ol: ['**To develop the idea into a coherent solution**: the act of creating a model is a tool for innovation (and often for funding).', '**To get feedback through testing and critical evaluation**, early and cheaply, before the product is rolled out.'] },
+      'Other uses (notes): find design issues early, iterate quickly, compare variations, gather feedback, present ideas, encourage collaboration. The **Microsoft Zune** failed partly because it was launched without adequate prototyping or testing.',
     ],
-    sources: [`${P} pages 1–3`],
+    sources: [`${P} pages 1–2`],
   },
 
   'pdt-value-prop': {
     blocks: [
+      'In your notes, a pitch starts by articulating the **essence** of the product: its context, main thrust, **why it is different** and the call to action, in under a minute. That is the value proposition. The rest of this answer is standard coverage.',
       'A **value proposition** is a clear statement of the **benefit** a product or service gives a **specific customer**, the **problem it solves**, and **why it is better** than the alternatives. It answers the customer\'s question "Why should I choose this?"',
       { img: 'value-prop' },
       { h: 'Guidelines for crafting a good value proposition' },
@@ -58,7 +59,7 @@ export default {
         ['"Need groceries quickly"', 'Instamart / Blinkit 10-minute grocery delivery', '"Groceries in 10 minutes"'],
         ['Safety concerns (COVID)', 'Contactless delivery, temperature checks', '"Safe and contactless"'],
       ] } },
-      'This shows the loop: **test with users → feedback → improve product → refine and re-advertise the value proposition**.',
+      'This shows the loop from your notes: **test with users → evaluate feedback → iterate the product → pitch / re-advertise the value proposition**.',
     ],
     sources: [`${F}`, `${P} (testing and feedback)`],
   },
@@ -87,28 +88,22 @@ export default {
 
   'pdt-testing-need': {
     blocks: [
-      'The **testing phase** puts prototypes in front of **real users** to learn whether the solution works for them and why. It is necessary because:',
-      { ol: [
-        '**Assumptions can be wrong**: testing validates or disproves them with evidence instead of opinion.',
-        '**Finds problems early**, when changes are cheap; fixing a flaw after launch is far more expensive.',
-        '**Deepens empathy**: watching people use a prototype reveals needs and behaviours they never mention in interviews.',
-        '**Refines the problem statement**: sometimes testing shows the problem itself was framed wrongly.',
-        '**Compares alternatives** objectively (A/B testing).',
-        '**Improves usability** and user satisfaction.',
-        '**Reduces risk and cost** before full implementation.',
-        '**Builds stakeholder confidence**: decisions are backed by user data.',
-        '**Drives iteration**: results tell the team what to change next.',
-      ] },
+      '**Testing** is part of an **iterative phase** that provides feedback from **rigorous testing of the prototype**: its purpose is to **learn what works and what doesn’t, and then iterate**, bringing the team back to **empathy for users**. A **test** is an assessment to establish the **validity, reliability and quality of design** of a product or service; it can be as informal as showing a neighbour the prototype.',
+      { h: 'Why we test prototypes (notes)' },
+      { ol: ['**To validate and iterate quickly.**', '**To match the expectations of end users.**', '**To evaluate feedback.**', '**To communicate results to end users.**'] },
+      { h: 'Advantages of user testing' },
+      { ul: ['**Feedback** validates the designers’ efforts.', '**Next steps**: data guides improvements.', '**Benchmark** against competing products.', '**Identify missed issues** from earlier stages.', '**Online tools** allow large samples and quick analysis.'] },
+      'Disadvantages: **user time commitment** and the **scope of the project** (large, diverse data).',
       { h: 'How testing is done' },
-      { steps: ['Decide what to test (questions/assumptions).', 'Recruit representative users.', 'Let them use the prototype in a realistic scenario; ask them to think aloud; observe rather than explain.', 'Capture feedback (e.g. a **Likes / Criticisms / Questions / Ideas** grid).', 'Analyse and decide what to improve; iterate.'] },
-      'User-testing methods from the notes: **concept testing, A/B testing, usability testing, first-click testing, tree testing**.',
+      { steps: ['Choose someone **as close to the ideal user as possible, who is not you**; test singly, in groups, or in **pairs** who discuss aloud.', 'Observe from behind or by **video**; watch micro-expressions; ask follow-up questions.', 'Afterwards, **retrace their steps** and question them.', 'Test **five users** per round (Jakob Nielsen), refine, and test five more.'] },
+      'User-testing methods: **concept testing, A/B testing, usability testing, first-click testing, tree testing**.',
     ],
-    sources: [`${P} pages 6–11`],
+    sources: [`${P} pages 6–10`],
   },
 
   'pdt-dfv': {
     blocks: [
-      'IDEO\'s **three lenses of innovation**: when testing a solution, it should be checked against all three. A successful innovation lies where they overlap: the **sweet spot**.',
+      'The end goal of design thinking (Unit I slides): the solution must be **desirable** (what do people desire?), **feasible** (is it technically possible?) and **viable** (can the company profit?). Teams begin with desirability. These are IDEO’s **three lenses of innovation**; a successful innovation lies where they overlap.',
       { img: 'pdt-f1' },
       { table: { head: ['Lens', 'Question', 'How it is tested', 'Example (campus food pre-order app)'], rows: [
         ['**Desirable** (human)', 'Do people **want** it? Does it meet a real need?', 'Empathy research, user testing, usage and satisfaction data', 'Students hate queues; 80% in a test said they would use it'],
@@ -122,81 +117,89 @@ export default {
 
   'pdt-iterate': {
     blocks: [
-      '**Iteration** means **repeating** the design-thinking phases with improvements based on what testing revealed. Design thinking is **cyclic, not linear**: test results can send the team back to empathise, define, ideate or prototype.',
+      '**Iteration** is a **process of repeating a set of operations until a specific result is achieved**. Its role in human-centred design is **continual refinement and enhancement** through rapid prototyping and testing: “**Fail frequently, fail fast**” (David Kelley, IDEO).',
       { h: 'Importance of iteration in the last phase' },
-      { ul: ['Initial ideas rarely meet user needs perfectly; each cycle **reduces uncertainty**.', 'Small, early changes are **cheaper** than late redesigns.', 'Each round **refines** the solution and sometimes the problem statement.', 'Users\' needs and contexts **change over time**; products must keep evolving.', 'Builds a **culture of learning** from failure.'] },
-      { h: 'Real-world example: Airbnb (iteration helped)' },
-      'In 2009 bookings in New York were stuck. The founders visited hosts (empathise), found that listing photos were poor (define), tried taking professional photos themselves (ideate/prototype), saw weekly revenue double (test), then scaled the photography programme and kept iterating on the listing experience.',
-      { h: 'Example of lack of iteration: Google Glass (2013)' },
-      'Launched to the public as an expensive explorer edition without enough testing of social acceptance; privacy concerns ("Glassholes"), awkward looks and unclear everyday use made it fail as a consumer product. Google later iterated it into an enterprise tool for factory workers, where it fitted a real need.',
+      { ul: ['Failures are **learning experiences**; if everything works perfectly, little is learned.', 'It gets the **requirements right**: requirements come from watching people in their natural environment, confirmed by repeated study and testing.', 'With each cycle, tests become more **targeted**, ideas clearer, specifications better and prototypes **closer to the actual product**; then the team converges.', '**Design iteration** (expected) yields a well-tested specification and avoids **development iteration** (unexpected, costly rework).', 'The product manager decides when to stop, balancing quality with **schedule and cost**.'] },
+      { h: 'Real-world example of iteration helping' },
+      'A quality **software user interface** (notes): each version is reviewed and tested, then iterated, moving from low to high fidelity. Airbnb (2009) is a well-known case: founders visited hosts, saw poor listing photos, tried professional photos, saw revenue double, then scaled it.',
+      { h: 'Example of lack of iteration: Microsoft Zune (notes)' },
+      'Launched in 2006 under pressure, without adequate prototyping or testing; criticised as bulky, thousands froze in 2009 because of a clock software bug, and it was discontinued after 2010, needing painful, expensive rework. **Google Glass** (Unit II) likewise failed for lack of empathy-led testing.',
       { h: 'Significance of the last phase' },
-      'Testing and iterating **validates the solution with evidence**, decides whether to **implement, refine or drop** it, and feeds learning into the next design cycle.',
+      'Testing and iterating **validates the solution with users**, decides whether to refine, scale or drop it, and, once accepted, the team **pitches** a working version to stakeholders.',
     ],
-    sources: [`${P} pages 9–11 (iteration)`, `${F}`],
+    sources: [`${P} pages 2, 10–11`, 'FDT Unit-2 Empathy Phase.pptx (Google Glass)'],
   },
 
   'pdt-pred-proto-types': {
     blocks: [
-      'A **prototype** is an early, simple version of a product used to test ideas with users. Prototypes can be classified in two ways.',
+      'A **prototype** takes the best ideas to a higher resolution by **building a model**: a paper model, storyboard, wireframe or cardboard box, or even a strategy, app, story or experience. Prototypes can be classified in two ways.',
       { h: 'Types of prototypes (by nature)' },
       { table: { head: ['Type', 'Description', 'Example'], rows: [
         ['**Physical prototypes**', 'Tangible models that people can touch and use', 'Cardboard model of a kiosk, 3-D printed phone stand'],
         ['**Analytical prototypes**', 'Non-physical mathematical or computer models to analyse behaviour', 'Simulation of traffic flow, CAD stress analysis'],
-        ['**Comprehensive prototypes**', 'Implement most or all attributes of the product; close to the final version', 'Full working pre-production car'],
+        ['**Comprehensive prototypes**', 'Implement most or all attributes: a full-scale, fully operational version', 'Version given to customers to find remaining flaws before production'],
         ['**Focused prototypes**', 'Implement one or a few attributes to answer a specific question', 'A foam model to test only grip and size'],
       ] } },
       { h: 'Fidelity' },
       { img: 'pdt-p5' },
       { table: { head: ['Fidelity', 'What', 'Pros', 'Cons'], rows: [
-        ['**Low**', 'Paper sketches, sticky notes, cardboard, role-play, storyboards', 'Fast, cheap, easy to change; users comment freely', 'Limited realism; hard to test details'],
-        ['**Mid**', 'Wireframes, clickable mock-ups (Figma), rough functional models', 'Shows layout and flow; some interaction', 'More effort'],
-        ['**High**', 'Close to the final look and function', 'Realistic testing of usability and performance', 'Expensive, slow; users hesitate to criticise; team gets attached'],
+        ['**Low**', 'Paper prototypes, circuit building, storyboards, wireframes, mood boards, sketches, card sorting', 'Fast, cheap; tests core concepts; users focus on flow', 'Too low: users may lose the context'],
+        ['**Mid**', 'Clickable prototypes, style tiles, Axure and coded prototypes', 'Balance of cost and value; tests detailed interactions; good for stakeholders', 'Takes longer than low fidelity'],
+        ['**High**', 'Final medium, real content: polished smart object, coded app (CNC milling, casting, printed boards)', 'Tests fine details; sells the concept; final decisions for developers', 'Costly in time and skill; users think it is finished and comment only on polish'],
       ] } },
       { img: 'pdt-p3' },
-      'Rule: use the **lowest fidelity that answers the current question**; increase fidelity as the idea matures.',
+      'Fidelity has five dimensions (visual, breadth, depth, interactivity, data model). Rule: start at **low fidelity** and raise it until most assumptions are tested.',
     ],
     sources: [`${P} pages 2–5`],
   },
 
   'pdt-pred-storytelling': {
     blocks: [
-      '**Storytelling** in design thinking is communicating insights, ideas and solutions through stories about real users, so that people understand and feel the problem and the value of the solution.',
-      { h: 'Characteristics of a good story' },
-      { ul: ['**A relatable character** (the user/persona) with a goal.', '**A clear conflict or problem** that creates tension.', '**A journey**: beginning (situation), middle (struggle), end (resolution with the solution).', '**Emotion**: makes people care; we remember feelings more than facts.', '**Authenticity**: based on real research and quotes.', '**Simplicity and focus**: one main message.', '**Visual and concrete details**: images, storyboards, specific moments.', '**A takeaway / call to action**.'] },
-      { h: 'Reaching users through stories' },
-      { ul: ['Stories make abstract ideas **concrete and memorable**.', 'They build **empathy** in the team and stakeholders for the user.', 'They help **pitch** ideas and win support.', 'In **testing**, scenarios and storyboards let users imagine using the product and give better feedback.', 'In **marketing**, stories show the product in the user\'s life (value proposition).'] },
-      'Example: "Meet Ravi, a day-scholar who loses 3 hours a day on buses and fails to revise before exams. With 10-minute offline lessons he now revises on the way and passed with a distinction."',
+      'Your notes use stories in **storyboards** (a scenario, visuals and captions of the user’s journey) and in the **pitch**: articulate the essence (context, main thrust, why it is different, call to action) in under a minute, keep it clear, choose a format, and tell stories of varying length for different audiences, following Kawasaki’s **10/20/30** rule (10 slides, 20 minutes, 30-point font).',
+      { gap: [
+        '**Storytelling** in design thinking communicates insights, ideas and solutions through stories about real users, so people understand and feel the problem and the value of the solution.',
+        { h: 'Characteristics of a good story' },
+        { ul: ['**A relatable character** (the persona) with a goal.', '**A clear conflict or problem.**', '**A journey**: situation, struggle, resolution with the solution.', '**Emotion**: we remember feelings more than facts.', '**Authenticity**: based on real research and quotes.', '**Simplicity and focus**: one main message.', '**Visual, concrete details** (storyboards).', '**A takeaway / call to action.**'] },
+        { h: 'Reaching users through stories' },
+        { ul: ['Makes abstract ideas **concrete and memorable**.', 'Builds **empathy** for the user.', 'Helps **pitch** ideas and win support.', 'In **testing**, scenarios and storyboards let users imagine using the product.', 'In **marketing**, shows the product in the user’s life.'] },
+        'Example: “Meet Ravi, a day-scholar who loses 3 hours a day on buses and cannot revise before exams. With 10-minute offline lessons he now revises on the way and passed with a distinction.”',
+      ] },
     ],
-    sources: [`${P} (pitching)`, 'Standard textbook coverage'],
+    sources: [`${P} pages 11–13 (pitching)`, 'DT Unit-3 Ideate(New).pdf (storyboarding)', 'Standard textbook coverage'],
   },
 
   'pdt-pred-user-test': {
     blocks: [
-      { h: 'Conducting a user test' },
-      { steps: ['**Define the goal**: which assumptions or questions the test should answer.', '**Prepare the prototype** and a realistic **scenario/tasks** ("order lunch for pick-up at 1:10").', '**Recruit** 5–8 representative users (matching the personas).', '**Run the session**: introduce briefly, let users act; ask them to **think aloud**; **observe, don\'t explain or defend** the design; ask open questions ("what did you expect here?").', '**Capture feedback**: notes, video, the **Likes / Criticisms / Questions / Ideas** feedback grid.', '**Analyse**: patterns across users, severity of problems, surprises.', '**Decide next steps** and **iterate**; benchmark against existing products.'] },
+      { h: 'Conducting a user test (notes)' },
+      { steps: [
+        '**Set up**: decide the specific assumption to test; prepare the prototype.',
+        '**Choose testers** as close to the ideal user as possible, **who are not you**: one person if used alone, a group if used by groups, or **pairs** (one operates, one guides and interprets aloud).',
+        '**Observe** from behind the tester or by **video** in another room (camera visible, procedure explained).',
+        '**Watch and ask**: in person, look for micro-expressions of frustration, delight or confusion and ask follow-up questions; remotely, listen for hesitations.',
+        '**Debrief**: retrace their steps, remind them of their actions, show the video if needed.',
+        '**Iterate**: test **five people** (Nielsen), refine, then test five different people.',
+      ] },
       { h: 'User-testing methods' },
-      { table: { head: ['Method', 'What it tests'], rows: [['**Concept testing**', 'Whether users understand and want the idea before building it'], ['**A/B testing**', 'Which of two versions performs better with real users'], ['**Usability testing**', 'Whether users can complete tasks easily; where they struggle'], ['**First-click testing**', 'Whether users\' first click on a page is the right one'], ['**Tree testing**', 'Whether the menu/navigation structure lets users find items']] } },
+      { table: { head: ['Method', 'What it tests'], rows: [['**Concept testing**', 'Whether users want the idea, using low-fidelity sketches, before building it'], ['**A/B testing**', 'Which of two versions performs better (one variable at a time)'], ['**Usability testing**', 'Whether users can complete tasks easily; where they struggle'], ['**First-click testing**', 'Where users click first on a page or screen'], ['**Tree testing**', 'Whether the information architecture lets users find items']] } },
       { h: 'Limitations to plan for' },
-      'User time commitment, scope of the project, biased feedback when users want to be polite.',
+      'User time commitment and the scope of the project (large, diverse data); each method’s own limits (e.g. first-click shows where, not why).',
     ],
-    sources: [`${P} pages 6–9`],
+    sources: [`${P} pages 6–10`],
   },
 
   'pdt-pred-proto-guidelines': {
     blocks: [
       { ol: [
-        '**Just start building**: do not over-think; make something users can react to.',
-        '**Keep it rough and cheap** (low fidelity first): paper, cardboard, sticky notes; spend minimal time and money.',
-        '**Build to answer a question**: decide what you want to learn from each prototype.',
-        '**Keep the user in mind**: build what the user will experience; test assumptions about them.',
-        '**Do not get attached**: prototypes are meant to be thrown away or changed.',
-        '**Fail early, fail fast, fail cheap**: learn from what does not work.',
-        '**Make several alternatives** to compare.',
-        '**Raise fidelity gradually** as the idea becomes clearer (just enough fidelity).',
-        '**Make it interactive** so users can use it, not just look at it.',
-        '**Test and iterate**: every prototype should end with user feedback.',
+        '**Cheap, fast and easy**: removes the pain of cost and effort when refinement is needed.',
+        '**Converge on the most promising ideas** from brainstorming.',
+        '**Make it a close embodiment** of the draft solution, for constructive critique.',
+        '**Start at low fidelity**, raising fidelity as assumptions are tested; more prototypes early, fewer later.',
+        '**Choose fidelity for the goal**: not so high that users see it as finished, not so low that they lose context; mixed fidelity is fine.',
+        '**Balance time and effort with value.**',
+        '**Prototype and test every solution early**, before rollout (the Zune lesson).',
       ] },
       { img: 'pdt-p3' },
+      { gap: 'd.school guidelines often added: just start building; build with the user in mind; don’t get attached; make several alternatives; make it interactive.' },
     ],
     sources: [`${P} pages 1–5`, 'Stanford d.school Bootcamp Bootleg'],
   },

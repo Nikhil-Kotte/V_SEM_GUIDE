@@ -7,42 +7,42 @@ export default [
     unit: 'I',
     items: [
       { id: 'p1-out-of-box', from: 'pdt-mid-out-of-box', q: 'What is meant by out-of-the-box thinking?', a: [
-        '**Out-of-the-box thinking** is thinking **beyond conventional assumptions, rules and constraints** to find creative, unconventional solutions, looking at a problem from new perspectives instead of the usual approach (closely related to lateral thinking).',
-        'Example: the nine-dots puzzle is solved with four straight lines only by drawing outside the square formed by the dots.',
+        '**Out-of-the-box thinking** is another name for **lateral thinking**: solving problems through an **indirect and creative approach**, deliberately avoiding the obvious options and the usual assumptions, using reasoning not obtainable by step-by-step logic.',
+        'Example: Netflix pivoting from video rentals to internet subscriptions; the nine-dots puzzle solved by drawing outside the square.',
       ] },
       { id: 'p1-lateral', from: 'pdt-lateral', q: "What is 'lateral thinking'?", a: [
-        'A term coined by **Edward de Bono**: solving problems through an **indirect and creative approach**, viewing the problem from new angles and generating alternatives that step-by-step (vertical) logic would not reach. Example: reducing complaints about slow lifts by installing mirrors near them.',
+        'The ability to think of **creative solutions not readily available through deductive reasoning or straightforward logic**; first defined by **Edward de Bono in 1967**. It uses **both logic and imagination** and deliberately avoids the obvious options. Example: to improve retention, understand what motivates employees (mission, volunteer hours) instead of just adding perks.',
       ] },
       { id: 'p1-applications', from: 'pdt-dt-applications', q: 'Give two examples of applications of design thinking in engineered products or services.', a: [
-        { ul: ['**Airbnb**: redesigned listings after empathising with hosts and guests (professional photos), turning the business around.', '**GE Healthcare MRI "Adventure Series"**: scanners redesigned as pirate-ship and space themes after observing frightened children, reducing the need for sedation.', '(Also: Apple products, IDEO\'s shopping cart, UPI payments, the Embrace low-cost infant warmer.)'] },
+        { ul: ['**Procter & Gamble’s Swiffer** (product development) and **AARP’s LifeTuner.org** (service development).', '**Naandi Foundation, Hyderabad**: a wheeled trolley to carry heavy water cans from the community water plant.', '(Also: the **Embrace infant warmer**; the Venice Family Clinic low-cost children’s clinic.)'] },
       ] },
       { id: 'p1-dt', q: 'Define design thinking.', a: [
-        'Design thinking is a **human-centred, iterative problem-solving approach** that begins with **empathy** for users, **redefines** the problem, generates many **ideas**, and builds and **tests prototypes** to create solutions that are desirable, feasible and viable.',
+        'Design thinking is a **blend of logic, imagination, systematic reasoning and intuition** to solve clients’ problems with desirable outcomes: **a flexible and systematic way of problem solving**. It is both an **ideology and a process**, highly **user-centric** and **solution-based**.',
       ] },
       { id: 'p1-stages', q: 'List the five stages of design thinking.', a: [
         { flow: ['Empathize', 'Define', 'Ideate', 'Prototype', 'Test'] },
-        'The stages are iterative and non-linear (Stanford d.school model).',
+        'The Stanford d.school model; the stages are iterative and non-linear.',
       ] },
       { id: 'p1-linear', q: 'What is linear (vertical) thinking?', a: [
-        'A **logical, step-by-step, sequential** way of thinking that moves along one path from a problem to a single correct answer, each step following from the previous (analytical and convergent). Example: solving a numerical by applying a formula.',
+        '**Linear thinking** focuses on **logical and deductive reasoning**, going from one step to the next; it is also called convergent, critical, vertical or analytical thinking and aims at the single, well-established answer. Example: following a recipe or solving a maths problem.',
       ] },
       { id: 'p1-converge', q: 'Differentiate convergent and divergent thinking.', a: [
-        '**Divergent thinking** generates **many possible ideas and options** (used in ideation/brainstorming). **Convergent thinking** **evaluates and narrows** them down to the best solution (used in selection and refinement). Design thinking alternates between the two.',
+        '**Divergent thinking** (imagination; creative/horizontal) explores **many possible solutions** in a free-flowing way. **Convergent thinking** (logic; linear/critical) goes through the possibilities and comes up with the **best solution**. Design thinking diverges (Empathize, Ideate) and converges (Define, Prototype, Test).',
       ] },
       { id: 'p1-science-eng', q: 'Differentiate science and engineering.', a: [
-        '**Science** seeks to **understand how the natural world works** (discovers knowledge through observation and experiment). **Engineering** **applies scientific knowledge to design and build solutions** to human problems (e.g. electromagnetism → electric motors).',
+        '**Science** seeks to **understand how the natural world works** (discovers knowledge). **Engineering** **applies scientific knowledge to design and build solutions**, e.g. virology research (science) → vaccine manufacturing and cold chains (engineering).',
       ] },
       { id: 'p1-why-dt', q: 'Why is design thinking important?', a: [
-        { ul: ['Keeps the **user at the centre**, so solutions meet real needs.', 'Encourages **creativity and innovation**.', 'Reduces risk through **early prototypes and testing**.', 'Promotes **collaboration** across disciplines and handles ill-defined problems.'] },
+        { ul: ['**For companies to innovate** (3M, Apple).', '**For society to solve human problems** (crowded stations, traffic jams).', '**For individuals to compete** in careers and business.', 'It keeps solutions **desirable, feasible and viable**.'] },
       ] },
       { id: 'p1-iterative', q: 'Why is design thinking called iterative?', a: [
-        'Because its stages are **repeated in cycles**: insights from testing or prototyping send the team back to earlier stages (redefine, re-ideate, rebuild), refining the solution over several rounds until it fits users\' needs.',
+        'Because phases are **repeated backwards and forwards** until each facet is clear: test results redefine the problem, prototypes spark new ideas, and if the end user does not approve the solution, **the entire process is iterated**.',
       ] },
-      { id: 'p1-bias', q: 'What is functional fixedness?', a: [
-        'A **cognitive bias** that limits a person to seeing an object only in its **usual function** (e.g. a coin only as money, not as a screwdriver). It blocks creative solutions; designers counter it by asking "what else could this be used for?"',
+      { id: 'p1-bias', q: 'Differentiate problem-based and solution-based thinking.', a: [
+        '**Problem-based thinking** is a systematic approach that **understands and defines a problem before solving it**; useful in scientific fields but can **fixate on obstacles**. **Solution-based thinking** focuses on **finding something constructive** to tackle the problem; design thinking is solution-based.',
       ] },
-      { id: 'p1-thinking-types', q: 'Name any four types of thinking.', a: [
-        { ul: ['**Linear (vertical)** thinking', '**Lateral** thinking', '**Convergent / divergent** thinking', '**Critical**, **analytical**, **creative** and **systems** thinking'] },
+      { id: 'p1-thinking-types', q: 'Name the types of thinking.', a: [
+        { ul: ['**Convergent** (logic: linear, vertical, critical, analytical)', '**Divergent** (imagination: creative, horizontal)', '**Lateral** (both logic and imagination)', '(Unit IV adds **critical** and **creative** thinking.)'] },
       ] },
     ],
   },
@@ -50,40 +50,40 @@ export default [
     unit: 'II',
     items: [
       { id: 'p2-emp-sym', from: 'pdt-empathy-sympathy', q: 'Differentiate between empathy and sympathy.', a: [
-        { table: { head: ['Empathy', 'Sympathy'], rows: [['Feeling **with** someone: understanding their experience from **their** perspective', 'Feeling **for** someone: pity or concern from **your own** perspective'], ['Builds connection and leads to understanding and action', 'Keeps a distance; can feel patronising'], ['"It sounds hard; tell me more."', '"I feel so sorry for you."']] } },
+        { table: { head: ['Empathy', 'Sympathy'], rows: [['Understanding **what others are feeling** from their perspective: “I understand”', '**Feeling sorry** for others from your own perspective'], ['Listening, understanding and communicating that understanding (Egan, 1994)', 'Keeps a distance'], ['“It sounds hard; tell me more.”', '“I feel so sorry for you.”']] } },
       ] },
       { id: 'p2-empathy', from: 'pdt-define-empathy', q: "Define 'empathy' in the context of design thinking.", a: [
-        '**Empathy** is the ability to **understand the feelings, needs, motivations and experiences of users from their point of view**, setting aside one\'s own assumptions. In design thinking it is the foundation: the Empathize stage observes, engages with and immerses in users\' lives to uncover their real needs.',
+        '“Empathy involves **listening to others, understanding them and communicating this understanding** to others” (**Egan, 1994**). In design thinking, Empathize is a mechanism to **understand and share the feelings of users** and **uncover their deep insights and needs**: “Don’t jump to solutions. Start with empathy.”',
       ] },
       { id: 'p2-beginner', q: "What is a beginner's mindset?", a: [
-        'Approaching a situation **as if seeing it for the first time**: setting aside assumptions and expertise, being curious, asking "why?" and listening, so that real user needs are noticed rather than filtered by what we think we already know.',
+        'One of the skills of empathy: approaching users **as if seeing the situation for the first time**, setting aside assumptions and expertise, staying **curious** (asking What-How-Why) and **open-minded**, so real needs are noticed. You are not the user.',
       ] },
       { id: 'p2-immersion', q: 'What is immersion in design thinking?', a: [
-        'An empathy technique in which the designer **personally experiences the user\'s environment and activities** (e.g. spending a day using a wheelchair on campus) to gain deep, first-hand understanding of their needs and pain points.',
+        'Entering the users’ world to experience it first-hand through **field observation**: **shadowing** (a day in the life), **fly on the wall**, **site visits** and **bodystorming**, observing people in their natural environment with all senses.',
       ] },
       { id: 'p2-bodystorming', q: 'What is bodystorming?', a: [
-        'A technique in which designers **physically act out a scenario or use a product in a real or simulated environment** to experience interactions and discover problems and ideas, e.g. role-playing an airport check-in with mock kiosks.',
+        'One of the four **methods of field observation**: designers **physically act out a situation or use a product in a real or simulated environment** with simple props, to experience it as users would and spot problems early.',
       ] },
-      { id: 'p2-observe', q: 'What are the three modes of the empathize phase?', a: [
-        { ul: ['**Observe**: watch users in their context.', '**Engage**: interview and interact with them.', '**Immerse**: experience what they experience.'] },
+      { id: 'p2-observe', q: 'What are the four methods and tools of the Empathize phase?', a: [
+        { ul: ['**Field observation** (POEMS)', '**Deep user interview** (empathy map and journey map)', '**Needs finding** (SAM and SPICE)', '**Persona development** (persona canvas)'] },
       ] },
       { id: 'p2-outputs', q: 'List the outputs of the empathize phase.', a: [
-        { ul: ['Interview notes, observations, photos and quotes', 'Empathy maps and user journey maps', 'Insights into user needs and pain points', 'Draft personas for the Define phase'] },
+        { ul: ['POEMS observation records and photos', 'User interview notes and de-brief templates', 'Empathy map and journey map', 'Usable data clusters, user insights and need statements', 'Personas (persona canvas)'] },
       ] },
-      { id: 'p2-latent', q: 'Differentiate explicit and latent needs.', a: [
-        '**Explicit needs** are those users **state** directly ("I want a faster app"). **Latent needs** are **unspoken or unrecognised** needs that users cannot articulate but that are revealed through observation and empathy (e.g. anxiety while waiting).',
+      { id: 'p2-latent', q: 'What does POEMS stand for?', a: [
+        '**P**eople, **O**bjects, **E**nvironment, **M**essages & media, **S**ervices: a framework to **structure, guide and record field observations**. Its outcome: context, insights, challenges, opportunities and perspectives.',
       ] },
-      { id: 'p2-interview', q: 'Give two guidelines for an empathy interview.', a: [
-        { ul: ['Ask **open-ended "why" questions** and encourage stories rather than yes/no answers.', 'Listen more than you speak; **avoid leading questions**; note non-verbal cues; ask about specific past experiences.'] },
+      { id: 'p2-interview', q: 'What are the five main activities of a deep user interview?', a: [
+        '**Ask** (open-ended probing questions), **Listen** (for deeper meaning), **Observe** (with all senses), **Sense** (make inferences) and **Record** (everything verbatim).',
       ] },
       { id: 'p2-journey', q: 'What is a user journey map?', a: [
-        'A visual timeline of **every step a user takes while using a product or service**, showing their actions, thoughts, emotions and pain points at each touchpoint, used to find opportunities for improvement.',
+        'A map of the user’s path from **beginning to end** through **touch-points**; combined with the empathy map it asks what the user sees, says and does, hears, thinks and feels, and their gains and pains at each touch-point, to generate deep interview questions.',
       ] },
       { id: 'p2-user', q: 'Why is understanding user needs important in design?', a: [
-        'Products built without understanding users often solve the wrong problem and fail. Understanding needs ensures the solution is **desirable and usable**, reduces costly redesign, and reveals opportunities for innovation.',
+        'Designing for “averages” fails (no US Air Force pilot fit the average cockpit) and products without empathy fail (Google Glass). Understanding needs lets designers uncover **latent needs and emotions** and make solutions **desirable, feasible and viable** (Embrace Warmer).',
       ] },
-      { id: 'p2-empathy-steps', q: 'List the steps to develop empathy towards users.', a: [
-        { ol: ['Adopt a beginner\'s mindset and drop assumptions.', 'Observe users in their environment.', 'Engage: ask open-ended questions and listen actively.', 'Immerse: experience their situation.', 'Reflect and capture insights (empathy map).'] },
+      { id: 'p2-empathy-steps', q: 'What is SPICE in needs finding?', a: [
+        'A framework for deep user needs: **S**ocial (relationships), **P**hysical (functional, practical), **I**dentity (how they define themselves), **C**ommunication (information) and **E**motional (psychological) needs.',
       ] },
     ],
   },
@@ -91,37 +91,37 @@ export default [
     unit: 'III',
     items: [
       { id: 'p3-hmw', from: 'pdt-m01', q: 'What are "How Might We" (HMW) questions in design thinking?', a: [
-        'Short questions starting with **"How might we…?"** that **reframe a problem statement as an opportunity** for ideation: "how" assumes a solution exists, "might" allows any idea, and "we" makes it collaborative. Example: "How might we make the canteen wait under five minutes?"',
+        'Questions starting “**How might we…?**” that reframe the problem statement into open prompts for ideation: **how** assumes a solution exists, **might** allows any idea, **we** makes it collaborative. E.g. “How might we get students their lunch in under 10 minutes?” (Not in your slides; standard d.school practice.)',
       ] },
       { id: 'p3-persona-role', from: 'pdt-persona-role', q: 'What is the role of a persona in the design thinking process?', a: [
-        'A **persona** is a fictional but research-based profile of a typical user. It **summarises research into a relatable person**, keeps the team **focused on real user needs and goals**, helps write the problem statement (POV), **guides ideation and decisions**, and is used to evaluate whether solutions fit the user.',
+        'Personas help designers, developers and stakeholders **understand user needs, behaviours, goals and pain points**, support **informed decisions**, and show **what the user will use the product for and in what context**; they gain value through scenarios.',
       ] },
       { id: 'p3-ps', from: 'pdt-ps-what', q: "What is meant by 'problem statement' in the define phase?", a: [
-        'A **concise, human-centred statement of the problem to be solved** from the user\'s point of view, without prescribing a solution, e.g. POV format "[User] needs [need] because [insight]". It guides the ideation phase.',
+        'A problem statement identifies the **gap between the current state (problem) and the desired state (goal)**. As a **point-of-view (POV)** statement it frames the user’s need in a way that is **actionable for designers**, keeping the focus on the user.',
       ] },
       { id: 'p3-define', q: 'What is the Define phase?', a: [
-        'The second stage of design thinking: the team **synthesises the empathy findings** (affinity maps, empathy maps, personas) to **define the core user problem** as a problem statement/POV and HMW questions.',
+        'The **convergent phase** where informed decisions are made from the Empathize insights: designers **analyse and synthesise** the observations to define the core problem as a **meaningful and actionable problem statement**.',
       ] },
       { id: 'p3-pov', q: 'What is a Point of View (POV) statement? Give the format.', a: [
-        'A POV is a **meaningful, actionable problem statement** combining the user, their need and an insight: **[User] needs [need] because [insight]**. E.g. "A first-year hostel student needs a quick breakfast because the mess closes before his first class."',
+        'A problem statement that frames the user’s need in an actionable, user-focused way. Format: **[User] needs [need] because [insight]**. E.g. “College students need a faster and more efficient canteen service because they have limited lunch break time and face long waiting times.”',
       ] },
       { id: 'p3-affinity', q: 'What is affinity mapping?', a: [
-        'Organising research findings by writing each observation on a **sticky note** and **grouping related notes into clusters**, then labelling each cluster with a **theme**, to reveal patterns and user needs (KJ method).',
+        'Writing each observation on its own sticky note and **clustering related notes into themes** to reveal patterns; the slides use affinity diagrams (with empathy maps) to **form the persona hypothesis**.',
       ] },
-      { id: 'p3-empathy-map', q: 'What are the four quadrants of an empathy map?', a: [
-        { ul: ['**Says**: what the user says aloud.', '**Thinks**: what they think but may not say.', '**Does**: their actions and behaviour.', '**Feels**: their emotions.', '(Often with **Pains** and **Gains** below.)'] },
+      { id: 'p3-empathy-map', q: 'What are the four components of an empathy map?', a: [
+        '**Says** (what the user says), **Thinks** (what they think but may not say), **Does** (observed actions), **Feels** (emotions); extended with Sees, Hears, Pains and Gains.',
       ] },
       { id: 'p3-analysis-synthesis', q: 'Differentiate analysis and synthesis.', a: [
-        '**Analysis** **breaks** complex information into smaller parts to understand it. **Synthesis** **combines** pieces of information and insights into a coherent whole, identifying patterns and meaning. The Define phase relies mainly on synthesis.',
+        '**Analysis** breaks a whole into parts (“pulling apart”), giving insight into the what, why, where, how and who. **Synthesis** combines parts into a coherent whole (“putting together”), inferring new, meaningful relationships for decisions.',
       ] },
-      { id: 'p3-why-how', q: 'What is why–how laddering?', a: [
-        'A technique to adjust the scope of a problem: asking **"why?"** moves up to broader, more abstract needs; asking **"how?"** moves down to more specific, concrete solutions. It helps find the right level for the problem statement.',
+      { id: 'p3-why-how', q: 'What are the Five Whys?', a: [
+        'A technique developed by **Toyota** to refine problem statements and find **root causes** by asking “why” repeatedly. A stopped machine → overheating → lubricant not circulating → clogged pump → faulty filter → no regular maintenance; solution: a preventive maintenance schedule.',
       ] },
-      { id: 'p3-persona-types', q: 'Name the types of personas.', a: [
-        { ul: ['**Goal-directed** persona (what the user wants to achieve)', '**Role-based** persona (the user\'s role in an organisation)', '**Engaging** persona (rich, story-based)', '**Fictional** persona (based on team assumptions)'] },
+      { id: 'p3-persona-types', q: 'List the four perspectives of personas.', a: [
+        '**Goal-directed** (what users want to accomplish), **role-based** (their role in the environment), **engaging** (emotions, behaviours, motivations) and **fictional** (hypothetical, based on assumptions, used early).',
       ] },
       { id: 'p3-good-ps', q: 'List two characteristics of a good problem statement.', a: [
-        { ul: ['**Human-centred**: framed around the user and their need.', '**Broad enough** for creative freedom, but **narrow enough** to be manageable; it does not suggest a specific solution.'] },
+        { ul: ['**Focus on the user**, not on “we need to…” or product specifications.', '**Keep it broad**: no specific solutions or technical requirements.', '**Make it manageable**: don’t address too many needs in one statement.'] },
       ] },
     ],
   },
@@ -129,37 +129,37 @@ export default [
     unit: 'IV',
     items: [
       { id: 'p4-doodling', from: 'pdt-m02', q: 'What is the use of doodling in expressing creative ideas?', a: [
-        '**Doodling** (quick, simple drawings) helps **visualise ideas faster than words**, makes abstract thoughts concrete, stimulates new associations and creativity, improves focus and memory, and makes ideas easy to share and discuss with the team.',
+        'Quick, rough drawings make ideas **visible faster than words**, **spark new ideas**, need **no art skill** (stick figures are fine, as in storyboards) and grow into **storyboards and prototypes**.',
       ] },
       { id: 'p4-methods', from: 'pdt-methods', q: 'Name ideation methods other than brainstorming.', a: [
-        { ul: ['Mind mapping', 'Six Thinking Hats', 'SCAMPER', 'Brainwriting', 'Worst possible idea', 'Storyboarding, sketching and doodling', 'Bodystorming'] },
+        '**SCAMPER**, **storyboarding**, **bingo selection** with **post-it voting**, **Six Thinking Hats** and **mind mapping**.',
       ] },
       { id: 'p4-ideation', q: 'What is ideation?', a: [
-        'The third stage of design thinking in which the team **generates a large number of diverse ideas** for the defined problem, deferring judgement, and then **selects the most promising** ones to prototype.',
+        'The third component of design thinking, in which a design thinker **brings to the table as many ideas as possible**, without checking whether they are possible, feasible or viable, and builds on others’ ideas.',
       ] },
       { id: 'p4-brainstorm', q: 'What is brainstorming?', a: [
-        'A **group creativity technique** (Alex Osborn) for generating **as many ideas as possible** on a specific problem in a short time, in a non-judgemental atmosphere, building on others\' ideas; evaluation comes later.',
+        'The most common ideation method, developed by **Alex Osborn**: a **carefully orchestrated** group session of **rapid, free-flowing ideas** that build on each other (piggy-backing); aim for 30–40 ideas and evaluate them the next day.',
       ] },
-      { id: 'p4-rules', q: 'List four rules of brainstorming.', a: [
-        { ul: ['**Defer judgement** (no criticism)', '**Go for quantity**', '**Encourage wild ideas**', '**Build on the ideas of others**', '(Also: stay focused on the topic, one conversation at a time, be visual.)'] },
+      { id: 'p4-rules', q: 'List four guidelines for a good brainstorming session.', a: [
+        { ul: ['Define the problem carefully at the start.', 'Allow a short quiet period for individual thinking.', 'Piggy-back on others’ ideas; get at least 30–40 ideas.', 'Evaluate on a later day after incubation; use SCAMPER when ideas dry up.'] },
       ] },
       { id: 'p4-hats', q: 'Name the Six Thinking Hats and their roles.', a: [
-        { ul: ['**White**: facts and information', '**Red**: feelings and intuition', '**Black**: caution and risks', '**Yellow**: benefits and optimism', '**Green**: creativity and new ideas', '**Blue**: process control and summary'] },
+        '**White** (data, facts), **Yellow** (optimism, benefits), **Black** (caution, risks), **Red** (emotions, feelings), **Green** (creativity, ideas), **Blue** (control of the process, first and last hat). Edward de Bono, 1985.',
       ] },
       { id: 'p4-mindmap', q: 'What is a mind map?', a: [
-        'A **radial diagram** with the central topic in the middle and related ideas branching out in levels, using keywords, colours and images, to explore associations and organise ideas.',
+        'A **growing diagram of keywords, phrases, concepts, facts and figures** working outward in all directions from a **central theme**; it gives an overview of a large topic on one page and shows links between ideas.',
       ] },
       { id: 'p4-scamper', q: 'Expand SCAMPER.', a: [
-        '**S**ubstitute, **C**ombine, **A**dapt, **M**odify (magnify/minify), **P**ut to other uses, **E**liminate, **R**everse (rearrange): prompts for generating new ideas from an existing product.',
+        '**S**ubstitute, **C**ombine, **A**dapt, **M**odify/magnify/minify, **P**ut to other uses, **E**liminate, **R**earrange/reverse: Eberle’s brainstorming checklist, used when the flow of ideas falls off.',
       ] },
-      { id: 'p4-games', q: 'What are ideation games? Name two.', a: [
-        'Playful, structured activities that break mental blocks and encourage participation during ideation. Examples: **Worst Possible Idea**, **Crazy 8s**, SCAMPER cards, "What if…?" role play.',
+      { id: 'p4-games', q: 'What is bingo selection?', a: [
+        'A convergent technique: when enough ideas exist, participants **split ideas by form factor (physical, digital and experience prototypes)** and choose one or two for each; large teams combine it with **post-it (dot) voting**.',
       ] },
-      { id: 'p4-mind-vs-doodle', q: 'Differentiate mind maps and doodling.', a: [
-        'A **mind map** is a **structured, radial** organisation of related ideas around a central topic (good for exploring and organising). **Doodling** is **free, spontaneous sketching** to express and spark ideas visually (good for quick visual thinking).',
+      { id: 'p4-mind-vs-doodle', q: 'What are the three components of a storyboard?', a: [
+        'A **scenario** (user story with the persona), **visuals** (each step as a sketch, illustration or photo) and **captions** (actions, environment, emotional state; at most two bullet points).',
       ] },
-      { id: 'p4-diverge', q: 'Why should judgement be deferred during ideation?', a: [
-        'Criticism early **discourages people from sharing** ideas and narrows thinking. Deferring judgement keeps the session **divergent**, producing many ideas, including unusual ones that can lead to breakthrough solutions; evaluation comes later in a convergent step.',
+      { id: 'p4-diverge', q: 'Differentiate deduction, induction and abduction.', a: [
+        '**Deduction**: conclusion from the facts at hand (positive blood test → virus). **Induction**: conclusion from a pattern (fever and cough → probably flu). **Abduction**: most likely conclusion from little knowledge (cat on the roof probably climbed the tree).',
       ] },
     ],
   },
@@ -167,38 +167,37 @@ export default [
     unit: 'V',
     items: [
       { id: 'p5-iteration', from: 'pdt-m03', q: 'State the significance of the Iteration phase in the design thinking process.', a: [
-        '**Iteration** repeats the cycle of **prototype → test → learn → refine**, using user feedback to improve the solution step by step. It **reduces risk**, catches problems early and cheaply, adapts to new insights (even redefining the problem) and leads to a solution that truly fits users\' needs.',
+        'Iteration repeats operations until a result is achieved, giving **continual refinement**: “**fail frequently, fail fast**” (David Kelley). It turns failures into learning, gets requirements right, brings prototypes closer to the product, and avoids costly development rework.',
       ] },
       { id: 'p5-proto-importance', from: 'pdt-proto-importance', q: 'List two reasons why prototyping is important.', a: [
-        { ul: ['Makes ideas **tangible** so users can react to them and give real **feedback**.', 'Reveals problems **early and cheaply**, reducing the risk and cost of building the wrong product.'] },
+        { ol: ['Creating a model **develops the idea into a coherent solution**.', 'It gets **feedback through testing** early and cheaply (find design issues early, compare variations).'] },
       ] },
       { id: 'p5-prototype', q: 'What is a prototype?', a: [
-        'An **early, simple, tangible model** of a product or service (sketch, cardboard model, mock-up, role-play) built to **test ideas with users** and learn before investing in the final solution.',
+        'A model that takes the best ideas to a higher resolution: a **solution or deliverable** (paper model, storyboard, wireframe, cardboard box, app, strategy or experience) used to visualise and test the idea quickly; ideally **cheap, fast and easy**.',
       ] },
       { id: 'p5-fidelity', q: 'Differentiate low-fidelity and high-fidelity prototypes.', a: [
-        '**Low-fidelity**: quick, cheap, rough (paper sketches, cardboard, storyboards); used early to test concepts. **High-fidelity**: detailed and close to the final product (interactive digital mock-ups, working models); used later to test usability and details.',
+        '**Low fidelity** (paper prototypes, sketches, storyboards, wireframes): cheap and fast, tests core concepts and flow. **High fidelity** (coded app, polished smart object): final medium and real content, tests fine details, but costly and users may comment only on polish.',
       ] },
       { id: 'p5-dfv', q: 'Explain desirable, feasible and viable.', a: [
-        { ul: ['**Desirable**: users want it; it meets their needs.', '**Feasible**: it can be built with available technology and resources.', '**Viable**: it is financially sustainable for the business.'] },
-        'Innovation lies where all three overlap.',
+        '**Desirability**: what do people desire? **Feasibility**: is it technically possible to build? **Viability**: can the company profit from it? Teams begin with desirability, then bring in the other two lenses.',
       ] },
-      { id: 'p5-value-prop', q: 'Define value proposition.', a: [
-        'A clear statement of **what benefits a product or service delivers, which customer problems it solves and gains it creates, and why it is better than alternatives**, for a specific customer segment.',
+      { id: 'p5-value-prop', q: 'What is Guy Kawasaki’s 10/20/30 rule?', a: [
+        'A pitching rule: **no more than 10 slides**, **no more than 20 minutes**, and **no text smaller than 30-point font**, so the presentation is concise, legible and leaves time for discussion.',
       ] },
       { id: 'p5-test', q: 'Why is testing necessary in design thinking?', a: [
-        'Testing with real users **validates whether the solution meets their needs**, reveals usability problems and wrong assumptions, provides feedback for iteration, and reduces the risk of launching a product that fails.',
+        { ul: ['To **validate and iterate** quickly.', 'To **match the expectations** of end users.', 'To **evaluate feedback**.', 'To **communicate results** to end users.'] },
       ] },
-      { id: 'p5-storytelling', q: 'Why is storytelling used in design thinking?', a: [
-        'Stories **connect emotionally** with stakeholders and users, make insights and solutions **memorable and easy to understand**, show how a solution fits into users\' lives, and help gain buy-in for ideas.',
+      { id: 'p5-storytelling', q: 'How do you create a pitch?', a: [
+        'State the **essence** (context, main thrust, why it is different, call to action) in **under a minute**; keep it **clear**; put the story into a **format** (pamphlet, website, presentation); and tell stories of **varying length for different audiences**.',
       ] },
-      { id: 'p5-user-test', q: 'Name two user-testing methods.', a: [
-        { ul: ['**Think-aloud testing**: users speak their thoughts while using the prototype.', '**A/B testing**: compare two versions with different users.', '(Also: usability tasks with observation, interviews, surveys.)'] },
+      { id: 'p5-user-test', q: 'Name the user-testing methods.', a: [
+        '**Concept testing**, **A/B testing**, **usability testing**, **first-click testing** and **tree testing**.',
       ] },
       { id: 'p5-guidelines', q: 'State two guidelines for prototyping.', a: [
-        { ul: ['**Start building quickly**; keep it simple and cheap.', '**Build with the user in mind** and a clear question to test; fail fast, learn and iterate; don\'t get attached to one prototype.'] },
+        { ul: ['Keep it **cheap, fast and easy**.', '**Start at low fidelity** and raise it as assumptions are tested.'] },
       ] },
       { id: 'p5-proto-types', q: 'Name the types of prototypes.', a: [
-        { ul: ['**Paper / sketch** prototypes', '**Physical models** (cardboard, foam, 3-D printed)', '**Digital mock-ups / wireframes**', '**Storyboards** and **role-play**', '**Wizard-of-Oz** prototypes'] },
+        '**Physical**, **analytical**, **comprehensive** and **focused** prototypes; by fidelity: **low, mid and high**.',
       ] },
     ],
   },

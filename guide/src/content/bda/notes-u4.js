@@ -1,325 +1,415 @@
 // Big Data Analytics, Unit IV: Hive and Pig.
-// Follows the BDA unit slides.
+// Follows the BDA Unit-4 slides (J Shiva Sai) point by point. Material asked in older papers but not on the
+// slides is kept in `gap` callouts ("Not in your notes").
 export default {
   'bda.u4.hive-intro': {
-    oneLine: 'Hive is a data-warehouse layer on Hadoop that lets you query huge files in HDFS with an SQL-like language (HiveQL) instead of writing MapReduce code.',
+    oneLine: 'Hive is an open-source data warehouse built on Hadoop that stores, queries and analyses huge data in HDFS using HQL, an SQL-like language; it is for batch analytics, not OLTP.',
     blocks: [
-      { def: "Apache Hive", text: "A **data warehouse infrastructure built on top of Hadoop** that lets users **query and analyse large data sets in HDFS using HiveQL**, an SQL-like language; Hive compiles queries into MapReduce, Tez or Spark jobs. Developed at Facebook; best for batch analytics, not OLTP." },
-      'Built at Facebook, now Apache. You define tables over files already in HDFS; Hive converts your HiveQL query into MapReduce/Tez/Spark jobs.',
-      { h: 'Features' },
-      { ul: ['SQL-like **HiveQL**; easy for analysts.', '**Schema on read**: the schema is applied when you read, not when data is loaded.', 'Metadata kept in a **metastore**.', 'Partitions and buckets for faster queries.', 'Many file formats; user-defined functions.', 'Designed for **batch analytics (OLAP)**, not real-time transactions.'] },
-      { h: 'Hive vs traditional RDBMS' },
-      { table: { head: ['', 'Hive', 'RDBMS'], rows: [
-        ['Schema', 'Schema on read', 'Schema on write'],
-        ['Use', 'OLAP, analytics on huge data', 'OLTP, transactions'],
-        ['Data size', 'Petabytes', 'Gigabytes–terabytes'],
-        ['Latency', 'High (batch jobs)', 'Low (milliseconds)'],
-        ['Updates/deletes', 'Limited (ACID only on special tables)', 'Full support'],
-        ['Scaling', 'Horizontal (add nodes)', 'Mostly vertical'],
-        ['Storage', 'HDFS files', 'Own storage engine'],
-      ] } },
+      { def: 'Apache Hive', text: 'An **open-source data warehouse software** developed by the Apache Software Foundation. It is **built on top of Apache Hadoop** and is used to **store, query and analyse large volumes of data stored in HDFS**. Hive uses **Hive Query Language (HQL)**, which is similar to SQL, so users with SQL knowledge can easily work with big data.' },
+      { ul: [
+        'Hive is primarily designed for **batch processing and analytics**; it is **not suitable for OLTP** (Online Transactional Processing) workloads.',
+        'It **manages structured data stored in tables**, **stores schemas in a database**, and **processes data in HDFS**.',
+        'It supports **optimisation and usability functions** not easily achievable with raw MapReduce.',
+        'It can **partition data** to improve query performance and is compatible with **multiple Hadoop-compatible file formats**.',
+      ] },
+      { h: 'Features of Hive' },
+      { ol: [
+        '**SQL-like language (HQL).**',
+        '**Supports structured data.**',
+        '**Suitable for batch processing** (data warehousing).',
+        '**Supports partitioning and bucketing**: improves query performance by scanning only relevant subsets of data.',
+        '**User-Defined Functions (UDFs).**',
+        '**Multiple file format support.**',
+        '**Metadata storage**: stores schema and metadata in RDBMS systems such as **Derby** (single-user setups) or **MySQL** (multi-user setups).',
+        '**Optimisations**: predicate pushdown, column pruning, query parallelisation and compression algorithms (**DEFLATE, Snappy**).',
+      ] },
+      { h: 'Advantages and disadvantages' },
+      { compare: [
+        { title: 'Advantages', items: ['Easy for SQL users.', 'Handles very large datasets.', 'Integrates with the Hadoop ecosystem.', 'Supports data warehousing and analytics.'] },
+        { title: 'Disadvantages', items: ['Not suitable for real-time processing.', 'Slower than traditional databases for small datasets.', 'Primarily designed for batch jobs.'] },
+      ] },
+      { gap: [
+        '**Hive vs traditional RDBMS** (asked in older papers):',
+        { table: { head: ['Basis', 'Hive', 'RDBMS'], rows: [
+          ['Schema', 'Schema on read', 'Schema on write'],
+          ['Use', 'OLAP, analytics on huge data', 'OLTP, transactions'],
+          ['Data size', 'Petabytes', 'Gigabytes–terabytes'],
+          ['Latency', 'High (batch jobs)', 'Low (milliseconds)'],
+          ['Updates/deletes', 'Limited', 'Full support'],
+          ['Scaling', 'Horizontal (add nodes)', 'Mostly vertical'],
+          ['Storage', 'HDFS files', 'Own storage engine'],
+        ] } },
+      ] },
     ],
-    terms: [['Schema on read', 'Structure is applied when data is queried.'], ['OLAP', 'Online analytical processing.']],
-    exam: 'Definition + features + the Hive vs RDBMS table. Very frequently asked.',
-    revise: ['Hive = SQL on Hadoop, batch, schema on read', 'Not for OLTP'],
+    terms: [['HQL', 'Hive Query Language: SQL-like language of Hive.'], ['Metastore', 'RDBMS (Derby/MySQL) holding Hive schemas and metadata.'], ['Partitioning', 'Splitting a table so queries scan only relevant subsets.']],
+    exam: 'Definition (open-source data warehouse on Hadoop, HQL, HDFS), the 8 features, then advantages and disadvantages.',
+    revise: ['Hive = data warehouse on Hadoop; HQL; batch, not OLTP', 'Features: HQL, structured, batch, partitioning/bucketing, UDFs, file formats, metastore (Derby/MySQL), optimisations', 'Disadvantages: not real-time, slow for small data, batch only'],
   },
   'bda.u4.hive-arch': {
-    oneLine: 'A Hive query flows from a client to the driver, which compiles and optimises it using table info from the metastore, then runs it as jobs on Hadoop (YARN + HDFS).',
+    oneLine: 'A query goes from the user interface to the driver, which uses the compiler (with metadata from the metastore) and the optimizer to build a plan that the execution engine runs as MapReduce, Tez or Spark jobs over HDFS.',
     blocks: [
-      { def: "Hive architecture", text: "The components through which a HiveQL query is executed: **user interfaces** (CLI/Hive shell, Beeline, JDBC/ODBC via HiveServer2, web UI), the **driver** (compiler, optimiser, executor), the **metastore** (schemas and table metadata in an RDBMS), and the execution engine running jobs on **Hadoop (YARN + HDFS)**." },
       { img: 'bda-hive-arch' },
-      { table: { head: ['Component', 'Role'], rows: [
-        ['**Clients / UI**', 'Hive CLI, Beeline, web UI; Thrift, JDBC and ODBC clients for applications'],
-        ['**HiveServer2**', 'Server that accepts queries from remote clients (multi-user, secure)'],
-        ['**Driver**', 'Receives the query, manages the session, coordinates compile and execute'],
-        ['**Compiler**', 'Parses the query, checks it against the metastore, builds an execution plan (DAG of stages)'],
-        ['**Optimizer**', 'Rewrites the plan for efficiency (predicate pushdown, joins)'],
-        ['**Metastore**', 'Stores table schemas, partitions and HDFS locations in a relational DB (Derby/MySQL)'],
-        ['**Execution engine**', 'Runs the plan as MapReduce/Tez/Spark jobs on YARN'],
-        ['**HDFS**', 'Holds the actual table data'],
+      { h: 'Components of Hive architecture' },
+      { table: { head: ['Component', 'Role (slides)'], rows: [
+        ['**1. User Interface (UI)**', 'Users interact with Hive through the **Command Line Interface (CLI)**, **Beeline**, **JDBC** and **ODBC**'],
+        ['**2. Driver**', 'Receives HQL queries; creates execution plans; manages sessions'],
+        ['**3. Compiler**', 'Parses HQL; performs syntax checking; generates logical execution plans'],
+        ['**4. Optimizer**', 'Optimises queries; improves execution speed'],
+        ['**5. Execution Engine**', 'Executes optimised queries using **MapReduce, Tez or Spark**'],
+        ['**6. Metastore**', 'Stores metadata: database names, table names, column names, data types and partitions'],
+        ['**7. HDFS**', 'Stores the actual data files'],
       ] } },
-      { h: 'How a query is executed' },
+      { h: 'Hive interaction with Hadoop (working of Hive)' },
       { img: 'bda-hive-flow' },
-      { steps: ['**executeQuery**: UI sends the query to the driver.', '**getPlan**: driver asks the compiler for a plan.', '**getMetaData / sendMetaData**: compiler fetches table info from the metastore.', '**sendPlan**: compiler returns the plan to the driver.', '**executePlan**: driver hands it to the execution engine.', '**executeJob**: engine submits jobs to YARN; tasks read HDFS.', '**fetchResults / sendResults**: results come back to the driver and the UI.'] },
+      { steps: [
+        '**executeQuery**: the UI sends the query to the driver.',
+        '**getPlan**: the driver asks the compiler to check the query and make a plan.',
+        '**getMetaData**: the compiler requests metadata from the metastore.',
+        '**sendMetaData**: the metastore sends the metadata back to the compiler.',
+        '**sendPlan**: the compiler checks the requirement and sends the plan to the driver.',
+        '**executePlan**: the driver sends the plan to the execution engine.',
+        '**metaDataOps**: for DDL operations the execution engine updates the metastore.',
+        '**executeJob**: the execution engine runs the job as MapReduce (JobTracker/ResourceManager with tasks on DataNodes reading HDFS).',
+        '**jobDone**: the job finishes.',
+        '**sendResults**: the execution engine receives the results from the data nodes and sends them to the driver.',
+        '**fetchResults**: the driver sends the results to the Hive interface.',
+      ] },
+      { example: [
+        'Query from the slides:',
+        { code: 'SELECT dept, COUNT(*)\nFROM Student\nGROUP BY dept;' },
+        'The driver gets a plan from the compiler (which looks up table Student in the metastore), the optimizer improves it, and the execution engine runs it as a MapReduce job: map emits (dept, 1), reduce counts per dept, and results return to the UI.',
+      ] },
+      { gap: '**HiveServer2** (asked in older papers): the server that accepts queries from remote clients through Thrift/JDBC/ODBC and supports many concurrent, secure users. **Beeline** is the JDBC client for HiveServer2.' },
     ],
-    terms: [['Metastore', 'Catalog of Hive tables, partitions and their HDFS locations.'], ['HiveServer2', 'Service for remote, concurrent Hive clients.']],
-    exam: 'Draw the layered architecture (clients → services → processing → storage), describe each component, then the 7-step query flow.',
-    revise: ['Client → driver → compiler (+metastore) → optimizer → execution engine → YARN/HDFS'],
+    terms: [['Driver', 'Receives queries, manages sessions, creates plans.'], ['Compiler', 'Parses HQL and makes the logical plan.'], ['Execution engine', 'Runs the plan on MapReduce/Tez/Spark.']],
+    exam: 'Draw the architecture, describe the 7 components in the slide order, then the query steps (executeQuery → fetchResults) with the GROUP BY dept example.',
+    revise: ['UI (CLI, Beeline, JDBC, ODBC) → Driver → Compiler → Optimizer → Execution Engine; Metastore; HDFS', 'executeQuery, getPlan, getMetaData, sendMetaData, sendPlan, executePlan, executeJob, sendResults, fetchResults'],
   },
   'bda.u4.hive-types': {
-    oneLine: 'Hive has primitive types like numbers, strings, booleans and dates, plus complex types — ARRAY, MAP, STRUCT and UNIONTYPE — for nested data.',
+    oneLine: 'Hive supports primitive types (TINYINT to BIGINT, FLOAT, DOUBLE, DECIMAL, STRING, BOOLEAN, DATE, TIMESTAMP, BINARY) and complex types (ARRAY, MAP, STRUCT, UNION).',
     blocks: [
-      { def: "Hive data types", text: "The types used to define Hive table columns: **primitive** types (TINYINT, SMALLINT, INT, BIGINT, FLOAT, DOUBLE, DECIMAL, BOOLEAN, STRING, VARCHAR, CHAR, DATE, TIMESTAMP, BINARY) and **complex** types (ARRAY, MAP, STRUCT, UNIONTYPE)." },
-      { table: { head: ['Category', 'Types'], rows: [
-        ['Integers', 'TINYINT (1 byte), SMALLINT (2), INT (4), BIGINT (8)'],
-        ['Decimals', 'FLOAT, DOUBLE, DECIMAL(p, s)'],
-        ['Text', 'STRING, VARCHAR(n), CHAR(n)'],
-        ['Others', 'BOOLEAN, BINARY'],
-        ['Date/time', 'DATE, TIMESTAMP, INTERVAL'],
+      'Hive supports **primitive** and **complex** data types.',
+      { h: 'Primitive data types' },
+      { table: { head: ['Data type', 'Description'], rows: [
+        ['TINYINT', '1-byte signed integer'],
+        ['SMALLINT', '2-byte signed integer'],
+        ['INT', '4-byte signed integer'],
+        ['BIGINT', '8-byte signed integer'],
+        ['FLOAT', 'Single-precision floating point'],
+        ['DOUBLE', 'Double-precision floating point'],
+        ['DECIMAL', 'Exact decimal values'],
+        ['STRING', 'Character text'],
+        ['BOOLEAN', 'TRUE / FALSE'],
+        ['DATE', 'Date value'],
+        ['TIMESTAMP', 'Date and time'],
+        ['BINARY', 'Byte array'],
       ] } },
-      { h: 'Complex types' },
-      { table: { head: ['Type', 'Example', 'Access'], rows: [['ARRAY<T>', "array('CSE','IT')", 'subjects[0]'], ['MAP<K,V>', "map('maths', 90)", "marks['maths']"], ['STRUCT<…>', 'struct(city:string, pin:int)', 'address.city'], ['UNIONTYPE<…>', 'one of several types', '—']] } },
-      { code: `CREATE TABLE student (
-  id INT, name STRING,
-  subjects ARRAY<STRING>,
-  marks MAP<STRING, INT>,
-  address STRUCT<city:STRING, pin:INT>)
-ROW FORMAT DELIMITED FIELDS TERMINATED BY ','
-COLLECTION ITEMS TERMINATED BY '|'
-MAP KEYS TERMINATED BY ':';` },
-      {"h": "Designing an employee table with Hive data types (Class Test II, question 4b)"},
-      {"code": "CREATE TABLE employee (\n  emp_id      INT,              -- whole-number identifier\n  name        STRING,           -- variable-length text\n  salary      DECIMAL(10,2),    -- exact money value (or DOUBLE)\n  joining_dt  DATE,             -- yyyy-MM-dd\n  department  STRING            -- or VARCHAR(30)\n)\nROW FORMAT DELIMITED\nFIELDS TERMINATED BY ','\nSTORED AS TEXTFILE;\n\nLOAD DATA LOCAL INPATH 'employees.csv' INTO TABLE employee;\nSELECT department, AVG(salary) FROM employee GROUP BY department;"},
-      {"ul": ["INT suits the numeric ID; STRING/VARCHAR the name and department; DECIMAL(10,2) stores salary exactly (DOUBLE is also acceptable); DATE stores the joining date and allows date functions (YEAR(joining_dt), DATEDIFF).", "Optionally partition by department: PARTITIONED BY (department STRING), or use a complex type such as skills ARRAY<STRING>."]},
-    ],
-    terms: [['STRUCT', 'Group of named fields, like a record.'], ['MAP', 'Key–value pairs.']],
-    exam: 'Two tables (primitive and complex) and a CREATE TABLE using all three complex types.',
-    revise: ['Primitive: TINYINT…BIGINT, FLOAT, DOUBLE, DECIMAL, STRING, BOOLEAN, DATE, TIMESTAMP', 'Complex: ARRAY, MAP, STRUCT, UNIONTYPE'],
-  },
-  'bda.u4.hive-formats': {
-    oneLine: 'Hive can store tables as plain text, SequenceFiles, or column-oriented formats like RCFile, ORC and Parquet; columnar formats read only the columns a query needs.',
-    blocks: [
-      { def: "Hive file formats", text: "The storage formats of Hive tables: **TEXTFILE** (default, plain delimited text), **SEQUENCEFILE** (binary key–value), **RCFILE** (record columnar), **ORC** (optimised row columnar: compression, indexes) and **PARQUET** (columnar, cross-tool); columnar formats speed up analytical queries." },
-      { table: { head: ['Format', 'Layout', 'Good for'], rows: [
-        ['TEXTFILE', 'Plain delimited text (default)', 'Simple loading, human-readable; slow and big'],
-        ['SEQUENCEFILE', 'Binary key–value records, splittable, compressible', 'Intermediate data'],
-        ['**RCFILE**', 'Row groups stored column-wise', 'Analytical queries on few columns'],
-        ['ORC', 'Optimized RC: stripes + indexes + statistics', 'Fast Hive queries, ACID tables'],
-        ['PARQUET', 'Columnar, nested data, cross-tool', 'Spark/Hive/Impala sharing'],
-        ['AVRO', 'Row-based with embedded schema', 'Schema evolution, data exchange'],
+      { code: 'CREATE TABLE student(\n  id INT,\n  name STRING,\n  marks FLOAT\n);' },
+      { h: 'Complex data types' },
+      { table: { head: ['Type', 'Syntax', 'Example'], rows: [
+        ['**Array**', 'ARRAY<STRING>', '["Java","Python","C"]'],
+        ['**Map**', 'MAP<STRING,INT>', '{"Math":95}'],
+        ['**Struct**', 'STRUCT<name:STRING,age:INT>', '("Ravi",20)'],
+        ['**Union type**', 'UNIONTYPE<…>', 'Stores values of different data types in one field'],
       ] } },
-      { h: 'RCFile (Record Columnar File)' },
-      { steps: ['The table is split **horizontally** into **row groups** (e.g. 4 MB each).', 'Inside a row group, data is stored **column by column** (all values of column 1, then column 2…).', 'Each row group has a **sync marker**, a **metadata header** (number of rows, column lengths) and the **column data**, each column compressed separately.'] },
-      { ul: ['Fast loading (still row groups).', 'Fast queries: only needed columns are read and decompressed (**column pruning**).', 'Good compression: similar values are stored together.', 'Rows of one group stay on one HDFS block, so a full row can be rebuilt locally.'] },
-      { code: `CREATE TABLE marks_rc (id INT, subject STRING, score INT)
-STORED AS RCFILE;
-INSERT OVERWRITE TABLE marks_rc SELECT * FROM marks_text;` },
+      { code: "CREATE TABLE student_info (\n  id INT,\n  name STRING,\n  subjects ARRAY<STRING>,\n  marks MAP<STRING, INT>,\n  details STRUCT<name:STRING, age:INT>)\nROW FORMAT DELIMITED FIELDS TERMINATED BY ','\nCOLLECTION ITEMS TERMINATED BY '|'\nMAP KEYS TERMINATED BY ':';\n\n-- access: subjects[0], marks['Math'], details.age" },
+      { h: 'Designing an employee table with Hive data types (Class Test II, question 4b)' },
+      { code: "CREATE TABLE employee (\n  emp_id      INT,              -- whole-number identifier\n  name        STRING,           -- variable-length text\n  salary      DECIMAL(10,2),    -- exact money value (or DOUBLE)\n  joining_dt  DATE,             -- yyyy-MM-dd\n  department  STRING\n)\nROW FORMAT DELIMITED\nFIELDS TERMINATED BY ','\nSTORED AS TEXTFILE;\n\nSELECT department, COUNT(*) FROM employee GROUP BY department;" },
+      { ul: ['INT suits the numeric ID; STRING the name and department; DECIMAL stores the salary exactly (FLOAT/DOUBLE are also acceptable); DATE stores the joining date.', 'A complex type can be added if needed, e.g. skills ARRAY<STRING>.'] },
     ],
-    terms: [['Row group', 'Horizontal slice of an RCFile table.'], ['Columnar storage', 'Storing each column\'s values together.']],
-    exam: 'List the file formats in a table, then explain RCFile with a row-group diagram and its advantages.',
-    revise: ['TEXTFILE, SEQUENCEFILE, RCFILE, ORC, PARQUET, AVRO', 'RCFile = row groups stored column-wise'],
+    terms: [['STRUCT', 'Group of named fields, like a record.'], ['MAP', 'Key–value pairs.'], ['UNION', 'One field that can hold values of different types.']],
+    exam: 'Primitive table with sizes, complex table with the slide examples, and a CREATE TABLE using them.',
+    revise: ['TINYINT 1B, SMALLINT 2B, INT 4B, BIGINT 8B; FLOAT, DOUBLE, DECIMAL, STRING, BOOLEAN, DATE, TIMESTAMP, BINARY', 'ARRAY ["Java","Python","C"], MAP {"Math":95}, STRUCT ("Ravi",20), UNION'],
   },
   'bda.u4.hiveql': {
-    oneLine: 'HiveQL is Hive\'s SQL dialect: DDL to create databases and tables over HDFS data, LOAD to bring files in, and SELECT with GROUP BY, JOIN and aggregates to analyse them.',
+    oneLine: 'HQL is similar to SQL and is used to create databases and tables, insert data, and query it with SELECT, WHERE, GROUP BY and ORDER BY.',
     blocks: [
-      { def: "HiveQL", text: "Hive's **SQL-like query language** for DDL (CREATE/ALTER/DROP DATABASE and TABLE, partitions, buckets), DML (LOAD DATA, INSERT … SELECT) and queries (SELECT, WHERE, GROUP BY, JOIN, ORDER BY / SORT BY), which Hive converts into distributed jobs." },
-      { h: 'Database commands' },
-      { code: `CREATE DATABASE IF NOT EXISTS college;
-SHOW DATABASES;
-USE college;
-ALTER DATABASE college SET DBPROPERTIES ('owner'='cse');
-DROP DATABASE IF EXISTS college CASCADE;` },
-      { h: 'Table commands' },
-      { code: `CREATE TABLE IF NOT EXISTS marks (
-  roll INT, name STRING, subject STRING, score INT)
-ROW FORMAT DELIMITED FIELDS TERMINATED BY ','
-STORED AS TEXTFILE;
-
-LOAD DATA LOCAL INPATH '/home/cse/marks.csv' INTO TABLE marks;
-
-ALTER TABLE marks ADD COLUMNS (semester INT);
-ALTER TABLE marks RENAME TO student_marks;
-DESCRIBE student_marks;
-DROP TABLE IF EXISTS student_marks;` },
-      { h: 'Querying' },
-      { code: `-- average per subject
-SELECT subject, AVG(score) AS avg_score, MAX(score), MIN(score)
-FROM marks GROUP BY subject ORDER BY avg_score;
-
--- top 5 students by total
-SELECT roll, name, SUM(score) AS total
-FROM marks GROUP BY roll, name
-ORDER BY total DESC LIMIT 5;
-
--- students who failed any subject
-SELECT DISTINCT name FROM marks WHERE score < 40;` },
-      { h: 'Partitions and buckets' },
-      { ul: ['**Partitioning** splits a table into folders by a column (e.g. `PARTITIONED BY (year INT)`), so queries on one year read only that folder.', '**Bucketing** hashes a column into a fixed number of files (`CLUSTERED BY (roll) INTO 4 BUCKETS`) for sampling and faster joins.'] },
-      { h: 'Aggregate functions' },
-      'COUNT, SUM, AVG, MIN, MAX, plus string (CONCAT, UPPER), date (YEAR, DATEDIFF) and conditional (IF, CASE) functions.',
+      { def: 'Hive Query Language (HQL)', text: 'HQL is **similar to SQL** and is used to **create databases, tables, and query data** in Hive.' },
+      { table: { head: ['Operation', 'HQL (slides)'], rows: [
+        ['Create database', 'CREATE DATABASE college;'],
+        ['Use database', 'USE college;'],
+        ['Create table', 'CREATE TABLE employee(id INT, name STRING, salary FLOAT);'],
+        ['Insert data', "INSERT INTO employee VALUES (1,'Ravi',45000);"],
+        ['Retrieve data', 'SELECT * FROM employee;'],
+        ['Filter data', 'SELECT * FROM employee WHERE salary>30000;'],
+        ['Group data', 'SELECT department, COUNT(*) FROM employee GROUP BY department;'],
+        ['Order data', 'SELECT * FROM employee ORDER BY salary DESC;'],
+      ] } },
+      { code: "CREATE DATABASE college;\nUSE college;\n\nCREATE TABLE employee(\n  id INT,\n  name STRING,\n  salary FLOAT\n);\n\nINSERT INTO employee VALUES (1,'Ravi',45000);\n\nSELECT * FROM employee;\nSELECT * FROM employee WHERE salary > 30000;\nSELECT department, COUNT(*) FROM employee GROUP BY department;\nSELECT * FROM employee ORDER BY salary DESC;" },
+      { h: 'Aggregate queries' },
+      { code: 'SELECT department, COUNT(*), SUM(salary), AVG(salary), MIN(salary), MAX(salary)\nFROM employee\nGROUP BY department\nORDER BY department;' },
+      { gap: [
+        '**More HiveQL commands** (asked in older papers: DDL, LOAD DATA, partitions):',
+        { code: "SHOW DATABASES;\nDROP DATABASE IF EXISTS college CASCADE;\n\nCREATE TABLE IF NOT EXISTS marks (roll INT, name STRING, subject STRING, score INT)\nROW FORMAT DELIMITED FIELDS TERMINATED BY ','\nSTORED AS TEXTFILE;\n\nLOAD DATA LOCAL INPATH '/home/cse/marks.csv' INTO TABLE marks;\n\nALTER TABLE marks ADD COLUMNS (semester INT);\nALTER TABLE marks RENAME TO student_marks;\nDESCRIBE student_marks;\nDROP TABLE IF EXISTS student_marks;" },
+        { ul: ['**Partitioning**: `PARTITIONED BY (year INT)` stores each value in its own folder, so a query on one year reads only that folder.', '**Bucketing**: `CLUSTERED BY (roll) INTO 4 BUCKETS` hashes a column into a fixed number of files.', '**Managed vs external table**: dropping a managed table deletes its data; dropping an EXTERNAL table keeps the HDFS files.'] },
+      ] },
     ],
-    terms: [['Managed vs external table', 'Dropping a managed table deletes the data; dropping an EXTERNAL table keeps the HDFS files.'], ['Partition', 'Sub-directory per value of a column.']],
-    exam: 'Write runnable HiveQL: CREATE DATABASE/TABLE (with ROW FORMAT), LOAD DATA, then 2-3 SELECT queries with GROUP BY and ORDER BY. Script questions are worth 5–7 marks.',
-    revise: ['CREATE / USE / ALTER / DROP DATABASE', 'CREATE TABLE … ROW FORMAT DELIMITED … STORED AS', 'LOAD DATA [LOCAL] INPATH'],
+    terms: [['GROUP BY', 'Groups rows with the same value for aggregates.'], ['ORDER BY', 'Sorts the result.']],
+    exam: 'Write the slide sequence: CREATE DATABASE, USE, CREATE TABLE, INSERT, SELECT, WHERE, GROUP BY, ORDER BY, each with one line on what it does.',
+    revise: ['CREATE DATABASE college; USE college;', 'CREATE TABLE employee(id INT, name STRING, salary FLOAT);', 'INSERT INTO … VALUES; SELECT … WHERE / GROUP BY / ORDER BY'],
+  },
+  'bda.u4.hive-formats': {
+    oneLine: 'Hive stores tables as Text (default), Sequence, RC, ORC or Parquet files; RCFile splits rows into row splits and stores each split column-wise, and ORC shrinks data by up to 75%.',
+    blocks: [
+      'Hive supports several storage formats:',
+      { table: { head: ['Format', 'Points from the slides'], rows: [
+        ['**1. Text File**', 'Default storage format; human-readable'],
+        ['**2. Sequence File**', 'Binary format; faster than text files'],
+        ['**3. RC File** (Record Columnar)', 'Stores data column-wise; better compression; faster analytical queries'],
+        ['**4. ORC File** (Optimized Row Columnar)', 'High compression; faster query execution; optimised for Hive'],
+        ['**5. Parquet File**', 'Columnar storage format; excellent compression; used in big data analytics'],
+      ] } },
+      { code: "create table table_name (schema of the table) row format delimited fields terminated by ',' stored as TEXTFILE;\ncreate table table_name (schema of the table) row format delimited fields terminated by ',' stored as SEQUENCEFILE;" },
+      { h: 'RC File implementation' },
+      { def: 'RCFile (Record Columnar File)', text: 'A **data placement structure designed for MapReduce-based data warehouse systems**. It is a **binary file format** that offers a **high compression rate on top of the rows**, and is used when we want to perform operations on **multiple rows at a time**.' },
+      { ul: [
+        'RCFile stores table data in a **flat file of binary key/value pairs**.',
+        'It first **partitions rows horizontally into row splits**, then **vertically partitions each row split in a columnar way**.',
+        'It stores the **metadata of a row split as the key** part of a record, and **all the data of the row split as the value** part.',
+        'It **combines the advantages of row-store and column-store**: fast data loading and query processing, efficient use of storage space, and adaptability to highly dynamic workloads.',
+        '**As a row-store**, RCFile guarantees that data in the same row are located on the **same node**.',
+        '**As a column-store**, RCFile can exploit **column-wise data compression** and **skip unnecessary column reads**.',
+      ] },
+      { h: 'Creating an RCFILE table' },
+      'Hive has its own RCFile input and output formats in its default package: **org.apache.hadoop.hive.ql.io.RCFileInputFormat** and **org.apache.hadoop.hive.ql.io.RCFileOutputFormat**.',
+      { code: "create table olympic_rcfile(\n  athelete STRING, age INT, country STRING, year STRING,\n  closing STRING, sport STRING,\n  gold INT, silver INT, bronze INT, total INT)\nrow format delimited fields terminated by '\\t'\nstored as rcfile;" },
+      'We **cannot load data into an RCFILE directly**. First load data into another (text) table, then overwrite it into the new RCFILE table:',
+      { code: 'INSERT OVERWRITE TABLE olympic_rcfile\nSELECT * FROM olympic;' },
+      { h: 'ORC file format' },
+      { ul: ['ORC (**Optimized Row Columnar**) stores data in a more optimised way than the other formats.', 'ORC **reduces the size of the original data by up to 75%**, so data processing speed also increases.', 'ORC shows **better performance than Text, Sequence and RC** file formats.', 'An ORC file contains row data in groups called **stripes**, along with a **file footer**.', 'ORC improves performance when Hive is processing the data.'] },
+    ],
+    terms: [['Row split', 'Horizontal group of rows in an RCFile; stored column by column.'], ['Stripe', 'Group of rows in an ORC file.']],
+    exam: 'List the 5 formats with their points, then explain RCFile (row splits stored column-wise, key = metadata, value = data, row-store + column-store advantages) with the olympic CREATE and INSERT OVERWRITE.',
+    revise: ['Text (default), Sequence (binary), RC, ORC, Parquet', 'RCFile: horizontal row splits → columnar inside', 'Cannot load RCFILE directly: INSERT OVERWRITE … SELECT', 'ORC: up to 75% smaller, stripes + footer'],
   },
   'bda.u4.hive-udf': {
-    oneLine: 'When HiveQL\'s built-in functions aren\'t enough, you write a UDF in Java, package it as a JAR, register it, and call it like any other function.',
+    oneLine: 'A Hive UDF is a custom function that takes parameters, does a specific action and returns a value; there are UDF (one in, one out), UDAF (aggregate) and UDTF (one in, many out).',
     blocks: [
-      { def: "User-defined function (UDF) in Hive", text: "A **custom function written (usually in Java, or Python via TRANSFORM) to extend HiveQL with logic not available in the built-in functions**. Types: **UDF** (one row in → one value out), **UDAF** (many rows → one aggregate) and **UDTF** (one row → many rows). It is packaged as a JAR, added with ADD JAR and registered with CREATE TEMPORARY FUNCTION." },
-      { table: { head: ['Kind', 'Input → output', 'Example'], rows: [['**UDF**', 'One row → one value', 'UPPER(name), grade(score)'], ['**UDAF**', 'Many rows → one value (aggregate)', 'SUM, custom median'], ['**UDTF**', 'One row → many rows', 'explode(array)']] } },
-      { h: 'Steps' },
-      { steps: ['Write a Java class that extends `org.apache.hadoop.hive.ql.exec.UDF` (or `GenericUDF`) with an `evaluate()` method.', 'Compile and package it as a JAR.', 'In Hive: `ADD JAR /path/grade-udf.jar;`', '`CREATE TEMPORARY FUNCTION grade AS \'edu.cbit.GradeUDF\';`', 'Use it: `SELECT name, grade(score) FROM marks;`'] },
-      { code: `public class GradeUDF extends UDF {
-    public Text evaluate(IntWritable score) {
-        if (score == null) return null;
-        int s = score.get();
-        return new Text(s >= 90 ? "O" : s >= 75 ? "A" : s >= 60 ? "B" : s >= 40 ? "C" : "F");
-    }
-}` },
-      {"tip": "Class Test II question 2 (2 marks): give the definition, the three kinds, and the ADD JAR / CREATE TEMPORARY FUNCTION registration steps."},
-      {"code": "ADD JAR /home/user/udfs/toupper.jar;\nCREATE TEMPORARY FUNCTION to_upper AS 'com.college.hive.ToUpper';\nSELECT to_upper(name) FROM employee;"},
+      { def: 'User Defined Function (UDF)', text: 'A UDF allows users to **create custom functions to perform specialised operations**. UDFs are **routines designed to accept parameters, execute a specific action and return the resulting value**; the return value can be a **single scalar row or a complete result set**, depending on the UDF’s code and the interface it implements.' },
+      { ul: ['UDFs **enhance classical SQL functionality** by allowing custom code to be integrated, giving Hive users a versatile toolset.', 'Hive comes with a variety of **built-in UDFs**.', 'Every UDF’s **evaluate method works one row at a time**, so complex code in a UDF can cause performance issues.'] },
+      { example: ['UDF in action:', { code: 'SELECT length(string_col) FROM table_name;' }, 'The built-in **length** UDF evaluates each row of the string_col values.'] },
+      { h: 'Types of UDF' },
+      { table: { head: ['Type', 'Meaning', 'Example'], rows: [['**UDF**', 'One input → one output', 'UPPER(name), length(col)'], ['**UDAF**', 'Aggregate functions', 'SUM, AVG'], ['**UDTF**', 'One input → multiple outputs', 'explode(array)']] } },
+      { code: 'SELECT UPPER(name)\nFROM employee;' },
+      { h: 'Advantages' },
+      { ul: ['Reusable code.', 'Extends Hive functionality.', 'Supports custom business logic.'] },
+      { tip: 'Class Test II question 2 (2 marks): give the definition, the three types (UDF, UDAF, UDTF) with one example each, and how a custom one is registered.' },
+      { gap: [
+        '**Writing and registering a custom UDF** (asked in older papers):',
+        { steps: ['Write a Java class that extends `org.apache.hadoop.hive.ql.exec.UDF` with an `evaluate()` method.', 'Compile and package it as a JAR.', 'In Hive: `ADD JAR /path/toupper.jar;`', '`CREATE TEMPORARY FUNCTION to_upper AS \'com.college.hive.ToUpper\';`', 'Use it: `SELECT to_upper(name) FROM employee;`'] },
+        { code: 'public class ToUpper extends UDF {\n    public Text evaluate(Text s) {\n        if (s == null) return null;\n        return new Text(s.toString().toUpperCase());\n    }\n}' },
+      ] },
     ],
-    terms: [['UDF', 'User-defined function: one row in, one value out.'], ['UDTF', 'Table-generating function: one row in, many out.']],
-    exam: 'UDF vs UDAF vs UDTF table, the 5 steps and a short Java evaluate() example.',
-    revise: ['Extend UDF → evaluate()', 'ADD JAR → CREATE TEMPORARY FUNCTION → use'],
+    terms: [['UDF', 'One row in, one value out.'], ['UDAF', 'User-defined aggregate function.'], ['UDTF', 'Table-generating function: one row in, many out.']],
+    exam: 'Definition, one-row-at-a-time evaluate, the length() example, the three types and the advantages.',
+    revise: ['UDF: accept parameters → action → return value', 'UDF 1→1, UDAF aggregate, UDTF 1→many', 'SELECT UPPER(name) FROM employee;'],
   },
   'bda.u4.pig-intro': {
-    oneLine: 'Apache Pig is a high-level platform for processing big data with Pig Latin, a step-by-step data-flow language that Pig turns into MapReduce jobs on Hadoop.',
+    oneLine: 'Apache Pig is an open-source platform and abstraction over MapReduce that analyses large data as data flows using Pig Latin, which it converts into MapReduce jobs automatically.',
     blocks: [
-      { def: "Apache Pig", text: "A **high-level platform for analysing large data sets on Hadoop** using the data-flow scripting language **Pig Latin**; the Pig engine compiles scripts into MapReduce (or Tez/Spark) jobs. Developed at Yahoo; suited to ETL and semi-structured data." },
-      'Developed at Yahoo so programmers could write data pipelines in a few lines instead of long Java MapReduce programs (≈1/20th of the code).',
-      { h: 'Why Pig Latin is needed' },
-      { ul: ['Writing joins, grouping and filtering in raw MapReduce is long and error-prone.', 'Pig Latin is **procedural**: you describe the data flow step by step (load → filter → group → store).', 'Handles structured and semi-structured data; schema is optional.', 'Built-in optimisation and extensibility through UDFs.'] },
+      { def: 'Apache Pig', text: 'An **open-source platform and abstraction over MapReduce**, used to **analyse larger sets of data representing them as data flows**. Pig provides a high-level language, **Pig Latin**, whose operators let programmers develop their own functions for reading, writing and processing data. Pig is generally used with Hadoop, and **automatically converts Pig Latin scripts into MapReduce jobs**.' },
+      { h: 'Why Pig is needed' },
+      { ul: [
+        'Using Pig Latin, programmers can perform **MapReduce tasks easily without typing complex Java code**.',
+        'Pig uses a **multi-query approach**, reducing the length of code: an operation needing **200 lines of Java** can be done in **as few as 10 lines** of Pig. Pig **reduces development time by almost 16 times**.',
+        'Pig Latin is **SQL-like**, so it is easy to learn if you know SQL.',
+        'Pig provides many **built-in operators** for joins, filters, ordering etc., and **nested data types** (tuples, bags, maps) that are missing from MapReduce.',
+      ] },
+      { h: 'Features, applications and advantages' },
+      { table: { head: ['Features', 'Applications', 'Advantages'], rows: [
+        ['Simple scripting language', 'Web logs', 'Less coding than MapReduce'],
+        ['Automatic optimisation', 'Search tools', 'Easy to learn'],
+        ['Supports structured and semi-structured data', 'Sensitive data loads', 'Suitable for ETL (Extract, Transform, Load)'],
+        ['Extensible with UDFs', '', ''],
+      ] } },
       { h: 'Anatomy of Pig' },
       { img: 'bda-pig-anatomy' },
-      { steps: ['**Grunt shell / Pig server**: where scripts are entered.', '**Parser**: checks syntax and types, produces a logical plan (a DAG).', '**Optimizer**: applies rules like pushing filters early and merging projections.', '**Compiler**: converts the plan into a series of MapReduce jobs.', '**Execution engine**: submits the jobs to Hadoop in order; results go to HDFS.'] },
+      { steps: [
+        '**Parser**: handles the Pig script first; checks syntax, does type checking and other checks. Its output is a **DAG** (directed acyclic graph) representing the Pig Latin statements and logical operators.',
+        '**Optimizer**: the logical plan (DAG) goes to the logical optimizer, which carries out logical optimisations such as **projection and pushdown**.',
+        '**Compiler**: compiles the optimised logical plan into a **series of MapReduce jobs**.',
+        '**Execution engine**: the MapReduce jobs are **submitted to Hadoop in sorted order** and executed on Hadoop, producing the desired results.',
+      ] },
       { h: 'Pig on Hadoop' },
-      'Pig itself runs on the client machine; it needs no installation on the cluster. It launches ordinary MapReduce (or Tez/Spark) jobs on YARN that read and write HDFS.',
-      { h: 'Pig in practice / vs databases' },
-      'Used for ETL pipelines, log processing, cleaning raw data before loading into Hive, and research on large datasets. Unlike a database, Pig has no indexes, transactions or random writes; it processes whole datasets in batch and doesn\'t need data loaded into tables first.',
+      'Pig scripts are entered through the Grunt shell or Pig server, pass through parser → optimizer → compiler → execution engine, and run as **MapReduce jobs on Hadoop**, reading and writing **HDFS**.',
+      { h: 'Pig vs MapReduce' },
+      { table: { head: ['Apache Pig', 'MapReduce'], rows: [
+        ['A **data flow language**', 'A **data processing paradigm**'],
+        ['**High-level** language', '**Low-level and rigid**'],
+        ['Performing a **join is easy**', 'Join between datasets is **quite difficult**'],
+        ['Anyone with **basic SQL** knowledge can work with Pig', '**Java** exposure is a must'],
+        ['**Multi-query approach** reduces code length a great extent', 'Needs almost **20 times more lines** for the same task'],
+        ['**No need for compilation**: on execution every operator is converted internally into a MapReduce job', 'Jobs have a **long compilation** process'],
+      ] } },
     ],
-    terms: [['Pig Latin', 'Pig\'s data-flow scripting language.'], ['Grunt', 'Pig\'s interactive shell.']],
-    exam: 'Definition + need for Pig Latin + anatomy figure with the 5 stages + Pig vs databases in 3 lines.',
-    revise: ['Pig = data-flow scripts → MapReduce', 'Grunt → parser → optimizer → compiler → execution engine'],
+    terms: [['Pig Latin', 'Pig’s high-level data-flow language.'], ['DAG', 'Directed acyclic graph: the parser’s logical plan.'], ['Multi-query approach', 'Several operations in one short script.']],
+    exam: 'Definition, why Pig is needed (200 vs 10 lines, 16×), anatomy with the four components, and the Pig vs MapReduce table.',
+    revise: ['Pig = abstraction over MapReduce; Pig Latin → MapReduce jobs', '200 LoC Java ≈ 10 LoC Pig; 16× less development time', 'Parser (DAG) → Optimizer (projection, pushdown) → Compiler (MR jobs) → Execution engine'],
   },
   'bda.u4.pig-types': {
-    oneLine: 'Pig\'s data model nests four levels: an atom (single value) inside a tuple (row) inside a bag (collection of tuples), with maps for key–value data; a relation is just an outer bag.',
+    oneLine: 'Pig’s elements are the atom (single value), tuple (ordered fields), bag (unordered collection of tuples), relation (a bag of tuples) and map (key#value pairs).',
     blocks: [
-      { def: "Pig data model", text: "Pig's nested data model: an **atom** (simple value: int, long, float, double, chararray, bytearray, boolean, datetime), a **tuple** (ordered set of fields), a **bag** (collection of tuples; a relation is an outer bag) and a **map** (set of key → value pairs)." },
       { img: 'bda-pig-model' },
-      { table: { head: ['Type', 'Meaning', 'Example'], rows: [
-        ['**Atom** (scalar)', 'A single value: int, long, float, double, chararray, bytearray, boolean, datetime, biginteger, bigdecimal', "'Megha', 88"],
-        ['**Tuple**', 'Ordered set of fields (a row)', "(101, 'Megha', 88)"],
-        ['**Bag**', 'Unordered collection of tuples; duplicates allowed', "{(101,'Megha'), (103,'Preethi')}"],
-        ['**Map**', 'Set of key#value pairs; keys are chararrays', "['dept'#'CSE', 'gpa'#8.8]"],
-        ['**Relation**', 'An outer bag — what LOAD and every operator produce', 'students'],
+      { table: { head: ['Element', 'Meaning (slides)', 'Example'], rows: [
+        ['**Atom**', 'Any **single value**, irrespective of its type; stored as a string and usable as string and number. int, long, float, double, chararray and bytearray are the atomic values. A simple atomic value is also called a **field**', "'raja' or '30'"],
+        ['**Tuple**', 'A record formed by an **ordered set of fields** of any type; similar to a **row** in an RDBMS table', '(Raja, 30)'],
+        ['**Bag**', 'An **unordered set of tuples** (non-unique); each tuple can have any number of fields (flexible schema); written with **{ }**. Like a table, but tuples need not have the same number or types of fields', '{(Raja, 30), (Mohammad, 45)}'],
+        ['**Inner bag**', 'A bag that is a **field in a relation**', '{Raja, 30, {9848022338, raja@gmail.com}}'],
+        ['**Relation**', 'A **bag of tuples**; relations are **unordered** (no guarantee of processing order)', 'A = LOAD …'],
+        ['**Map**', 'A set of **key-value pairs**; the key must be a **chararray and unique**, the value can be any type; written with **[ ]**', '[name#Raja, age#30]'],
       ] } },
-      '`bytearray` is the default type when no schema is given. Fields are referred to by name or position ($0, $1…).',
-      { code: `students = LOAD 'students.csv' USING PigStorage(',')
-           AS (id:int, name:chararray, dept:chararray, marks:int);
-DESCRIBE students;
--- students: {id: int, name: chararray, dept: chararray, marks: int}` },
+      { h: 'Data types in Pig' },
+      { compare: [
+        { title: 'Simple (atomic) types', items: ['int', 'long', 'float', 'double', 'chararray (string)', 'bytearray (default when no type is given)'] },
+        { title: 'Complex types', items: ['**tuple** ( )', '**bag** { }', '**map** [ ]'] },
+      ] },
+      { code: "students = LOAD 'students.csv' USING PigStorage(',')\n           AS (id:int, name:chararray, score:int);\nDESCRIBE students;\n-- students: {id: int, name: chararray, score: int}" },
     ],
-    terms: [['Bag', 'Collection of tuples, written in { }.'], ['Tuple', 'Ordered fields, written in ( ).'], ['Map', 'Key–value pairs, written in [ ].']],
-    exam: 'Explain atom, tuple, bag, map and relation with the brackets notation and an example each.',
-    revise: ['Atom < tuple ( ) < bag { } ; map [ ]', 'Relation = outer bag'],
+    terms: [['Bag', 'Collection of tuples, written in { }.'], ['Tuple', 'Ordered fields, written in ( ).'], ['Map', 'Key#value pairs, written in [ ].']],
+    exam: 'Explain atom, tuple, bag (and inner bag), relation and map with the slide examples and bracket notation.',
+    revise: ["Atom 'raja' → tuple (Raja, 30) → bag {(Raja,30),(Mohammad,45)}", 'Relation = bag of tuples (unordered)', 'Map [name#Raja, age#30], key chararray and unique'],
   },
   'bda.u4.pig-run': {
-    oneLine: 'Pig runs in local mode (one machine, local files) or MapReduce mode (on the Hadoop cluster, HDFS files), either interactively in the Grunt shell or as a script file.',
+    oneLine: 'Install Pig 0.18.0 with PIG_HOME, start the Grunt shell in local mode (pig -x local) or MapReduce mode (pig -x mapreduce), and run programs in script, grunt or embedded mode.',
     blocks: [
-      { def: "Running Pig", text: "Pig runs in **local mode** (pig -x local, files on the local file system) or **MapReduce/Hadoop mode** (pig, data in HDFS), interactively through the **Grunt shell**, in **batch** mode with script files (pig script.pig), or **embedded** in Java/Python programs." },
-      { compare: [
-        { title: 'Local mode', items: ['`pig -x local`', 'Single JVM, local file system', 'For testing on small data'] },
-        { title: 'MapReduce (HDFS) mode', items: ['`pig` or `pig -x mapreduce`', 'Runs MapReduce jobs on the cluster, reads HDFS', 'For real, large data'] },
+      { h: 'Installation of Pig (Windows, slides)' },
+      { steps: [
+        'Download **pig-0.18.0.tar.gz** from the official Apache Pig site (downloads.apache.org/pig/latest) and extract it.',
+        'Add the path variables: **PIG_HOME = C:\\pig-0.18.0** and add **C:\\pig-0.18.0\\bin** to Path.',
+        'Correct the Pig command file: replace `set HADOOP_BIN_PATH=%HADOOP_HOME%\\bin` with `set HADOOP_BIN_PATH=%HADOOP_HOME%\\libexec`.',
       ] },
-      'Newer versions also support `-x tez` and `-x spark`.',
-      { h: 'Ways to run' },
-      { ul: ['**Interactive**: type statements in the Grunt shell.', '**Batch**: put statements in a file and run `pig script.pig`.', '**Embedded**: call Pig from Java/Python programs (PigServer).'] },
-      { h: 'Installing' },
-      'Download and unpack Pig, set `PIG_HOME` and add `$PIG_HOME/bin` to PATH, point it to Hadoop (`HADOOP_HOME`), then run `pig -version` to check.',
-      { h: 'HDFS commands from Grunt' },
-      { code: `grunt> fs -ls /user/cse
-grunt> fs -mkdir /user/cse/input
-grunt> fs -put students.csv /user/cse/input
-grunt> fs -cat /user/cse/output/part-r-00000
-grunt> fs -copyToLocal /user/cse/output ./out
-grunt> sh ls          -- run a local shell command
-grunt> exec script.pig -- run a script` },
+      { h: 'Execution modes (two ways to invoke the Grunt shell)' },
+      { compare: [
+        { title: 'Local mode', items: ['All files are installed, accessed and run on the **local machine**', '**No need for HDFS**', 'Command: `pig -x local`'] },
+        { title: 'MapReduce mode', items: ['Files are present on **HDFS**; data must be loaded there to process it', 'Command: `pig -x mapreduce`'] },
+      ] },
+      { h: 'Running Pig: script, grunt and embedded modes' },
+      'Pig programs can be run in three ways, all of which work in both local and MapReduce mode:',
+      { ul: [
+        '**Script mode**: Pig runs the commands specified in a script file.',
+        '**Grunt mode** (interactive mode): Grunt is Pig’s interactive shell; it starts when no file is specified. Scripts can also be run from grunt with **run** and **exec**.',
+        '**Embedded mode**: Pig programs are embedded in **Java, Python or Ruby** and run from there.',
+      ] },
+      { code: "-- Script mode\n$ vim scriptfile.pig\nA = LOAD 'script_file';\nDUMP A;\n$ pig -x local scriptfile.pig\n\n-- Grunt mode\n$ pig -x local\ngrunt> A = LOAD 'grunt_file';\ngrunt> DUMP A;\ngrunt> run scriptfile.pig\ngrunt> exec scriptfile.pig" },
+      { h: 'Example: students scoring above 70' },
+      'students.csv: `1,Ram,85` · `2,Sam,92` · `3,Venu,65` · `4,Cbit,78`',
+      { code: "-- Load the data from the CSV file\ndata = LOAD 'C:/pig_demo/students.csv' USING PigStorage(',') AS (id:int, name:chararray, score:int);\n-- Filter for students scoring higher than 70\nhigh_scorers = FILTER data BY score > 70;\n-- Display the results in the console\nDUMP high_scorers;" },
+      'Run it with `pig -x local pigexample.pig`, or inside grunt with `exec C:/pig_demo/pigexample.pig`. Output: (1,Ram,85) (2,Sam,92) (4,Cbit,78).',
+      { h: 'Example: word count' },
+      { code: "lines   = LOAD 'shivneri.txt' AS (line:chararray);\nwords   = FOREACH lines GENERATE FLATTEN(TOKENIZE(line)) AS word;\ngrouped = GROUP words BY word;\nw_count = FOREACH grouped GENERATE group, COUNT(words);\nDUMP w_count;" },
+      'TOKENIZE splits each line into a bag of words, FLATTEN turns the bag into one word per row, GROUP collects identical words and COUNT counts each group. Run with `pig -x local forts.pig`.',
+      { h: 'HDFS commands' },
+      { table: { head: ['Task', 'Command'], rows: [
+        ['List files', 'hdfs dfs -ls /'],
+        ['Create directory', 'hdfs dfs -mkdir /data'],
+        ['Upload file', 'hdfs dfs -put file.txt /data'],
+        ['Download file', 'hdfs dfs -get /data/file.txt'],
+        ['Delete file', 'hdfs dfs -rm /data/file.txt'],
+        ['View file', 'hdfs dfs -cat /data/file.txt'],
+      ] } },
+      { gap: 'Inside the Grunt shell the same commands are written with **fs**: `grunt> fs -ls /`, `fs -put students.csv /input`, `fs -cat /out/part-r-00000`.' },
     ],
-    terms: [['Local mode', 'Pig runs on one machine against local files.'], ['Grunt', 'Interactive Pig shell.']],
-    exam: 'Two execution modes with commands, three ways to run, and a few `fs` commands.',
-    revise: ['pig -x local vs pig -x mapreduce', 'Grunt (interactive), script (batch), embedded', 'fs -ls / -put / -cat'],
+    terms: [['Grunt', 'Pig’s interactive shell.'], ['Local mode', 'Pig on one machine against local files.'], ['TOKENIZE / FLATTEN', 'Split text into a bag of words / un-nest a bag into rows.']],
+    exam: 'Installation steps, the two execution modes with commands, the three ways to run (script, grunt, embedded) with examples, and the HDFS commands.',
+    revise: ['pig -x local vs pig -x mapreduce', 'Script, Grunt (run/exec), Embedded (Java, Python, Ruby)', 'hdfs dfs -ls, -mkdir, -put, -get, -rm, -cat'],
   },
   'bda.u4.pig-operators': {
-    oneLine: 'Pig Latin scripts are chains of relational operators — LOAD, FILTER, FOREACH…GENERATE, GROUP, JOIN, ORDER, STORE — with eval functions like COUNT, SUM, AVG and MAX doing the maths.',
+    oneLine: 'Pig’s 12 relational operators (LOAD, STORE, DUMP, FILTER, FOREACH, GROUP, COGROUP, JOIN, ORDER BY, DISTINCT, UNION, LIMIT) load, transform and store data; eval, string, math and conversion functions compute values.',
     blocks: [
-      { def: "Pig Latin operators", text: "Relational operators that build a data flow: **LOAD/STORE/DUMP** (I/O), **FILTER, FOREACH … GENERATE** (row/column), **GROUP, COGROUP, JOIN, UNION, SPLIT** (combining), **ORDER BY, DISTINCT, LIMIT** (ordering), and diagnostic operators **DESCRIBE, EXPLAIN, ILLUSTRATE**." },
-      { table: { head: ['Operator', 'Purpose'], rows: [
-        ['LOAD / STORE / DUMP', 'Read data / write to HDFS / print to screen'],
-        ['FILTER … BY', 'Keep tuples matching a condition'],
-        ['FOREACH … GENERATE', 'Transform each tuple (select/compute columns)'],
-        ['GROUP … BY', 'Group tuples by key → (group, bag)'],
-        ['COGROUP', 'Group two relations together'],
-        ['JOIN … BY', 'Inner/outer join'],
-        ['ORDER … BY', 'Sort'],
-        ['DISTINCT, LIMIT, UNION, SPLIT', 'Remove duplicates, take n, combine, split into several'],
-        ['DESCRIBE, EXPLAIN, ILLUSTRATE', 'Show schema, plans, sample run'],
+      'Relational operations are **commands in Pig Latin used to load, process, transform, analyse and store large datasets**.',
+      { table: { head: ['Operator', 'What it does', 'Example (slides)'], rows: [
+        ['**1. LOAD**', 'Loads data into Pig. A = relation name; PigStorage(\',\') = comma-separated data', "A = LOAD 'student.txt' USING PigStorage(',');"],
+        ['**2. STORE**', 'Saves processed data into a file (Input → Pig processing → STORE → Output)', "STORE B INTO 'output';"],
+        ['**3. DUMP**', 'Displays the contents of a relation on the screen', 'DUMP A;'],
+        ['**4. FILTER**', 'Selects records that satisfy a condition', 'B = FILTER A BY $2 > 75;'],
+        ['**5. FOREACH**', 'Processes each record and selects required fields', 'B = FOREACH A GENERATE $0, $1;'],
+        ['**6. GROUP**', 'Groups records having the same value', 'B = GROUP A BY $0;'],
+        ['**7. COGROUP**', 'Groups data from two or more relations on a common key', 'C = COGROUP Students BY $0, Marks BY $0;'],
+        ['**8. JOIN**', 'Combines two or more datasets using a common field', 'Result = JOIN Students BY $0, Marks BY $0;'],
+        ['**9. ORDER BY**', 'Sorts data ($2 = marks, ASC = ascending)', 'B = ORDER A BY $2 ASC;'],
+        ['**10. DISTINCT**', 'Removes duplicate records', 'B = DISTINCT A;'],
+        ['**11. UNION**', 'Combines two or more relations', 'C = UNION A, B;'],
+        ['**12. LIMIT**', 'Restricts the number of records', 'B = LIMIT A 5;'],
       ] } },
-      { h: 'Eval (built-in) functions' },
-      'AVG, COUNT, COUNT_STAR, SUM, MIN, MAX, CONCAT, SIZE, TOKENIZE, IsEmpty, DIFF, BagToString.',
-      { h: 'Script: load, filter, group (May \'26 style)' },
-      { code: `students = LOAD '/data/students.csv' USING PigStorage(',')
-           AS (id:int, name:chararray, dept:chararray, marks:int);
-passed   = FILTER students BY marks >= 40;
-by_dept  = GROUP passed BY dept;
-report   = FOREACH by_dept GENERATE group AS dept,
-             COUNT(passed) AS n, AVG(passed.marks) AS avg_marks;
-sorted   = ORDER report BY avg_marks DESC;
-STORE sorted INTO '/out/dept_report' USING PigStorage(',');` },
-      { h: 'Max temperature per year (NCDC, Jun \'24)' },
-      { code: `records  = LOAD 'input/ncdc/sample.txt'
-           AS (year:chararray, temperature:int, quality:int);
-filtered = FILTER records BY temperature != 9999 AND
-           (quality == 0 OR quality == 1 OR quality == 4 OR quality == 5 OR quality == 9);
-grouped  = GROUP filtered BY year;
-max_temp = FOREACH grouped GENERATE group, MAX(filtered.temperature);
-DUMP max_temp;` },
-      { h: 'Word count' },
-      { code: `lines  = LOAD 'shivneri.txt' AS (line:chararray);
-words  = FOREACH lines GENERATE FLATTEN(TOKENIZE(line)) AS word;
-grp    = GROUP words BY word;
-counts = FOREACH grp GENERATE group, COUNT(words);
-DUMP counts;` },
-      {"h": "Pig script: average marks of students in each department (Class Test II, question 5b)"},
-      {"code": "-- students.csv: roll,name,dept,marks\nstudents = LOAD '/user/data/students.csv' USING PigStorage(',')\n           AS (roll:int, name:chararray, dept:chararray, marks:float);\nby_dept  = GROUP students BY dept;\navg_dept = FOREACH by_dept GENERATE group AS dept, AVG(students.marks) AS avg_marks;\nsorted   = ORDER avg_dept BY avg_marks DESC;\nDUMP sorted;\nSTORE sorted INTO '/user/output/avg_marks' USING PigStorage(',');"},
-      {"ul": ["LOAD reads the file with a schema; GROUP … BY dept creates one bag of students per department; FOREACH … GENERATE applies AVG to the marks in each bag; ORDER sorts; DUMP prints and STORE writes to HDFS."]},
+      { h: 'Worked examples from the slides' },
+      { example: [
+        'student.txt: 101,Lakshmi,85 · 102,Sita,90 · 103,Ravi,65',
+        { ul: ['`FILTER A BY $2 > 75` → (101,Lakshmi,85) (102,Sita,90)', '`FOREACH A GENERATE $0, $1` → (101,Lakshmi) (102,Sita) (103,Ravi)', 'JOIN with marks.txt (101,85 · 102,90) on $0 → (101,Lakshmi,101,85) (102,Sita,102,90)'] },
+        'sales.txt: Apple,100 · Mango,50 · Apple,200 · Mango,100 → `GROUP A BY $0` gives **Apple → (Apple,100),(Apple,200)** and **Mango → (Mango,50),(Mango,100)**.',
+      ] },
+      { h: 'Eval functions' },
+      'Eval functions **perform operations on data and return computed results**: COUNT(), SUM(), AVG(), MIN(), MAX(), CONCAT(), UPPER(), LOWER(), SIZE().',
+      { table: { head: ['Function', 'Meaning', 'Usage'], rows: [['COUNT()', 'Counts the number of records', 'COUNT(A)'], ['SUM()', 'Calculates the total', 'SUM(A.$1)'], ['AVG()', 'Calculates the average', 'AVG(A.$1)'], ['MIN()', 'Finds the minimum value', 'MIN(A.$1)'], ['MAX()', 'Finds the maximum value', 'MAX(A.$1)']] } },
+      { example: ['Marks 80, 70, 90, 60:', { code: "A = LOAD 'marks.txt';\nB = GROUP A ALL;\nC = FOREACH B GENERATE COUNT(A), SUM(A.$0), AVG(A.$0), MIN(A.$0), MAX(A.$0);\nDUMP C;   -- (4, 300, 75.0, 60, 90)" }, 'Result: number of students, total, average, minimum and maximum marks.'] },
+      { h: 'String, mathematical and conversion functions' },
+      { table: { head: ['Kind', 'Functions', 'Example'], rows: [
+        ['**String**: process character/text data', 'UPPER(), LOWER(), CONCAT(), SUBSTRING(), TRIM()', 'B = FOREACH A GENERATE UPPER($1);  -- converts text to uppercase'],
+        ['**Mathematical**: numerical calculations', 'ABS(), CEIL(), FLOOR(), ROUND(), SQRT()', 'B = FOREACH A GENERATE SQRT($1);  -- square root'],
+        ['**Conversion**: convert one type to another', 'casts', 'B = FOREACH A GENERATE (int)$1;  -- converts to integer'],
+      ] } },
+      { h: 'Pig script: average marks of students in each department (Class Test II, question 5b)' },
+      { code: "-- students.csv: roll,name,dept,marks\nstudents = LOAD '/user/data/students.csv' USING PigStorage(',')\n           AS (roll:int, name:chararray, dept:chararray, marks:float);\nby_dept  = GROUP students BY dept;\navg_dept = FOREACH by_dept GENERATE group AS dept, AVG(students.marks) AS avg_marks;\nsorted   = ORDER avg_dept BY avg_marks DESC;\nDUMP sorted;\nSTORE sorted INTO '/user/output/avg_marks' USING PigStorage(',');" },
+      { ul: ['LOAD reads the file with a schema; GROUP … BY dept creates one bag of students per department; FOREACH … GENERATE applies AVG to the marks in each bag; ORDER sorts; DUMP prints and STORE writes to HDFS.'] },
+      { gap: [
+        '**Max temperature per year (NCDC data)**, asked in an older paper:',
+        { code: "records  = LOAD 'input/ncdc/sample.txt' AS (year:chararray, temperature:int, quality:int);\nfiltered = FILTER records BY temperature != 9999 AND\n           (quality == 0 OR quality == 1 OR quality == 4 OR quality == 5 OR quality == 9);\ngrouped  = GROUP filtered BY year;\nmax_temp = FOREACH grouped GENERATE group, MAX(filtered.temperature);\nDUMP max_temp;" },
+        'Diagnostic operators also asked: **DESCRIBE** (schema), **EXPLAIN** (plans), **ILLUSTRATE** (sample run); and **SPLIT** divides one relation into several.',
+      ] },
     ],
-    terms: [['FLATTEN', 'Un-nests a bag or tuple into separate rows/fields.'], ['PigStorage', 'Default load/store function for delimited text.']],
-    exam: 'Operator table, then a complete script with LOAD → FILTER → GROUP → FOREACH → STORE. Annotate each line.',
-    revise: ['LOAD, FILTER, FOREACH…GENERATE, GROUP, JOIN, ORDER, STORE/DUMP', 'COUNT, SUM, AVG, MAX, TOKENIZE'],
+    terms: [['$0, $1, $2', 'Positional field references.'], ['GROUP ALL', 'Puts every record in a single group.'], ['PigStorage', 'Load/store function for delimited text.']],
+    exam: 'List the 12 operators with a one-line meaning and the slide example each; then eval functions with the marks example. For scripts: LOAD → FILTER/GROUP → FOREACH … GENERATE → DUMP/STORE, annotated.',
+    revise: ['LOAD, STORE, DUMP, FILTER, FOREACH, GROUP, COGROUP, JOIN, ORDER BY, DISTINCT, UNION, LIMIT', 'Eval: COUNT, SUM, AVG, MIN, MAX, CONCAT, UPPER, LOWER, SIZE', 'String, math (ABS…SQRT), conversion ((int)$1)'],
   },
   'bda.u4.pig-udf': {
-    oneLine: 'Pig can be extended with your own functions (UDFs) in Java or Python, and Piggy Bank is a shared library of ready-made UDFs you can register and reuse.',
+    oneLine: 'A Pig UDF is a custom function for processing Pig cannot do with built-ins; Piggy Bank is the community collection of reusable Pig UDFs.',
     blocks: [
-      { def: "Pig UDF", text: "A **user-defined function written in Java (or Python/JavaScript) that extends Pig Latin**: eval functions, filter functions, load/store functions. Registered with REGISTER jarfile and used by its class name (or a DEFINE alias); **Piggy Bank** is a repository of shared Pig UDFs." },
-      { h: 'Writing a Java UDF' },
-      { code: `public class UPPER extends EvalFunc<String> {
-    public String exec(Tuple input) throws IOException {
-        if (input == null || input.size() == 0) return null;
-        return ((String) input.get(0)).toUpperCase();
-    }
-}` },
-      { code: `REGISTER myudfs.jar;
-students = LOAD 'students.csv' USING PigStorage(',') AS (id:int, name:chararray);
-upper    = FOREACH students GENERATE myudfs.UPPER(name);` },
-      'Types of UDFs: **eval** functions (most common), **filter** functions (return boolean, extend FilterFunc), **load/store** functions (custom formats).',
-      'Python (Jython) UDFs: decorate with `@outputSchema("name:chararray")`, then `REGISTER \'udf.py\' USING jython AS myfuncs;`.',
+      { def: 'User Defined Function (UDF) in Pig', text: 'A **custom function written to perform specialised processing** when Pig’s built-in functions are not enough.' },
+      { h: 'UDFs can be used for' },
+      { ul: ['Special calculations', 'Data cleaning', 'Text processing', 'Validation', 'Application-specific processing'] },
+      { example: 'A company needs a special function to **validate customer IDs**. If Pig does not provide it, a programmer can create a UDF.' },
       { h: 'Piggy Bank' },
-      'A community repository of Java UDFs contributed by users (string, math, date and loader functions such as CSVExcelStorage). Use it with `REGISTER piggybank.jar;` and optionally `DEFINE` a short alias: `DEFINE CSV org.apache.pig.piggybank.storage.CSVExcelStorage();`.',
+      { def: 'Piggy Bank', text: 'A **collection of reusable User Defined Functions (UDFs) contributed by the Apache Pig community**. These functions extend Pig’s capabilities beyond its built-in functions.' },
+      { compare: [
+        { title: 'Why Piggy Bank is used', items: ['Built-in functions are not sufficient', 'Additional functionality is required', 'Existing community UDFs can be reused', 'Special data processing is required'] },
+        { title: 'Uses', items: ['String processing', 'Date manipulation', 'Mathematical functions', 'XML/JSON processing'] },
+      ] },
+      { h: 'Advantages' },
+      { ul: ['Reusable functions.', 'Saves development time.', 'Extends Pig functionality.'] },
+      { gap: [
+        '**Writing and using a Java UDF** (asked in older papers):',
+        { code: 'public class UPPER extends EvalFunc<String> {\n    public String exec(Tuple input) throws IOException {\n        if (input == null || input.size() == 0) return null;\n        return ((String) input.get(0)).toUpperCase();\n    }\n}' },
+        { code: "REGISTER myudfs.jar;\nstudents = LOAD 'students.csv' USING PigStorage(',') AS (id:int, name:chararray);\nupper    = FOREACH students GENERATE myudfs.UPPER(name);\n\n-- Piggy Bank\nREGISTER piggybank.jar;\nDEFINE Upper org.apache.pig.piggybank.evaluation.string.UPPER();" },
+        'UDF kinds: **eval** functions (EvalFunc), **filter** functions (FilterFunc, return boolean), **load/store** functions (LoadFunc, StoreFunc).',
+      ] },
     ],
-    terms: [['EvalFunc', 'Base Java class for Pig eval UDFs.'], ['REGISTER', 'Adds a JAR/script so its UDFs can be used.'], ['DEFINE', 'Gives a UDF a short alias.']],
-    exam: 'Types of UDFs, a small Java EvalFunc, the REGISTER/use lines, and what Piggy Bank is.',
-    revise: ['Extend EvalFunc → exec(Tuple)', 'REGISTER jar → use', 'Piggy Bank = shared UDF library'],
+    terms: [['Piggy Bank', 'Community repository of reusable Pig UDFs.'], ['REGISTER', 'Adds a JAR so its UDFs can be used.']],
+    exam: 'Definition and uses of a Pig UDF with the customer-ID example, then Piggy Bank: definition, why, uses, advantages.',
+    revise: ['UDF: special calculations, cleaning, text, validation, app-specific', 'Piggy Bank: community UDFs; strings, dates, math, XML/JSON; reusable, saves time'],
   },
   'bda.u4.pig-vs-hive': {
-    oneLine: 'Pig and Hive both turn high-level code into Hadoop jobs: Pig is a procedural data-flow language for programmers doing ETL, Hive is declarative SQL for analysts doing reporting.',
+    oneLine: 'Pig is a data-flow scripting language (LOAD → FILTER → GROUP → JOIN → STORE) for programmers doing ETL; Hive is an SQL-like query language (SELECT → FROM → WHERE → GROUP BY) for analysts doing reporting.',
     blocks: [
-      { def: "Pig vs Hive", text: "**Pig** is a procedural **data-flow scripting** language (Pig Latin) favoured by programmers for ETL on semi-structured data; **Hive** is a declarative **SQL-like** warehouse (HiveQL) with a metastore, favoured by analysts for querying structured data and reporting." },
-      { table: { head: ['Feature', 'Pig', 'Hive'], rows: [
-        ['Language', 'Pig Latin (procedural data flow)', 'HiveQL (declarative, SQL-like)'],
-        ['Users', 'Programmers, data engineers, researchers', 'Analysts, SQL developers'],
-        ['Main use', 'ETL, data pipelines, cleaning raw data', 'Data warehousing, reporting, ad-hoc queries'],
-        ['Data', 'Structured and semi-structured', 'Mostly structured'],
-        ['Schema', 'Optional', 'Required (metastore)'],
-        ['Metadata store', 'None', 'Metastore'],
-        ['Runs on', 'Client side; launches MapReduce/Tez', 'HiveServer2 service; MapReduce/Tez/Spark'],
-        ['Partitions', 'No native concept', 'Yes'],
-        ['JDBC/ODBC', 'No', 'Yes'],
+      { h: 'Main difference' },
+      { compare: [
+        { title: 'Pig = Data flow', items: ['Pig Latin describes the processing of data through a **sequence of operations**', 'LOAD → FILTER → GROUP → JOIN → STORE'] },
+        { title: 'Hive = SQL-like query', items: ['Hive lets users **query and analyse data using SQL-like statements**', 'SELECT → FROM → WHERE → GROUP BY → RESULT'] },
+      ] },
+      { table: { head: ['Feature', 'Hive', 'Pig'], rows: [
+        ['Language', 'HQL', 'Pig Latin'],
+        ['Type', 'SQL-like', 'Scripting'],
+        ['Users', 'SQL developers and analysts', 'Programmers and data engineers'],
+        ['Processing', 'Data warehousing', 'ETL'],
+        ['Query style', 'Declarative', 'Procedural'],
+        ['Execution', 'HQL → MapReduce / Tez / Spark', 'Pig Latin → MapReduce'],
+        ['Best use', 'Reporting and analytics', 'Data processing and ETL'],
       ] } },
-      { h: 'Pig vs MapReduce' },
-      { ul: ['Pig: high-level, ~20× less code, joins are one line, no compilation step.', 'MapReduce: low-level Java, verbose, joins are hard, needs compiling and packaging.'] },
+      { gap: [
+        'Extra rows asked in older papers:',
+        { table: { head: ['Basis', 'Hive', 'Pig'], rows: [['Developed by', 'Facebook', 'Yahoo'], ['Schema', 'Required, stored in the metastore', 'Optional'], ['Data', 'Mostly structured', 'Structured and semi-structured'], ['Partitions', 'Supported', 'No concept'], ['JDBC/ODBC', 'Supported', 'Not supported']] } },
+      ] },
     ],
     terms: [['Procedural', 'You say how, step by step.'], ['Declarative', 'You say what result you want.']],
-    exam: 'A 6–8 row comparison table and one line on when to choose each.',
-    revise: ['Pig: procedural ETL for programmers', 'Hive: declarative SQL for analysts'],
+    exam: 'Draw the two flows (data flow vs SQL query), then the 7-row table.',
+    revise: ['Pig: data flow, procedural, ETL, programmers', 'Hive: SQL-like, declarative, reporting, analysts'],
   },
 }

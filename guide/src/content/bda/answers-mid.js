@@ -7,40 +7,43 @@ const MID = 'BDA class tests (PYQs/BDA MIDS.pdf)'
 export default {
   'bda-mid-analytic-arch': {
     blocks: [
-      'A **big data analytical architecture** is a set of layers that take raw data from many sources and turn it into insight:',
+      'A **typical analytical architecture** is the layered flow through which data travels from its sources to decisions:',
       { img: 'bda-analytic-arch' },
-      { table: { head: ['Layer', 'Role', 'Example tools'], rows: [
-        ['**Data sources**', 'Where data originates: structured, semi-structured and unstructured', 'RDBMS, ERP/CRM, logs, sensors/IoT, social media, files'],
-        ['**Ingestion**', 'Collects and imports data, in batch or real time', 'Sqoop, Flume, Kafka, NiFi'],
-        ['**Storage**', 'Distributed, fault-tolerant, scalable storage of raw and processed data', 'HDFS, HBase, NoSQL, data lake, cloud storage'],
-        ['**Processing**', 'Cleans, transforms, aggregates data in parallel (batch and stream)', 'MapReduce, Spark, Hive, Pig, Storm; scheduled by YARN'],
-        ['**Analysis**', 'Extracts insight: queries, statistics, data mining, machine learning', 'Hive/Spark SQL, MLlib, R/Python, BI engines'],
-        ['**Consumption / visualisation**', 'Presents results to users and applications', 'Dashboards (Tableau, Power BI), reports, alerts, APIs'],
+      { table: { head: ['Layer', 'Role', 'Examples'], rows: [
+        ['1. **Data sources**', 'Where data originates', 'Databases, sensors, social media'],
+        ['2. **Data ingestion and storage**', 'Collects the data and stores it at scale', 'Data lakes, data warehouses'],
+        ['3. **Data processing and transformation**', 'Cleans and reshapes the data', 'ETL processes'],
+        ['4. **Data analysis**', 'Finds patterns and makes predictions', 'Statistical models, machine learning'],
+        ['5. **Visualisation and reporting**', 'Presents the results', 'Visualisation and reporting tools (dashboards)'],
+        ['6. **Decision-making and action**', 'Insights are used to decide and act', 'Business decisions'],
       ] } },
-      'Cross-cutting: **resource management** (YARN), **workflow** (Oozie), **coordination** (ZooKeeper), **security, governance and metadata** across every layer.',
+      'Data flows from layer 1 to layer 6: raw data becomes insight that drives decisions and action.',
     ],
     sources: [`${N} (Unit 1)`, MID],
   },
 
   'bda-mid-chars-challenges': {
     blocks: [
-      '**Big data** is data whose volume, velocity and variety exceed what conventional tools can store and process in a reasonable time.',
+      '**Big data** refers to extremely large and complex datasets that cannot be stored, managed or processed efficiently using traditional database systems. Its defining characteristics are the **Vs of big data**:',
       { img: 'bda-vs' },
-      { table: { head: ['Characteristic', 'Meaning', 'Example'], rows: [['**Volume**', 'Enormous amount of data (TB, PB, ZB)', 'Facebook stores petabytes of photos'], ['**Velocity**', 'Speed at which data is generated and must be processed', 'Millions of card transactions per minute; IoT streams'], ['**Variety**', 'Different forms: structured, semi-structured, unstructured', 'Tables, JSON logs, images, videos, tweets'], ['**Veracity**', 'Uncertainty, noise and inconsistency; trustworthiness', 'Fake reviews, faulty sensor readings'], ['**Value**', 'Useful insight that can be extracted', 'Recommendations that raise sales']] } },
+      { table: { head: ['Characteristic', 'Meaning', 'Example'], rows: [['**Volume**', 'Massive amounts of data', 'Petabytes of social-media posts and photos'], ['**Velocity**', 'Speed of generation and processing', 'Live stock ticks, IoT sensor streams'], ['**Variety**', 'Different formats: structured, unstructured, semi-structured', 'Tables, JSON, images, videos'], ['**Veracity**', 'Accuracy and trustworthiness of data: dealing with noise and errors', 'Fake reviews, faulty sensor readings'], ['**Value**', 'Usefulness of data: having data is not enough, we must extract value', 'Insights that increase sales']] } },
+      'Volume, velocity and variety are the **3Vs**; with veracity and value they make the **5Vs**.',
       { h: 'Challenges of managing big data' },
-      { ul: ['**Storage and scalability**: data grows faster than storage; needs distributed storage (HDFS).', '**Processing speed**: traditional batch systems cannot keep up with velocity.', '**Integration of varied data** from many sources and formats.', '**Data quality**: cleaning noisy, duplicate, incomplete data.', '**Security and privacy** of sensitive data across clusters; regulatory compliance.', '**Skills shortage and cost** of infrastructure.', '**Analysis and visualisation**: extracting value quickly from huge data.'] },
+      { ul: ['**Storage** of massive datasets.', '**Security and privacy**.', '**Data integration** from multiple sources.', '**Cost of infrastructure**.', '**Real-time processing** requirements.', '**High-speed data processing**.', '**Data quality and consistency**.'] },
     ],
     sources: [`${N} (Unit 1)`, MID],
   },
 
   'bda-mid-bi': {
     blocks: [
-      '**Business intelligence (BI)** is the set of technologies and practices that collect, integrate, analyse and present business data as reports, dashboards and KPIs to support decisions.',
+      '**Business intelligence (BI)** is a set of technologies, processes and tools used to collect, analyse and present business data for informed decision-making. BI tools: **Power BI, Tableau, QlikView**.',
       { img: 'bda-bi-ds' },
-      { h: 'Importance in big data analytics' },
-      { ul: ['Turns big data into **fact-based decisions** through dashboards and KPIs.', 'Provides a **single integrated view** of data from many systems (warehouse/lake).', 'Enables **self-service** analysis for business users on top of Hive/Spark.', '**Early detection** of trends, problems and opportunities.', 'Improves **efficiency and competitiveness**: better planning, lower costs, targeted marketing.'] },
+      { h: 'Importance (objectives of BI)' },
+      { ul: ['**Improve business performance**.', '**Generate reports and dashboards**.', '**Support strategic planning**.', '**Monitor key performance indicators (KPIs)**.'] },
+      { h: 'How big data analytics impacts BI' },
+      'Big data analytics expands data sizes, handles unstructured information like social media and videos, and shifts BI from looking at past events to predicting future trends: **bigger data types, deeper predictions, real-time speed**.',
       { h: 'Applications' },
-      { table: { head: ['Domain', 'Application'], rows: [['Retail', 'Sales by store/product, inventory optimisation, market-basket insights'], ['Banking', 'Branch performance, loan default and fraud monitoring'], ['Healthcare', 'Bed occupancy, patient outcomes, cost analysis'], ['Telecom', 'Customer churn, network usage'], ['Education', 'Results and attendance analysis, admissions trends']] } },
+      { table: { head: ['Domain', 'Application'], rows: [['Retail', 'Sales and KPI dashboards, customer behaviour analysis'], ['Banking and finance', 'Branch performance reports, fraud monitoring'], ['Healthcare', 'Patient and bed-occupancy reports'], ['Education', 'Results and attendance dashboards']] } },
     ],
     sources: [`${N} (Unit 1)`, MID],
   },
@@ -49,60 +52,67 @@ export default {
     blocks: [
       { img: 'bda-etl-elt' },
       { h: 'ETL: Extract, Transform, Load' },
-      { steps: ['**Extract** data from source systems (databases, files, APIs) into a staging area.', '**Transform** it on a separate ETL server: clean, validate, deduplicate, convert types, join, aggregate, apply business rules.', '**Load** the transformed, structured data into the target data warehouse.'] },
-      'Suits structured data, smaller volumes and strict quality/compliance; tools: Informatica, Talend, SSIS.',
+      'Data is processed and transformed **before** being loaded into the destination.',
+      { steps: ['**Extract** data from the source.', '**Transform** data into the required format.', '**Load** into the data warehouse.'] },
+      '**Advantages**: clean data; better data quality; suitable for traditional databases.',
       { h: 'ELT: Extract, Load, Transform' },
-      { steps: ['**Extract** data from sources.', '**Load** the raw data immediately into the target (data lake, HDFS, cloud warehouse).', '**Transform** it inside the target when needed, using its processing power (Hive, Spark, SQL).'] },
-      'Suits big data and varied data; loading is fast, raw data is kept, and transformations can be redone (schema-on-read).',
-      { table: { head: ['Basis', 'ETL', 'ELT'], rows: [['Transformation location', 'Staging/ETL server', 'Target system'], ['Data stored', 'Processed, structured', 'Raw, any type'], ['Load speed', 'Slower', 'Faster'], ['Target', 'Data warehouse', 'Data lake / Hadoop / cloud DW'], ['Flexibility', 'Low (schema-on-write)', 'High (schema-on-read)']] } },
+      'Raw data is loaded **directly** into the target system (like a data lake) and transformed **later**.',
+      { steps: ['**Extract** data.', '**Load** into Hadoop / data lake.', '**Transform** when required.'] },
+      '**Advantages**: faster loading; suitable for big data; more scalable; flexible transformations.',
+      { table: { head: ['ETL', 'ELT'], rows: [['Transform before loading', 'Transform after loading'], ['Used in data warehouses', 'Used in Hadoop / data lakes'], ['More processing before storage', 'Processing after storage'], ['Less flexible', 'More flexible'], ['Suitable for smaller datasets', 'Suitable for big data']] } },
     ],
     sources: [`${N} (Unit 2)`, MID],
   },
 
   'bda-types': {
     blocks: [
-      { table: { head: ['Type', 'Characteristics', 'Examples'], rows: [['**Structured**', 'Fixed schema, rows and columns, easily queried with SQL', 'Student database, bank transactions, sales tables'], ['**Semi-structured**', 'No rigid schema, but tags or keys give structure (self-describing)', 'XML, JSON, CSV, e-mail, web server logs'], ['**Unstructured**', 'No predefined format; needs special processing', 'Text documents, images, audio, video, social-media posts']] } },
-      'About **80% of enterprise data is unstructured**, which is why big data tools (HDFS, NoSQL, Spark, NLP) are needed in addition to relational databases.',
+      { img: 'bda-data-types' },
+      { table: { head: ['Type', 'Definition', 'Characteristics', 'Examples'], rows: [['**Structured**', 'Organised in rows and columns with a predefined schema', 'Fixed format; easy to store and query; stored in relational databases', 'Student records, employee database, banking transactions, sales records'], ['**Semi-structured**', 'No strict table structure but contains tags or metadata', 'Flexible schema; easier to process than unstructured; stored in XML or JSON', 'XML files, JSON documents, emails, HTML files'], ['**Unstructured**', 'No predefined format or schema', 'Difficult to analyse with traditional databases; largest portion of big data; needs specialised tools', 'Images, videos, audio, social-media posts, PDF and text documents']] } },
     ],
     sources: [`${N} (Unit 1)`, MID],
   },
 
   'bda-stack-arch': {
     blocks: [
-      'Hadoop has a **master–slave architecture** with storage (HDFS), resource management (YARN) and processing (MapReduce) layers, plus ecosystem tools on top.',
+      'Hadoop has a **master–slave architecture** made of four components: **MapReduce, HDFS, YARN and Hadoop Common**.',
+      { img: 'bda-hadoop-arch' },
+      { ul: ['**Master node**: runs the **NameNode** (stores HDFS metadata, directs clients to the nearest DataNode) and the **ResourceManager** (YARN).', '**Slave nodes**: each runs a **DataNode** (stores the actual 128 MB blocks, replicated 3 times; serves read/write requests; reports to the NameNode) and a **NodeManager** that runs Map and Reduce tasks.', '**YARN**: job scheduling and resource management (CPU, memory); components ResourceManager, NodeManager, ApplicationMaster.', '**MapReduce**: Map() splits input into key-value pairs; Reduce() aggregates them by key; output is written to HDFS.', '**Hadoop Common**: Java libraries and scripts used by all components (I/O, configuration, security, RPC).'] },
+      { h: 'How Hadoop works' },
+      { steps: ['Data is loaded into HDFS, split into blocks and distributed across DataNodes.', 'MapReduce jobs are submitted to the ResourceManager.', 'The job is divided into map tasks, each on a block.', 'Map outputs are shuffled and sorted.', 'Reduce tasks aggregate results into the final output.', 'Results are stored back in HDFS.'] },
       { img: 'bda-hadoop-stack' },
-      { img: 'bda-hdfs-arch' },
-      { ul: ['**HDFS**: the **NameNode** (master) stores metadata (namespace, file-to-block mapping); **DataNodes** (slaves) store the 128 MB blocks, replicated three times, and send heartbeats and block reports; the **Secondary NameNode** checkpoints the metadata.', '**YARN**: the **ResourceManager** allocates cluster resources; a **NodeManager** on each node launches and monitors containers; an **ApplicationMaster** per job negotiates resources and tracks its tasks.', '**MapReduce**: map tasks run where the data is, shuffle/sort groups intermediate data, reduce tasks aggregate it.', '**Hadoop Common**: shared libraries and utilities.', '**Ecosystem**: Hive, Pig, HBase, Spark, Sqoop, Flume, ZooKeeper, Oozie.'] },
     ],
     sources: [`${N} (Unit 2)`, TW, MID],
   },
 
   'bda-hdfs-commands': {
     blocks: [
-      'HDFS files are managed with the **hdfs dfs** (or hadoop fs) shell:',
-      { table: { head: ['Command', 'Syntax', 'Purpose'], rows: [['mkdir', 'hdfs dfs -mkdir /user/data', 'Create a directory'], ['ls', 'hdfs dfs -ls /user/data', 'List contents'], ['put', 'hdfs dfs -put marks.csv /user/data', 'Copy from local to HDFS'], ['get', 'hdfs dfs -get /user/data/marks.csv .', 'Copy from HDFS to local'], ['cat', 'hdfs dfs -cat /user/data/marks.csv', 'Display a file'], ['cp / mv', 'hdfs dfs -cp src dst ; hdfs dfs -mv src dst', 'Copy / move inside HDFS'], ['rm', 'hdfs dfs -rm -r /user/data/old', 'Delete files or directories'], ['touchz', 'hdfs dfs -touchz /user/data/a.txt', 'Create an empty file'], ['du', 'hdfs dfs -du -h /user/data', 'Show space used'], ['setrep', 'hdfs dfs -setrep 2 /user/data/marks.csv', 'Change replication factor']] } },
+      'HDFS files are managed with **hdfs dfs** commands (file operations) and **hdfs dfsadmin** commands (administration):',
+      { table: { head: ['Operation', 'Syntax', 'Example'], rows: [['Create directory', 'hdfs dfs -mkdir <directory_name>', 'hdfs dfs -mkdir /user/data'], ['Upload file', 'hdfs dfs -put <local_file> <HDFS_path>', 'hdfs dfs -put file.txt /user/data'], ['Download file', 'hdfs dfs -get <HDFS_file> <local_path>', 'hdfs dfs -get /user/data/file.txt /home/user'], ['Copy', 'hdfs dfs -cp <source> <destination>', 'hdfs dfs -cp /user/data/file.txt /backup'], ['Move', 'hdfs dfs -mv <source> <destination>', 'hdfs dfs -mv /user/data/file.txt /archive'], ['Delete', 'hdfs dfs -rm <file>', 'hdfs dfs -rm /user/data/file.txt'], ['Rename', 'hdfs dfs -mv <old_name> <new_name>', 'hdfs dfs -mv file1.txt file2.txt'], ['View', 'hdfs dfs -cat <file>', 'hdfs dfs -cat /user/data/file.txt'], ['Block replication', 'hdfs dfs -setrep -w <factor> <file_path>', 'hdfs dfs -setrep -w 3 /user/data/file.txt'], ['Disk usage', 'hdfs dfs -du -h <path>', 'hdfs dfs -du -h /user/data'], ['Safe mode', 'hdfs dfsadmin -safemode enter|leave|get', 'hdfs dfsadmin -safemode get'], ['Cluster report', 'hdfs dfsadmin -report', 'Capacity and DataNode status'], ['Data balancing', 'hdfs balancer', 'Spread blocks evenly']] } },
     ],
     sources: [`${N} (Unit 2)`, TW, MID],
   },
 
   'bda-mr-working': {
     blocks: [
-      'MapReduce processes data in parallel in three phases: **map → shuffle and sort → reduce**.',
+      '**MapReduce** is a programming model used to process large datasets in parallel across multiple machines, in two phases: **Map** and **Reduce**.',
       { img: 'bda-mapreduce' },
-      { steps: ['**Input splits**: the HDFS input is split (≈ one split per block); a RecordReader turns each split into (key, value) records.', '**Map**: one mapper per split, run on the node holding the data; it emits intermediate (key, value) pairs, e.g. (word, 1).', '**Combiner (optional)**: aggregates map output locally to reduce network traffic.', '**Partitioner**: assigns each key to a reducer (hash(key) mod R).', '**Shuffle and sort**: map outputs are copied to reducers and merged/sorted by key, giving (key, list of values).', '**Reduce**: aggregates each key\'s values, e.g. sums counts, and writes the output to HDFS.'] },
-      'Example (word count): "Deer Bear River", "Car Car River", "Deer Car Bear" → (Bear 2), (Car 3), (Deer 2), (River 2). YARN schedules the tasks and re-executes failed ones.',
+      { steps: ['**Input**: data is stored in HDFS and divided into **input splits**; a RecordReader turns each split into key-value records (byte offset, line).', '**Map phase**: each mapper processes an input split and generates **intermediate key-value pairs**.', '**Combiner** (optional): local aggregation to reduce data transfer; **Partitioner**: hash of the key decides the reducer.', '**Shuffle and sort**: intermediate data is **grouped and sorted by key**.', '**Reduce phase**: the reducer **aggregates values for each key**; RecordWriter/OutputFormat write the final output to HDFS.'] },
+      { table: { head: ['Stage', 'Word count (slides)'], rows: [['Input', 'Hadoop is scalable / Hadoop is distributed / MapReduce is scalable'], ['Map', '(Hadoop,1) (is,1) (scalable,1) (Hadoop,1) (is,1) (distributed,1) (MapReduce,1) (is,1) (scalable,1)'], ['Shuffle and sort', 'Hadoop → [1,1]; is → [1,1,1]; scalable → [1,1]; distributed → [1]; MapReduce → [1]'], ['Reduce', 'Hadoop 2; is 3; scalable 2; distributed 1; MapReduce 1']] } },
+      'Advantages: parallel execution, automatic fault tolerance, scalable processing, efficient for very large datasets.',
     ],
-    sources: [`${N} (Unit 3)`, TW, MID],
+    sources: [`${N} (Unit 3)`, MID],
   },
 
   'bda-mid-secondary-sort': {
     blocks: [
-      'MapReduce sorts **keys** before the reduce phase, but the **values** of a key arrive in arbitrary order. **Secondary sorting** makes the values arrive sorted too, without sorting them in the reducer\'s memory.',
+      '**Secondary sorting** is used to **sort the values associated with the same key before they reach the reducer**. MapReduce sorts keys automatically, but the values of a key arrive in any order; secondary sort lets the programmer control that order.',
+      { flow: ['Composite key', 'Partitioner', 'Sort', 'Grouping', 'Reducer'] },
+      { steps: ['Make a **composite key** = (natural key, value), e.g. (Student, marks).', '**Partition** by the natural key so all its records reach one reducer.', '**Sort** by the complete composite key.', '**Group** by the natural key so one reduce call gets all values, in order.'] },
       { img: 'bda-secondary-sort' },
-      { steps: ['Make a **composite key** = (natural key, value to sort on), e.g. (year, temperature).', 'Write a **partitioner** that partitions on the natural key only, so all records of a year reach the same reducer.', 'Write a **sort comparator** that orders by natural key, then by value (temperature descending).', 'Write a **grouping comparator** on the natural key only, so one reduce() call receives all values of a year, already sorted.'] },
-      { example: 'Weather data: (1950, 0), (1950, 22), (1950, 42), (1949, 111), (1949, 78). The reducer for 1950 receives [42, 22, 0] and simply outputs the first value as the maximum temperature: (1949, 111), (1950, 42).' },
+      { example: 'Input (Student,80), (Student,65), (Student,90) → the reducer receives **Student → 65, 80, 90**. Similarly A,35; A,28; A,31 → **A → [28, 31, 35]**.' },
+      'Applications: ranking students, time-series analysis, sales reports, log processing.',
     ],
-    sources: [`${N} (Unit 3)`, TW, MID],
+    sources: [`${N} (Unit 3)`, MID],
   },
 
   'bda-mid-hive-table': {
@@ -121,23 +131,24 @@ ROW FORMAT DELIMITED
 FIELDS TERMINATED BY ','
 STORED AS TEXTFILE;
 
-LOAD DATA LOCAL INPATH '/home/user/employees.csv' INTO TABLE employee;
-SELECT department, COUNT(*), AVG(salary) FROM employee GROUP BY department;` },
+INSERT INTO employee VALUES (1,'Ravi',45000.00,'2024-07-01','CSE');
+SELECT * FROM employee WHERE salary > 30000;
+SELECT department, COUNT(*) FROM employee GROUP BY department;` },
       { table: { head: ['Column', 'Hive type', 'Why'], rows: [['emp_id', 'INT', 'Whole-number identifier (BIGINT if very large)'], ['name', 'STRING (or VARCHAR(50))', 'Variable-length text'], ['salary', 'DECIMAL(10,2) (or DOUBLE/FLOAT)', 'Exact money values with two decimals'], ['joining_dt', 'DATE (or TIMESTAMP)', 'Allows date functions: YEAR(), DATEDIFF()'], ['department', 'STRING', 'Category text; could be a partition column']] } },
-      'Variations: partition the table by department (PARTITIONED BY (department STRING)) for faster queries, or store as ORC for compression.',
+      'Hive primitive types used: INT (4-byte integer), STRING (text), DECIMAL (exact decimal), DATE (date). Variations: partition the table by department for faster queries (Hive supports partitioning), or store it as ORC for high compression.',
     ],
     sources: [`${N} (Unit 4)`, MID],
   },
 
   'bda-mid-yarn-arch': {
     blocks: [
-      '**YARN** (Yet Another Resource Negotiator) separates resource management from data processing in Hadoop 2+.',
+      '**YARN** (Yet Another Resource Negotiator) was introduced in Hadoop 2.0 to remove the JobTracker bottleneck; it manages cluster resources and schedules jobs.',
       { img: 'bda-yarn-arch' },
-      { table: { head: ['Component', 'Role'], rows: [['**ResourceManager** (master, one per cluster)', 'Arbitrates all cluster resources. **Scheduler**: allocates containers to applications (FIFO, Capacity, Fair). **ApplicationsManager**: accepts jobs, starts and restarts ApplicationMasters'], ['**NodeManager** (one per node)', 'Launches and monitors containers, reports resource usage and node health to the ResourceManager via heartbeats'], ['**ApplicationMaster** (one per application)', 'Negotiates containers from the ResourceManager, works with NodeManagers to run and monitor the tasks, handles task failures'], ['**Container**', 'A bundle of resources (memory, CPU) on a node in which a task runs']] } },
+      { table: { head: ['Component', 'Role'], rows: [['**ResourceManager**', 'Manages applications and the global assignment of CPU and memory; job scheduling. **Scheduler**: distributes resources (no tracking/monitoring). **ApplicationManager**: manages applications, starts and monitors the ApplicationMaster'], ['**NodeManager**', 'Monitors container resource usage and node health, reports to the ResourceManager, kills containers on its order'], ['**ApplicationMaster**', 'One per application: coordinates execution, manages faults, negotiates resources from the RM, works with NodeManagers, sends heartbeats'], ['**Container**', 'Set of physical resources (CPU, RAM, disk) on one node, managed by a Container Launch Context (CLC)']] } },
       { img: 'bda-yarn-flow' },
-      { steps: ['Client submits an application to the ResourceManager.', 'RM allocates a container and starts the ApplicationMaster on a NodeManager.', 'AM registers with the RM and requests containers.', 'RM grants containers; AM asks the NodeManagers to launch tasks in them.', 'Tasks report progress to the AM; on completion the AM unregisters.'] },
+      { steps: ['Client submits an application.', 'RM allocates a container to start the ApplicationMaster.', 'AM registers with the RM.', 'AM negotiates containers from the RM.', 'AM notifies NodeManagers to launch containers.', 'Application code runs in the containers.', 'Client monitors status through the RM/AM.', 'AM un-registers when processing completes.'] },
     ],
-    sources: [`${N} (Unit 3)`, TW, MID],
+    sources: [`${N} (Unit 3)`, MID],
   },
 
   'bda-mid-pig-avg': {
@@ -165,10 +176,11 @@ STORE sorted INTO '/user/output/avg_marks' USING PigStorage(',');` },
 
   'bda-mid-spark-layers': {
     blocks: [
-      { stack: ['**APIs**: Scala, Java, Python (PySpark), R', '**Libraries**: Spark SQL & DataFrames · Spark Streaming · MLlib (machine learning) · GraphX (graphs)', '**Spark Core**: RDDs, DAG scheduler, task scheduler, memory management, fault recovery, I/O', '**Cluster manager**: Standalone · Hadoop YARN · Mesos · Kubernetes', '**Storage**: HDFS · S3 · HBase · Cassandra · local files'], label: 'Spark layered architecture, top to bottom' },
+      'Apache Spark has a **master–worker** architecture built on two abstractions, **RDDs** and **DAGs**. Its layers, top to bottom:',
+      { stack: ['**APIs**: Java, Scala, Python (PySpark), R', '**Built-in libraries**: Spark SQL · MLlib · GraphX · Structured Streaming', '**Spark Core**: RDDs, DAG and DAG scheduler, driver and executors', '**Cluster manager**: Standalone · YARN · Mesos · Kubernetes', '**Storage**: HDFS · S3'], label: 'Spark layered architecture, top to bottom' },
       { img: 'bda-spark-arch' },
-      { ul: ['**Storage layer**: Spark has no storage of its own; it reads and writes HDFS, S3, HBase, Cassandra, etc.', '**Cluster manager layer**: allocates CPU and memory on worker nodes to Spark applications.', '**Spark Core**: the execution engine: RDD abstraction, lazy DAG construction, DAG and task scheduling, in-memory caching and lineage-based fault tolerance.', '**Library layer**: higher-level components built on Core for SQL, streaming, ML and graph processing.', '**API layer**: programming interfaces in several languages.'] },
-      'At run time the **driver** (SparkContext) builds the DAG and sends tasks through the cluster manager to **executors** on worker nodes, which run them and cache data in memory.',
+      { ul: ['**Storage layer**: data in HDFS or S3, from which RDDs are created.', '**Cluster manager layer**: allocates CPU and memory and decides which worker nodes the application uses.', '**Spark Core**: RDDs (immutable, distributed, fault tolerant through lineage) and the DAG of transformations, which the DAG scheduler divides into stages of parallel tasks.', '**Library layer**: Spark SQL, MLlib, GraphX and Structured Streaming, tightly integrated with the core.', '**API layer**: Java, Scala, Python and R.'] },
+      'At run time the **driver program** (with SparkContext) turns the program into stages and tasks, the **cluster manager** allocates resources, and **executors** on **worker nodes** run the tasks, cache data and report results to the driver.',
     ],
     sources: [`${N} (Unit 5)`, MID],
   },
@@ -224,8 +236,8 @@ df.groupBy("subject").avg("marks").show()` },
 
   'bda-mid-spark-trends': {
     blocks: [
-      'Spark processes large volumes of academic data (marks, attendance, courses, semesters) in memory, fast enough to explore it interactively and at scale:',
-      { steps: ['**Ingest**: read marks, attendance and student data from CSV/HDFS/databases into DataFrames (spark.read.csv, JDBC).', '**Clean and integrate**: handle missing or invalid marks, standardise subject names, join tables on roll number with Spark SQL.', '**Aggregate**: average marks and pass percentage by subject, semester, section and year (groupBy/agg, pivot).', '**Find trends**: compare averages over semesters/years to see improving or declining subjects; window functions for each student\'s change across semesters; correlation between attendance and marks (df.stat.corr).', '**Predict and segment**: MLlib linear regression to predict final marks; k-means to cluster students into high performers, average and at-risk.', '**Present and act**: save results to Hive/Parquet, visualise in dashboards, alert mentors about at-risk students.'] },
+      'A university wants to analyse the academic performance of thousands of students using **Apache Spark**, to find **overall performance trends**, identify **difficult subjects**, find **top performers** and support **better academic planning**.',
+      { steps: ['**Load** the data: `df = spark.read.csv("students.csv", header=True, inferSchema=True)`.', '**Display** it: `df.show()`.', '**Average marks by subject**: `df.groupBy("Subject").avg("Marks").show()`; the lowest average is the most difficult subject (Chemistry 55.0 vs Math 88.5 and Physics 77.5 in the slides).', '**Top performers**: `df.orderBy(df.Marks.desc()).show()` (Kiran 95, Sita 92).', '**Count students by subject**: `df.groupBy("Subject").count().show()`.', '**Students above 90**: `df.filter(df.Marks > 90).show()`.', '**Trends over time**: group by semester or year as well as subject and compare the averages to see which subjects improve or decline; flag low-attendance or failing students for support.'] },
       { code: `from pyspark.sql.functions import avg, count, sum as _sum, when, col
 trend = (df.groupBy("year", "semester", "subject")
            .agg(avg("marks").alias("avg_marks"),
@@ -233,7 +245,7 @@ trend = (df.groupBy("year", "semester", "subject")
            .orderBy("subject", "year", "semester"))
 trend.show()
 print(df.stat.corr("attendance", "marks"))` },
-      'Benefits: in-memory speed for iterative analysis, one engine for SQL, ML and streaming (live results as marks are entered), and scalability to every student across years.',
+      'Why Spark: in-memory processing is 10–100× faster than MapReduce for repeated analysis, one engine covers SQL (Spark SQL), machine learning (MLlib, e.g. predicting marks or clustering at-risk students) and streaming, and it scales to every student across years.',
     ],
     sources: [`${N} (Unit 5)`, MID],
   },

@@ -6,66 +6,65 @@ const BB = 'Stanford d.school Bootcamp Bootleg'
 export default {
   'pdt-ps-what': {
     blocks: [
-      'In the **Define phase**, the team analyses and synthesises what it learnt while empathising and states the core problem as a **problem statement** (also called a **point-of-view, POV**): a short, human-centred description of **who the user is, what they need, and why** (the insight).',
-      { formula: '[User] needs [need: a verb] because [insight].' },
-      'Example: "First-year hostel students need flexible meal options because fixed mess timings clash with their lab hours." It guides ideation without dictating a solution.',
+      'A **problem statement** identifies the **gap between the current state (the problem) and the desired state (the goal)** of a process or product. A problem statement, or **point-of-view (POV) statement**, frames the problem or need in a way that is **actionable for designers**, giving a clear description of the issue while **keeping the focus on the user**. Defining a meaningful, actionable problem statement is the main goal of the Define phase.',
+      { formula: '[User] needs [need] because [insight].' },
+      'Example (slides): “College students need a faster and more efficient canteen service because they have limited lunch break time and face long waiting times.”',
     ],
-    sources: [`${U3} slides 13–15`],
+    sources: [`${U3} slides 6, 12–15`],
   },
 
   'pdt-problem-statement': {
     blocks: [
-      'A **problem statement (POV)** is the output of the Define phase: a clear description of the user, their need and the insight behind it, which becomes the starting question for ideation.',
+      'A **problem statement (POV)** identifies the gap between the **current state** and the **desired state**, framed in a way that is **actionable for designers** while keeping the focus on the user. It is the output of the Define phase and the starting point for ideation.',
       { formula: '[User] needs [need] because [insight].' },
-      { h: 'An ideal problem definition is…' },
+      { h: 'An ideal problem definition (slides)' },
+      'A good problem statement is **human-centred and user-focused**: based on the Empathize insights, it focuses on users and their needs, **not on product specifications or business outcomes**.',
       { ul: [
-        '**Human-centred**: framed around a specific user group and their need, not around the company\'s or technology\'s needs.',
-        '**Grounded in research**: based on insights from empathy work (interviews, observation), not assumptions.',
-        '**Need, not solution**: states a need as a verb ("get help quickly"), not a feature ("an app with a panic button"), so many solutions remain possible.',
-        '**Broad enough for creative freedom, narrow enough to be manageable**.',
-        '**Insightful**: explains *why* the need exists (the surprising tension).',
-        '**Actionable and inspiring**: the team can turn it into "How might we…?" questions.',
-        '**Short and clear**: one or two sentences everyone agrees on.',
+        '**Focus on the user**: the user and their needs are front and centre; avoid “we need to…” or “the product should…”; write “Young working professionals need…”.',
+        '**Keep it broad**: leave room for innovation and creative freedom; no references to specific solutions or technical requirements.',
+        '**Make it manageable**: give direction; do not address too many needs in one statement; prioritise.',
       ] },
       { img: 'pdt-s14' },
-      { h: 'Three conditions for robust problem framing' },
-      { ul: ['**Impact**: the problem is worth solving; solving it makes a real difference.', '**Constraint**: realistic limits (time, budget, technology) are acknowledged.', '**Equifinality**: it allows many different solutions to reach the goal.'] },
       { h: 'How do you know the problem is defined properly?' },
-      { ul: ['It names a **real user** identified in research, and the users recognise themselves in it.', 'It states a **need**, not a solution; you can think of at least 3–4 very different ways to meet it.', 'The **insight** explains the "why" and is backed by evidence.', 'It passes **impact, constraint and equifinality**.', 'The whole team agrees on it and it leads easily to **How-Might-We** questions.', 'Why-How laddering moves neither too abstract nor too concrete.'] },
-      'Example: "Day-scholar engineering students need to use their 2-hour commute productively because they have no quiet time at home to revise." → HMW make commute time useful for revision?',
+      { ul: ['It names a **real user** from the Empathize research.', 'It states a **need**, not a solution; you can think of several very different ways to meet it.', 'It explains the **why** (the insight), found by asking “why” repeatedly as in **Toyota’s Five Whys**.', 'It is **actionable** and keeps the team oriented to the same solution.'] },
+      { gap: [
+        '**Three conditions for robust problem framing**: **impact** (worth solving), **constraint** (realistic limits acknowledged) and **equifinality** (many solutions possible). A properly defined problem also leads easily to **How-Might-We** questions and sits at the right level of **Why-How laddering**.',
+      ] },
+      'Example: “Day-scholar engineering students need to use their 2-hour commute productively because they have no quiet time at home to revise.”',
     ],
-    sources: [`${U3} slides 13–15`, BB],
+    sources: [`${U3} slides 6–9, 13–15`, BB],
   },
 
   'pdt-ps-guides': {
     blocks: [
-      'The problem statement is the **bridge between Define and Ideate**. A well-defined one guides ideation in several ways:',
+      'From the slides: a **precise definition of the problem statement guides the team and the team’s work and kick-starts the ideation process in the right direction**; it **invites clarity and focus** into the design space and keeps everyone **oriented to the same solution**. Without it, the team works “like a blind man stumbling in the dark”.',
       { ol: [
         '**Gives focus**: the team generates ideas for one clearly stated user need instead of drifting into unrelated features.',
-        '**Becomes How-Might-We questions**: the POV is reframed into several HMW questions ("How might we make calling for help effortless for elderly people?") that are the prompts for brainstorming.',
-        '**Keeps the user at the centre**: ideas are judged by how well they meet the user\'s need and insight.',
-        '**Leaves room for creativity**: because it states a need, not a solution, it allows divergent thinking and many alternatives (equifinality).',
-        '**Sets boundaries and constraints**: tells the team what is out of scope, saving time.',
-        '**Provides selection criteria**: during convergence (dot voting, bingo selection), the best ideas are those that best address the stated need and insight.',
-        '**Aligns the team and stakeholders** on what success means, reducing conflict.',
-        '**Can be revisited**: if ideas keep failing, the team checks whether the problem statement itself needs reframing.',
+        '**Keeps the user at the centre**: ideas are judged by how well they meet the user’s need and insight.',
+        '**Leaves room for creativity**: because it is **broad** and names no solution, it allows divergent thinking and many alternatives.',
+        '**Sets boundaries**: because it is **manageable**, it tells the team what is out of scope.',
+        '**Provides selection criteria**: during convergence (bingo selection, post-it voting), the best ideas are those that best address the stated need.',
+        '**Can be revisited**: if ideas keep failing, the team checks whether the problem statement needs reframing.',
       ] },
+      { gap: 'The POV is usually reframed into **How-Might-We** questions (“How might we make calling for help effortless for elderly people?”) that become the prompts for brainstorming.' },
       { h: 'Example' },
-      'Poor statement: "Design an app for the canteen." → ideas are limited to apps. Good statement: "Students need to get lunch within their 20-minute break because long queues make them late for labs." → HMW reduce waiting time? → ideas: pre-ordering, more counters, grab-and-go packs, staggered breaks, snack vending machines.',
+      'Poor statement: “Design an app for the canteen.” → ideas are limited to apps. Good statement (slides): “College students need a faster and more efficient canteen service because they have limited lunch break time and face long waiting times.” → ideas: pre-ordering, more counters, grab-and-go packs, staggered breaks, snack vending machines.',
     ],
-    sources: [`${U3} slides 13–15`, 'DT Unit-3 Ideate(New).pdf (ideation methods)'],
+    sources: [`${U3} slides 6, 13–15`, 'DT Unit-3 Ideate(New).pdf (ideation methods)'],
   },
 
   'pdt-why-how': {
     blocks: [
-      '**Why-How laddering** is a Define-phase tool for finding the **right level** at which to frame a problem. Starting from a user need, you move **up** the ladder by asking "**Why?**" and **down** the ladder by asking "**How?**".',
-      { ul: ['Asking **"Why?"** leads to more **abstract, meaningful** needs (the deeper motivation).', 'Asking **"How?"** leads to more **concrete, actionable** needs or possible solutions.'] },
-      { code: '            WHY?  ^   "Feel safe and independent at home"\n                  |   "Stay healthy and avoid emergencies"\n  Starting need:  -   "Elderly person needs to take medicines on time"\n                  |   "Remember which pill to take when"\n            HOW?  v   "Get a reminder at the right time"' },
-      { h: 'Purpose' },
-      { ol: ['**Find the right scope** for the problem statement: not so abstract that it cannot be acted on, not so narrow that it already implies one solution.', '**Uncover deeper motivations** and meaningful needs behind what users say.', '**Generate How-Might-We questions** at different levels.', '**Connect needs to possible solutions** and see alternatives.', '**Synthesise** research findings into a clear POV.'] },
-      'Usually the best problem statement sits in the **middle** of the ladder.',
+      'Your slides refine a problem by **asking “why” questions** (Toyota’s Five Whys). Why-How laddering extends the same idea in both directions.',
+      { gap: [
+        '**Why-How laddering** is a Define-phase tool for finding the **right level** at which to frame a problem. Starting from a user need, move **up** by asking “**Why?**” and **down** by asking “**How?**”.',
+        { ul: ['Asking **“Why?”** leads to more **abstract, meaningful** needs (the deeper motivation).', 'Asking **“How?”** leads to more **concrete, actionable** needs or possible solutions.'] },
+        { code: '            WHY?  ^   "Feel safe and independent at home"\n                  |   "Stay healthy and avoid emergencies"\n  Starting need:  -   "Elderly person needs to take medicines on time"\n                  |   "Remember which pill to take when"\n            HOW?  v   "Get a reminder at the right time"' },
+        { ol: ['**Find the right scope** for the problem statement (broad but manageable).', '**Uncover deeper motivations** behind what users say.', '**Generate How-Might-We questions** at different levels.', '**Connect needs to possible solutions.**'] },
+        'Usually the best problem statement sits in the **middle** of the ladder.',
+      ] },
     ],
-    sources: [BB, `${U3} (define tools)`],
+    sources: [BB, `${U3} slides 7–9 (why questions)`],
   },
 
   'pdt-pov': {
@@ -86,7 +85,7 @@ export default {
     blocks: [
       'Example product/service: **the college canteen**.',
       { h: 'Purpose of the Define phase' },
-      'To **analyse and synthesise** the observations from the Empathise phase and state the **core problem** as a human-centred problem statement that will guide ideation.',
+      'Define is the **convergent phase**: the team **analyses and synthesises** the observations from the Empathize phase to define the **core problem** as a **meaningful and actionable problem statement** that keeps everyone oriented and kick-starts ideation.',
       { h: 'Steps' },
       { steps: [
         '**Gather and share findings**: the team pins up interview notes, photos and observations ("queue of 60 students at 1 pm", "students skip lunch before labs", "staff overloaded").',
@@ -95,8 +94,8 @@ export default {
         '**Create personas** representing user groups: "Ravi, 19, day-scholar with back-to-back labs", "Priya, hosteller who eats all meals there".',
         '**Find insights**: look for patterns, contradictions and surprises (students value time more than price).',
         '**Frame the problem statement (POV)**: "Day-scholar students need to get a filling lunch within their 20-minute break because long queues make them late for labs."',
-        '**Check and refine** using Why-How laddering and the impact, constraint, equifinality test; validate it with a few users.',
-        '**Write How-Might-We questions** to hand over to ideation: HMW cut waiting time? HMW let students eat on the move?',
+        '**Check and refine** by asking “why” (Five Whys) and checking that it focuses on the user, is broad and is manageable; validate it with a few users.',
+        '**Hand over to ideation**, e.g. as How-Might-We questions: HMW cut waiting time? HMW let students eat on the move?',
       ] },
       { h: 'Tools that help' },
       { table: { head: ['Tool', 'Use'], rows: [['Affinity diagram', 'Cluster many observations into themes'], ['Empathy map', 'Summarise what one user says, thinks, does, feels'], ['Personas', 'Represent user groups to design for'], ['Journey map', 'Show the user\'s steps and pain points over time'], ['POV statement (user + need + insight)', 'State the problem'], ['Why-How laddering', 'Find the right level of abstraction'], ['How-Might-We questions', 'Turn the problem into ideation prompts'], ['5 Whys / root-cause analysis', 'Find the underlying cause']] } },
@@ -107,28 +106,29 @@ export default {
 
   'pdt-persona-role': {
     blocks: [
-      'A **user persona** is a fictional but **research-based** character representing a group of users with similar goals, needs and behaviour. Its role:',
-      { ul: ['Keeps the design **user-centred**: the team asks "would Ravi use this?"', 'Gives the whole team a **shared, memorable picture** of the users.', 'Helps **define the problem** and **prioritise features**.', 'Guides **ideation and testing** with realistic scenarios.'] },
+      'A **persona** is a description of a **fictitious user** described so that the reader believes the person could be real, built from research data. Its role (slides):',
+      { ul: ['Helps designers, developers and stakeholders **understand user needs, behaviours, goals and pain points**.', 'A powerful tool for **informed decisions** about the product or marketing plan.', 'Shows **what the user will use the product for** and **in what future situation or context**.', 'Uses users’ **everyday experiences and needs** as the starting point for the solution; becomes valuable through **scenarios**.'] },
     ],
-    sources: [`${U3} slides 16–20`],
+    sources: [`${U3} slides 17–20, 37`],
   },
 
   'pdt-personas': {
     blocks: [
-      'A **persona** is a fictional character, built from research, that represents a group of real users. Personas help designers keep users in mind throughout the project.',
-      { h: 'Types of personas (four perspectives)' },
-      { table: { head: ['Type', 'Based on', 'Strength', 'Weakness'], rows: [
-        ['**Goal-directed persona**', 'What the typical user **wants to do** with the product and why (goals, workflow)', 'Focuses design on tasks and objectives', 'Can ignore emotions and context'],
-        ['**Role-based persona**', 'The user\'s **role** in an organisation, from qualitative and quantitative data', 'Good for large organisations and business systems; data-driven', 'Can become impersonal'],
-        ['**Engaging persona**', 'Rich, **story-like** characters combining goals and roles with emotions, background and psychology', 'Creates real empathy; designers engage with them as people', 'Needs much research; risk of stereotypes'],
-        ['**Fictional persona**', 'The design team\'s **assumptions and experience**, not new research', 'Quick; useful early on', 'May be wrong: should be used only as a starting sketch'],
+      'A **persona** is a description of a fictitious user, built from **well-understood, highly specified data about real people**, described so that the reader believes the person could be real. The word comes from Greek for **mask**: we assume the mask of the users to understand their needs.',
+      { h: 'Four perspectives on personas (slides)' },
+      { table: { head: ['Type', 'Focus', 'Example', 'Design implication'], rows: [
+        ['**Goal-directed**', 'What users **want to accomplish**', 'A college student using a ride-sharing app to reach campus affordably and on time', 'Quick booking, fare estimates, reliable navigation'],
+        ['**Role-based**', 'The user’s **role in their environment**', 'A teacher using an educational app to simplify grading', 'Grading tools, progress tracking, reports'],
+        ['**Engaging**', 'User **emotions, behaviours and motivations**', 'A fitness enthusiast using a workout app for motivation', 'Progress tracking, gamification, social sharing'],
+        ['**Fictional**', '**Hypothetical** profiles based on assumptions, early stages', 'A tech-savvy teenager for a Gen Z app', 'Adjusted later with real data (e.g. Alexa)'],
       ] } },
       { img: 'pdt-s16' },
-      { h: 'Steps to create personas (Lene Nielsen\'s 10 steps)' },
+      { h: 'Steps to create personas (10 steps)' },
       { img: 'pdt-persona-steps' },
-      { ol: ['**Collect data** about users (interviews, observation, surveys).', '**Form a hypothesis** about the different user groups (affinity diagrams, empathy maps).', '**Everyone accepts** the hypothesis.', '**Establish the number** of personas (usually 3–5).', '**Describe the personas**: name, photo, age, background, goals, frustrations, quotes.', '**Prepare situations or scenarios** in which each persona uses the product.', '**Obtain acceptance** from the organisation.', '**Disseminate knowledge**: share personas with everyone working on the project.', '**Create scenarios** for each persona to guide design.', '**Make ongoing adjustments** as new information arrives.'] },
+      { ol: ['**Collect data**: high-quality research of actual users (the Empathize phase).', '**Form a hypothesis** about how users differ (affinity diagrams, empathy maps).', '**Everyone accepts the hypothesis**: confront participants with it and compare with existing knowledge.', '**Establish a number** of personas; always one **primary** persona.', '**Describe the personas**: education, lifestyle, interests, values, goals, needs, limitations, attitudes, behaviour; fictional details; a name; 1–2 pages each.', '**Prepare situations or scenarios** that trigger use of the product.', '**Obtain acceptance from the organisation**: involve team members.', '**Disseminate knowledge** to all, including new employees and partners.', '**Everyone prepares scenarios**: personas have no value until they are part of a scenario.', '**Make ongoing adjustments**: revise, add or remove personas.'] },
+      { example: 'Fitness app (slides): **Adarsh**, 45, IT manager, busy, wants quick workouts and reminders; **Sneha**, 22, student training for a marathon, wants detailed tracking, leaderboards and a student plan. The two personas lead to different features.' },
     ],
-    sources: [`${U3} slides 16–37`],
+    sources: [`${U3} slides 17–37`],
   },
 
   'pdt-empathy-map': {
@@ -150,17 +150,16 @@ export default {
 
   'pdt-pred-affinity': {
     blocks: [
-      'An **affinity diagram** (KJ method) organises a large number of ideas, observations or facts into **groups based on their natural relationships**, so patterns and themes emerge. In the Define phase it is used to make sense of research data.',
+      'An **affinity diagram** organises a large number of observations into **groups based on their natural relationships**, so patterns and themes emerge. In your notes it helps **form the persona hypothesis** (step 2), and Unit II needs finding uses the same idea: **one data per post-it**, then **cluster common patterns** into usable data clusters.',
       { img: 'affinity' },
       { h: 'How to build one' },
-      { steps: ['Write **each observation or idea on its own sticky note** (one point per note).', 'Put all the notes on a wall or board in random order.', '**Silently group** notes that seem related; anyone can move any note.', 'Discuss and refine the groups; split large groups, merge similar ones.', 'Give each group a **header** (theme) that summarises it.', 'Arrange related groups near each other and draw links; identify the most important themes.', 'Turn themes into **insights and needs** for the problem statement.'] },
+      { steps: ['Write **each observation on its own sticky note** (one data per post-it).', 'Share them and put them on a wall.', '**Cluster** notes with common patterns or consistent issues.', 'Discuss each cluster in depth; keep asking **why** to uncover insights.', 'Give each group a **header** (theme).', 'Turn themes into **insights and needs** for the persona and problem statement.'] },
       { h: 'Example: library usage survey' },
-      { table: { head: ['Theme (header)', 'Notes'], rows: [['Space', '"No free seats at 4 pm", "Too noisy near the door"'], ['Timings', '"Closes before evening classes end", "Closed on Sundays"'], ['Resources', '"Only 2 copies of the OS textbook", "Old editions"'], ['Digital access', '"Cannot find e-books", "Slow Wi-Fi"']] } },
+      { table: { head: ['Theme (header)', 'Notes'], rows: [['Space', '“No free seats at 4 pm”, “Too noisy near the door”'], ['Timings', '“Closes before evening classes end”, “Closed on Sundays”'], ['Resources', '“Only 2 copies of the OS textbook”, “Old editions”'], ['Digital access', '“Cannot find e-books”, “Slow Wi-Fi”']] } },
       'Insight: students need quiet study space and resources in the evening, when the library is closed or full.',
-      { h: 'Benefits' },
-      'Handles large, messy qualitative data; encourages team participation; reveals hidden patterns; builds consensus.',
+      { gap: 'Standard detail not in your notes: the **KJ method** sorts notes **silently** first, then the team discusses, merges and links groups. Benefits: handles messy qualitative data, involves everyone, reveals hidden patterns, builds consensus.' },
     ],
-    sources: [`${U3} (affinity diagrams)`, 'Standard textbook coverage'],
+    sources: [`${U3} slide 33 (persona step 2)`, 'FDT Unit-2 Empathy Phase.pptx (needs finding)'],
   },
 
   'pdt-model-persona': {

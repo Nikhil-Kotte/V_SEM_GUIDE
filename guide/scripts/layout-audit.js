@@ -3,9 +3,9 @@
 async (page) => {
   // Layout audit: for each route × viewport, report horizontal overflow, clipped text, and image problems.
   const base = 'http://localhost:5173/V_SEM_GUIDE/#'
-  const subjects = ['bda', 'pdt']
+  const subjects = ['bda', 'pdt', 'drrm']
   const tabs = ['learn', 'pyqs', 'numericals', 'revision', 'downloads']
-  const routes = ['/', '/drrm', ...subjects.flatMap((s) => tabs.map((t) => `/s/${s}/${t}`))]
+  const routes = ['/', ...subjects.flatMap((s) => tabs.map((t) => `/s/${s}/${t}`))]
   const viewports = [[390, 844], [820, 1180], [1440, 900], [2000, 1000]]
   const report = []
   for (const [w, h] of viewports) {

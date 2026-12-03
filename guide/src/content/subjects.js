@@ -15,12 +15,17 @@ const list = [
     accent: 'var(--rose)', tint: 'var(--rose-tint)', materialDir: 'Material/PDT',
     load: () => import('./pdt/index.js'),
   },
+  {
+    id: 'drrm', short: 'DRRM', code: '22CEO02', name: 'Disaster Risk Reduction & Management',
+    exam: '2026-12-05',
+    blurb: 'Hazards, the DM cycle, first aid, institutions and mitigation.',
+    accent: 'var(--blue)', tint: 'var(--blue-tint)', materialDir: 'Material/DRRM',
+    load: () => import('./drrm/index.js'),
+  },
 ]
 
 export const subjects = [...list].sort((a, b) => a.exam.localeCompare(b.exam))
 
-export const comingSoon = [
-  { id: 'drrm', short: 'DRRM', name: 'Disaster Risk Reduction & Management', exam: '2026-12-05', blurb: 'Notes are on the way.' },
-]
+export const comingSoon = []
 
 export const subjectById = Object.fromEntries(subjects.map((s) => [s.id, s]))

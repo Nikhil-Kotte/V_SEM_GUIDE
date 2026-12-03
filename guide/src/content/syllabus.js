@@ -136,6 +136,60 @@ export const syllabus = {
       ],
     },
   ],
+  drrm: [
+    {
+      unit: 'I', title: 'Fundamental Concepts in Disaster Management', topics: [
+        T('drrm.u1.concepts', 'Hazard, Disaster, Vulnerability, Capacity and Risk'),
+        T('drrm.u1.types', 'Types of Hazards and Disasters: Natural, Water-related, Human-induced'),
+        T('drrm.u1.water-pandemic', 'Water-related Pandemics'),
+        T('drrm.u1.causes', 'Causes of Disasters and Environmental Degradation'),
+        T('drrm.u1.impacts', 'Impacts of Disasters: Physical, Psychological and Social'),
+        T('drrm.u1.financial', 'Disasters and Financial Resilience'),
+        T('drrm.u1.profile', 'Disaster Vulnerability Profile of India'),
+      ],
+    },
+    {
+      unit: 'II', title: 'Disaster Management Cycle and DRR', topics: [
+        T('drrm.u2.cycle', 'Disaster Management Cycle: Rescue, Relief, Rehabilitation, Prevention, Mitigation, Preparedness'),
+        T('drrm.u2.drr', 'Disaster Risk Reduction (DRR) and the Sendai Framework'),
+        T('drrm.u2.cbdrr', 'Community-Based Disaster Risk Reduction'),
+        T('drrm.u2.institutions', 'Institutions Concerned with Safety'),
+        T('drrm.u2.mitigation', 'Disaster Mitigation and Construction Techniques as per Indian Standards'),
+        T('drrm.u2.ews', 'Early Warning Systems'),
+      ],
+    },
+    {
+      unit: 'III', title: 'Disaster Impacts Management', topics: [
+        T('drrm.u3.trauma', 'Trauma and Stress Management'),
+        T('drrm.u3.first-aid', 'First Aid and Psychosocial First Aid'),
+        T('drrm.u3.emergency', 'Emergency Procedures: Fire Safety, Medical and Chemical'),
+        T('drrm.u3.awareness', 'Awareness Generation Strategies for the Community'),
+        T('drrm.u3.awareness-hazards', 'Awareness for Cyclones, Floods and Landslides'),
+      ],
+    },
+    {
+      unit: 'IV', title: 'Institutional Framework and Post-disaster Response', topics: [
+        T('drrm.u4.components', 'Components of Disaster Management: Preparedness, Rescue and Relief, Rehabilitation and Reconstruction'),
+        T('drrm.u4.framework', 'Institutional Framework: NDMA, SDMA, DDMA and NDRF'),
+        T('drrm.u4.volunteers', 'Civic Volunteers (Aapda Mitra) and NIDM'),
+        T('drrm.u4.phases', 'Phases of Disaster Management and Post-disaster Response'),
+        T('drrm.u4.insurance', 'Compensation and Insurance'),
+        T('drrm.u4.gis', 'Remote Sensing and GIS in Disaster Management'),
+      ],
+    },
+    {
+      unit: 'V', title: 'Capacity Building, DRR Strategies and the DM Act', topics: [
+        T('drrm.u5.capacity', 'Capacity Building for Disaster/Damage Mitigation'),
+        T('drrm.u5.structural', 'Structural and Non-structural Measures'),
+        T('drrm.u5.cyclone-tsunami', 'Mitigation Measures for Cyclones and Tsunamis'),
+        T('drrm.u5.landslide', 'Landslide Mitigation and Early Warning'),
+        T('drrm.u5.strategies', 'Disaster Risk Reduction Strategies and the Sendai Framework'),
+        T('drrm.u5.guidelines', 'National Disaster Management Guidelines and NDMP'),
+        T('drrm.u5.dm-act', 'Disaster Management Act 2005'),
+        T('drrm.u5.regional', 'Regional Issues: Urban Floods and Forest Fires in Telangana'),
+      ],
+    },
+  ],
 }
 
 export const topicIndex = {}

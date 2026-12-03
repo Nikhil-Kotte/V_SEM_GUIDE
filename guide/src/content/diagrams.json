@@ -358,5 +358,230 @@
   "verified": true,
   "w": 937,
   "h": 399
+ },
+ "drrm-classification": {
+  "file": "diagrams/drrm/drrm-classification.webp",
+  "caption": "Disasters classified typologically: natural (earthquakes, landslides, droughts, floods, storms, tropical cyclones, wild fires, desertification, environmental degradation, volcanic eruptions) and man-made (armed conflict and civil strife, technological disasters, human settlement disasters, severe accidents).",
+  "credit": "DRRM Unit-1 slides, slide 17",
+  "syllabusId": "drrm.u1.types",
+  "verified": true,
+  "w": 639,
+  "h": 459
+ },
+ "drrm-pre-post": {
+  "file": "diagrams/drrm/drrm-pre-post.webp",
+  "caption": "Disaster management in phases: pre-disaster (prevention, mitigation, preparedness), the warning phase, and post-disaster (emergency response, rehabilitation, reconstruction, development).",
+  "credit": "DRRM Unit-1 slides, slide 17",
+  "syllabusId": "drrm.u2.cycle",
+  "verified": true,
+  "w": 880,
+  "h": 448
+ },
+ "drrm-vuln-profile": {
+  "file": "diagrams/drrm/drrm-vuln-profile.webp",
+  "caption": "Vulnerability profile of India: earthquake 59% and floods 12% of geographical area, drought 68% of agricultural land, cyclones 10% of the coastline, landslides and avalanches 12%, forest fires 35.47% of forest area; eight highly vulnerable states.",
+  "credit": "DRRM Unit-1 slides, slide 55",
+  "syllabusId": "drrm.u1.profile",
+  "verified": true,
+  "w": 1073,
+  "h": 1041
+ },
+ "drrm-major-disasters": {
+  "file": "diagrams/drrm/drrm-major-disasters.webp",
+  "caption": "Major disasters in India, 1980–2009: earthquakes (Uttarkashi 1991, Latur 1993, Chamoli 1999, Bhuj 2001, Kashmir 2005), floods (Assam and Bihar 2004, Kosi 2008), Super Cyclone Orissa 1999, Cyclone Aila 2009, the 2004 tsunami and the Bhopal gas disaster 1984.",
+  "credit": "DRRM Unit-1 slides, slide 56",
+  "syllabusId": "drrm.u1.profile",
+  "verified": true,
+  "w": 1485,
+  "h": 1085
+ },
+ "drrm-dm-cycle": {
+  "file": "diagrams/drrm/drrm-dm-cycle.webp",
+  "caption": "The disaster management cycle: mitigation and preparation before the event (pre-impact), response and emergency during it, recovery, restoration and reconstruction after it, with capacity building throughout.",
+  "credit": "DRRM Unit-2 slides, slide 3",
+  "syllabusId": "drrm.u2.cycle",
+  "verified": true,
+  "w": 1300,
+  "h": 1075
+ },
+ "drrm-par-model": {
+  "file": "diagrams/drrm/drrm-par-model.webp",
+  "caption": "Disaster occurs when hazards meet vulnerability (Risk = Hazard + Vulnerability): the progression of vulnerability runs from root causes through dynamic pressures to unsafe conditions.",
+  "credit": "DRRM Unit-2 slides, slide 4",
+  "syllabusId": "drrm.u1.concepts",
+  "verified": true,
+  "w": 1148,
+  "h": 849
+ },
+ "drrm-risk-equation": {
+  "file": "diagrams/drrm/drrm-risk-equation.webp",
+  "caption": "Disaster risk = Hazard × Exposure × Vulnerability ÷ Coping capacity; violence, conflict and fragility add to vulnerability.",
+  "credit": "DRRM Unit-2 slides, slide 5",
+  "syllabusId": "drrm.u1.concepts",
+  "verified": true,
+  "w": 1800,
+  "h": 900
+ },
+ "drrm-drr-cca": {
+  "file": "diagrams/drrm/drrm-drr-cca.webp",
+  "caption": "Integration of disaster risk reduction (DRR) and climate change adaptation (CCA) at the national and regional levels.",
+  "credit": "DRRM Unit-2 slides, slide 6",
+  "syllabusId": "drrm.u2.drr",
+  "verified": true,
+  "w": 1233,
+  "h": 643
+ },
+ "drrm-drm-phases": {
+  "file": "diagrams/drrm/drrm-drm-phases.webp",
+  "caption": "Disaster risk management by response time: before (prediction; prevention, mitigation, preparedness: DRR, proactive), during (warning, emergency relief; response) and after (rehabilitation, reconstruction; recovery): disaster management, reactive.",
+  "credit": "DRRM Unit-2 slides, slide 7",
+  "syllabusId": "drrm.u2.cycle",
+  "verified": true,
+  "w": 959,
+  "h": 551
+ },
+ "drrm-sendai-seven": {
+  "file": "diagrams/drrm/drrm-sendai-seven.webp",
+  "caption": "The seven global targets of the Sendai Framework to be achieved by 2030: four substantial reductions (A–D) and three substantial increases (E–G).",
+  "credit": "DRRM Unit-2 slides, slide 10",
+  "syllabusId": "drrm.u2.drr",
+  "verified": true,
+  "w": 1300,
+  "h": 1788
+ },
+ "drrm-ews-pillars": {
+  "file": "diagrams/drrm/drrm-ews-pillars.webp",
+  "caption": "The four elements of an early warning system: risk knowledge, monitoring and warning service, dissemination and communication, and response capability.",
+  "credit": "DRRM Unit-2 slides, slide 38",
+  "syllabusId": "drrm.u2.ews",
+  "verified": true,
+  "w": 1269,
+  "h": 1237
+ },
+ "drrm-tsunami-ews": {
+  "file": "diagrams/drrm/drrm-tsunami-ews.webp",
+  "caption": "Indian Tsunami Early Warning System: risk assessment, detection, warning and dissemination (seismic, BPR and tide-gauge networks, VSAT/INSAT links, tsunami modelling), and awareness and response.",
+  "credit": "DRRM Unit-2 slides, slide 56",
+  "syllabusId": "drrm.u2.ews",
+  "verified": true,
+  "w": 1300,
+  "h": 945
+ },
+ "drrm-recovery-position": {
+  "file": "diagrams/drrm/drrm-recovery-position.webp",
+  "caption": "First aid for an unconscious but breathing casualty: put them in the recovery position, recheck breathing, keep them warm and call an ambulance (NDMA).",
+  "credit": "DRRM Unit-3 slides, slide 19",
+  "syllabusId": "drrm.u3.first-aid",
+  "verified": true,
+  "w": 1300,
+  "h": 1300
+ },
+ "drrm-cpr": {
+  "file": "diagrams/drrm/drrm-cpr.webp",
+  "caption": "CPR: rescue breaths plus cardiac compressions, with the heel of the hand on the lower sternum, about 15 compressions then two breaths (NDMA).",
+  "credit": "DRRM Unit-3 slides, slide 23",
+  "syllabusId": "drrm.u3.first-aid",
+  "verified": true,
+  "w": 1300,
+  "h": 1300
+ },
+ "drrm-psychosocial-pyramid": {
+  "file": "diagrams/drrm/drrm-psychosocial-pyramid.webp",
+  "caption": "Pyramid of psychosocial needs: essential safety services, physical support, psychosocial support and, at the top, mental health services (MHS).",
+  "credit": "DRRM Unit-3 slides, slide 58",
+  "syllabusId": "drrm.u3.first-aid",
+  "verified": true,
+  "w": 1300,
+  "h": 820
+ },
+ "drrm-legal-stakeholders": {
+  "file": "diagrams/drrm/drrm-legal-stakeholders.webp",
+  "caption": "Legal institutional stakeholders in disaster management: central government (MHA DM cell, NDMA, NEC, NIDM, NDRF), state government (SDMA, SEC), district administration (DDMA) and panchayats and municipalities.",
+  "credit": "DRRM Unit-3 slides, slide 88",
+  "syllabusId": "drrm.u3.awareness",
+  "verified": true,
+  "w": 1148,
+  "h": 646
+ },
+ "drrm-other-stakeholders": {
+  "file": "diagrams/drrm/drrm-other-stakeholders.webp",
+  "caption": "Other stakeholders in disaster management: NGOs, the private sector, media, educational institutions, the community and international agencies.",
+  "credit": "DRRM Unit-3 slides, slide 89",
+  "syllabusId": "drrm.u3.awareness",
+  "verified": true,
+  "w": 1148,
+  "h": 646
+ },
+ "drrm-ews-flood": {
+  "file": "diagrams/drrm/drrm-ews-flood.webp",
+  "caption": "Early warning system for floods: risk knowledge (hazard, elements at risk, vulnerabilities), monitoring and warning (rainfall, river level, warning decision), dissemination (radio/TV, telephone, household warning) and response (evacuation centre, search and rescue, relief goods).",
+  "credit": "DRRM Unit-5 slides, slide 5",
+  "syllabusId": "drrm.u5.structural",
+  "verified": true,
+  "w": 1800,
+  "h": 1143
+ },
+ "drrm-landslide-hazard-map": {
+  "file": "diagrams/drrm/drrm-landslide-hazard-map.webp",
+  "caption": "Landslide hazard zonation map with zones from very low to very high hazard and the settlements in each.",
+  "credit": "DRRM Unit-5 slides, slide 18",
+  "syllabusId": "drrm.u5.landslide",
+  "verified": true,
+  "w": 1300,
+  "h": 908
+ },
+ "drrm-landslide-works": {
+  "file": "diagrams/drrm/drrm-landslide-works.webp",
+  "caption": "Control and restraint works for landslides: soil removal, horizontal drainage boring, drainage wells, drainage tunnels, steel pipe piles, anchor works and channel works.",
+  "credit": "DRRM Unit-5 slides, slide 21",
+  "syllabusId": "drrm.u5.landslide",
+  "verified": true,
+  "w": 878,
+  "h": 567
+ },
+ "drrm-geotextile-before": {
+  "file": "diagrams/drrm/drrm-geotextile-before.webp",
+  "caption": "A road embankment failing in a landslide before geotextiles are used.",
+  "credit": "DRRM Unit-5 slides, slide 22",
+  "syllabusId": "drrm.u5.landslide",
+  "verified": true,
+  "w": 960,
+  "h": 600
+ },
+ "drrm-geotextile-after": {
+  "file": "diagrams/drrm/drrm-geotextile-after.webp",
+  "caption": "The same slope reinforced with geotextile layers, holding the road safely.",
+  "credit": "DRRM Unit-5 slides, slide 23",
+  "syllabusId": "drrm.u5.landslide",
+  "verified": true,
+  "w": 960,
+  "h": 600
+ },
+ "drrm-landslide-ews": {
+  "file": "diagrams/drrm/drrm-landslide-ews.webp",
+  "caption": "Landslide early warning system: tilt sensors, pore-pressure and moisture sensors and rain gauges send data by radio links to a central station, which issues alerts.",
+  "credit": "DRRM Unit-5 slides, slide 24",
+  "syllabusId": "drrm.u5.landslide",
+  "verified": true,
+  "w": 1152,
+  "h": 815
+ },
+ "drrm-sendai-targets": {
+  "file": "diagrams/drrm/drrm-sendai-targets.webp",
+  "caption": "Sendai Framework global targets (a) to (g) (UNISDR 2015).",
+  "credit": "DRRM Unit-5 slides, slide 39",
+  "syllabusId": "drrm.u5.strategies",
+  "verified": true,
+  "w": 1159,
+  "h": 671
+ },
+ "drrm-sendai-elements": {
+  "file": "diagrams/drrm/drrm-sendai-elements.webp",
+  "caption": "The ten key elements of national and local DRR strategies under the Sendai Framework (UNISDR 2017).",
+  "credit": "DRRM Unit-5 slides, slide 40",
+  "syllabusId": "drrm.u5.strategies",
+  "verified": true,
+  "w": 1159,
+  "h": 857
  }
 }

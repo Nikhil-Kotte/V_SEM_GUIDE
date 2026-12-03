@@ -31,6 +31,7 @@ if (!syllabus[subject]) {
 const SUBJECT_WORDS = {
   bda: 'big data hadoop',
   pdt: 'design thinking',
+  drrm: 'disaster management',
 }
 
 // Better search words where the syllabus title alone is vague. Keyed by topic id or "sim:<id>".
@@ -131,6 +132,7 @@ function pick(results, query) {
 const SUBJECT_MARK = {
   bda: /big data|hadoop|spark|hive|pig|map ?reduce|hdfs|yarn/i,
   pdt: /design thinking/i,
+  drrm: /disaster|NDMA|first aid|early warning|resilien/i,
 }
 const plain = (w) => w.replace(/(ies)$/, 'y').replace(/(?<!s)s$/, '')
 function pickFrom(results, query, channel) {

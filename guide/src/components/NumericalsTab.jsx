@@ -43,7 +43,7 @@ export default function NumericalsTab({ subject, data }) {
       {numericals.length > 0 && (
         <>
           <div className="unit-head">
-            <h2>{subject.id === 'bda' ? 'Code and script questions' : 'Numerical questions asked before'}</h2>
+            <h2>Numerical questions asked before</h2>
           </div>
           <ul className="row-list">
             {numericals.map((q) => (

@@ -2,13 +2,6 @@
 // `exam` is the date of the paper (CSE column of the November 2026 time-table); the list is kept in exam order.
 const list = [
   {
-    id: 'bda', short: 'BDA', code: '22CSE19', name: 'Big Data Analytics',
-    exam: '2026-12-02',
-    blurb: 'YARN, Hive, Pig and Spark, without the jargon.',
-    accent: 'var(--violet)', tint: 'var(--violet-tint)', materialDir: 'Material/BDA',
-    load: () => import('./bda/index.js'),
-  },
-  {
     id: 'pdt', short: 'PDT', code: '22MEO01', name: 'Principles of Design Thinking',
     exam: '2026-12-05',
     blurb: 'Define, ideate, prototype, test, repeat.',

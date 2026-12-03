@@ -8,37 +8,6 @@ const Art = ({ children, className = '' }) => (
   </svg>
 )
 
-// Big Data: many small blocks mapped, shuffled and reduced on a cluster.
-function BDA() {
-  const Cyl = ({ x, y, tint }) => (
-    <g transform={`translate(${x} ${y})`}>
-      <path className={tint ? 'f-tint' : 'f-paper'} d="M0 6c0-8 34-8 34 0v26c0 8-34 8-34 0z" />
-      <path d="M0 6c0 8 34 8 34 0M0 15c0 8 34 8 34 0M0 24c0 8 34 8 34 0" />
-    </g>
-  )
-  return (
-    <Art>
-      <g>
-        {[0, 1, 2, 3].map((r) => [0, 1, 2].map((c) => (
-          <rect key={`${r}${c}`} className={(r + c) % 3 === 0 ? 'f-ink' : (r + c) % 3 === 1 ? 'f-tint' : 'f-paper'}
-            x={14 + c * 14} y={18 + r * 14} width="10" height="10" rx="1.5" />
-        )))}
-      </g>
-      <path d="M60 28c14 0 12 14 26 14M60 46c12 0 14 6 26 6M60 62c14 0 12 4 26 4" />
-      <path className="soft" d="M60 28c16 4 12 36 26 38M60 62c14-6 12-18 26-20" />
-      <path className="f-tint" d="M88 34h40l-12 20v18l-16 8V54z" />
-      <path d="M128 60h14m-6-5 7 5-7 5" />
-      <rect className="hl" x="146" y="48" width="38" height="24" rx="3" />
-      <rect x="146" y="48" width="38" height="24" rx="3" />
-      <path d="M154 56h22M154 64h14" />
-      <Cyl x={30} y={92} tint />
-      <Cyl x={84} y={92} />
-      <Cyl x={138} y={92} tint />
-      <path className="soft" d="M64 110h20M118 110h20" strokeDasharray="3 4" />
-    </Art>
-  )
-}
-
 // Design Thinking: an idea, a wall of sticky notes and the loop back.
 function PDT() {
   return (
@@ -83,7 +52,7 @@ function DRRM() {
   )
 }
 
-const COVERS = { bda: BDA, pdt: PDT, drrm: DRRM }
+const COVERS = { pdt: PDT, drrm: DRRM }
 
 export default function CoverArt({ id }) {
   const C = COVERS[id]

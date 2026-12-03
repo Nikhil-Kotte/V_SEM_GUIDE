@@ -29,26 +29,17 @@ if (!syllabus[subject]) {
 }
 
 const SUBJECT_WORDS = {
-  bda: 'big data hadoop',
   pdt: 'design thinking',
   drrm: 'disaster management',
 }
 
 // Better search words where the syllabus title alone is vague. Keyed by topic id or "sim:<id>".
 const QUERY = {
-  'bda.u2.h1-vs-h2': 'hadoop 1 vs hadoop 2 difference',
-  'bda.u3.joins': 'map side join reduce side join',
-  'bda.u4.pig-udf': 'pig udf user defined function piggybank',
   'pdt.u1.five-stage': 'design thinking process 5 stages explained',
   'pdt.u2.user-needs': 'understanding user needs empathy research',
   'pdt.u3.persona-perspectives': 'types of personas user experience',
   'pdt.u4.ideation': 'ideation phase ideas',
   'pdt.u4.doodling': 'doodling visual thinking sketchnotes',
-  'bda.u5.spark-intro': 'apache spark introduction tutorial',
-  'bda.u5.spark-arch': 'apache spark architecture driver executor',
-  'bda.u5.spark-pros-cons': 'apache spark advantages disadvantages',
-  'bda.u4.hive-udf': 'hive udf user defined function',
-  'bda.u2.design-principles': 'hadoop design principles data locality',
   'pdt.u2.empathize': 'empathize stage design thinking',
 }
 
@@ -130,7 +121,6 @@ function pick(results, query) {
 // The preferred channel teaches many courses, so its videos must clearly be about this topic:
 // the title names the subject, and most of the topic's own words are in it (whole words, plural or not).
 const SUBJECT_MARK = {
-  bda: /big data|hadoop|spark|hive|pig|map ?reduce|hdfs|yarn/i,
   pdt: /design thinking/i,
   drrm: /disaster|NDMA|first aid|early warning|resilien/i,
 }
